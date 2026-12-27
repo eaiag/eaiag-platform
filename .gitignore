@@ -8,7 +8,7 @@ venv/
 /site/
 logs/
 .pytest_cache/
-shorts/
+/shorts/
 email-outbox/
 data/
 review/
