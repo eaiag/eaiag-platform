@@ -1,6 +1,6 @@
 # EAIAG platform: handoff for Claude Code
 
-Read this before changing anything. It records what the owner has decided, so you don't need to ask again.
+Read this before changing anything. `WORKING_TOGETHER.md` says who does what between Claude and ChatGPT, and what is open. It records what the owner has decided, so you don't need to ask again.
 
 ## What EAIAG is
 
