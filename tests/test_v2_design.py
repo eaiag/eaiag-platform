@@ -1,0 +1,212 @@
+"""The V2 design (owner, 27 Dec 2026): lead stories, story pages, licensed photos only, and the World Bank reader."""
+
+import json
+import re
+from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
+import yaml
+
+from conftest import NOW
+from eaiag import photos
+from eaiag.apis import worldbank
+from eaiag.models import Ad, Brief, Item, Source
+from eaiag.publish import build_site
+from eaiag.sources import read_registry
+
+ROOT = Path(__file__).parent.parent
+
+
+def _stories(session, count, **extra):
+    src = Source(key="t", name="T", url="https://t.example", permitted_use="test")
+    session.add(src)
+    session.flush()
+    made = []
+    for n in range(count):
+        item = Item(source_id=src.id, url=f"https://t.example/{n}", title=f"SAMPLE {n}", summary="", content_hash=str(n),
+                    published_at=NOW - timedelta(hours=n))
+        session.add(item)
+        session.flush()
+        b = Brief(item_id=item.id, headline=f"SAMPLE story {n}", summary=f"Summary {n}", reported_fact="Fact.", claim="Claim.",
+                  analysis="Interpretation: could help.", checks=[], sectors=["transport"], region="Global Markets", status="published",
+                  approved_at=NOW, sources=[{"title": "x", "url": item.url, "publisher": "Example News"}], **extra)
+        session.add(b)
+        made.append(b)
+    session.flush()
+    return made
+
+
+def _build(session, tmp_path):
+    build_site(session, tmp_path, "https://eaiag.example", NOW, public_url="")
+    return lambda p: (tmp_path / p).read_text(encoding="utf-8")
+
+
+def _part(html, start, end="</section>"):
+    html = html[html.index(start):]
+    return html[:html.index(end)]
+
+
+def test_front_page_follows_the_manus_layout(session, tmp_path):
+    stories = _stories(session, 7, stage="announced")
+    stories[1].sectors = ["tech"]
+    session.flush()
+    home = _build(session, tmp_path)("index.html")
+    order = [home.index(x) for x in ('data-hero', 'id="briefings"', 'id="latest"', 'id="ai"', 'id="deals"', 'id="desks"', 'id="advertise"', "site-footer")]
+    assert order == sorted(order)
+    hero = _part(home, "data-hero")
+    assert hero.count('class="hero-slide"') == 4 and hero.count("hidden") >= 3 and "Pause story rotation" in hero
+    assert all(f"SAMPLE story {n}" in hero for n in range(5)) and "Also today" in hero
+
+
+def test_without_the_script_every_story_is_still_a_link(session, tmp_path):
+    stories = _stories(session, 6)
+    page = _build(session, tmp_path)
+    home = page("index.html")
+    assert all(f'href="/brief/{b.id}.html"' in home for b in stories) and "<noscript><nav" in home
+    assert "html:not(.js)" in page("static/v2.css")     # controls that need the script are hidden without it
+
+
+def test_one_story_needs_no_rotation(session, tmp_path):
+    _stories(session, 1)
+    home = _build(session, tmp_path)("index.html")
+    assert "data-pause" not in home and "Top stories" not in home and "SAMPLE story 0" in home
+
+
+def test_empty_front_page_says_so(session, tmp_path):
+    home = _build(session, tmp_path)("index.html")
+    assert "The first stories have not been published yet." in home and 'id="briefings"' not in home
+
+
+def test_no_sample_or_unavailable_panels(session, tmp_path):
+    """Manus panels that had only sample or missing data stay off until there is real, permitted content."""
+    _stories(session, 6)
+    home = _build(session, tmp_path)("index.html").lower()
+    for word in ("demo", "unavailable", "yahoo", "lorem", "meridian corridor", 'id="markets"', 'id="watch"'):
+        assert word not in home, word
+
+
+def test_audio_reads_only_the_published_words(session, tmp_path):
+    _stories(session, 5)
+    audio = _part(_build(session, tmp_path)("index.html"), 'id="briefings"')
+    assert audio.count("data-track=") == 3
+    assert 'data-script="SAMPLE story 0. Summary 0. What it could mean for Africa. Could help."' in audio
+
+
+def test_search_holds_published_stories_only(session, tmp_path):
+    published = _stories(session, 3)
+    session.add(Brief(item_id=published[0].item_id, headline="SECRET draft", summary="x", checks=[], status="pending"))
+    session.flush()
+    rows = json.loads(_build(session, tmp_path)("stories.json"))
+    assert [r["id"] for r in rows] and {r["headline"] for r in rows} == {f"SAMPLE story {n}" for n in range(3)}
+
+
+def test_sponsor_is_labelled_on_the_front_page(session, tmp_path):
+    _stories(session, 5)
+    session.add(Ad(code="a1", advertiser="SAMPLE Bank", title="SAMPLE offer", url="https://bank.example", slot="home", status="live"))
+    session.flush()
+    ad = _part(_build(session, tmp_path)("index.html"), 'class="ad-section"')
+    assert "Sponsored · SAMPLE Bank" in ad and "SAMPLE offer" in ad and 'rel="sponsored noopener"' in ad
+
+
+def test_deal_window_nearest_first_and_never_closed_ones(session, tmp_path):
+    late, soon, closed = _stories(session, 3, stage="tender_open")
+    late.deadline, soon.deadline, closed.deadline = date(2027, 3, 1), date(2027, 1, 5), date(2026, 12, 1)
+    session.flush()
+    table = _part(_build(session, tmp_path)("index.html"), 'class="deal-table"')
+    assert table.index("05 January 2027") < table.index("01 March 2027") and "01 December 2026" not in table
+
+
+def test_story_page_keeps_four_parts_and_has_its_own_address(session, tmp_path):
+    first, second = _stories(session, 2)
+    page = _build(session, tmp_path)(f"brief/{first.id}.html")
+    order = [page.index(x) for x in ("Summary 0</p>", "Read the full story at Example News", "Reported fact", "Official claim", "Our analysis")]
+    assert order == sorted(order)
+    assert f'<link rel="canonical" href="https://eaiag.example/brief/{first.id}">' in page
+    assert '<meta property="og:title" content="SAMPLE story 0 | EAIAG">' in page and 'content="article"' in page
+    assert "https://wa.me/?text=SAMPLE%20story%200" in page
+    related = page.split('class="story-list related"')[1]
+    assert f"/brief/{second.id}.html" in related and f"/brief/{first.id}.html" not in related
+
+
+def test_pages_load_nothing_from_other_sites(session, tmp_path):
+    _stories(session, 5)
+    page = _build(session, tmp_path)
+    for html in (page("index.html"), page("world.html")):
+        assert not re.findall(r'<(?:link rel="(?:stylesheet|preload)"|img|script|iframe)[^>]*(?:href|src)="https?:', html)
+    css = page("static/site.css")
+    fonts = re.findall(r"url\(/static/(fonts/[^)]+)\)", css)
+    assert len(fonts) == 7 and all((tmp_path / "static" / f).is_file() for f in fonts)
+
+
+def test_exact_manus_colours_and_fonts():
+    for name in ("v2.css", "site.css"):
+        css = (ROOT / "eaiag/static" / name).read_text(encoding="utf-8").lower().replace(" ", "")
+        for value in ("#f51022", "#30343a", "#464c54", "#f4f6f7", "#ffffff", "sourceserif4"):
+            assert value in css, (name, value)
+        for old in ("#db0011", "#1d1d1b", "#f2a900", "#8a5a00", "intertight"):
+            assert old not in css, (name, old)
+
+
+# ---- Photos
+
+ENTRY = {"file": "port.jpg", "alt": "Ship", "shows": "a container port", "credit": "Photo by A on Unsplash", "licence": "Unsplash License",
+         "source_url": "https://unsplash.com/photos/x", "checked": "2026-12-27", "width": 1200, "height": 900, "sectors": ["transport"]}
+
+
+def _library(tmp_path, *entries, files=("port.jpg",)):
+    folder = tmp_path / "photos"
+    folder.mkdir()
+    for f in files:
+        (folder / f).write_bytes(b"x")
+    register = tmp_path / "photos.yaml"
+    register.write_text(yaml.safe_dump({"photos": list(entries)}), encoding="utf-8")
+    return register, folder
+
+
+def test_the_real_photo_register_is_valid():
+    photos.load()
+
+
+@pytest.mark.parametrize("change", [{"licence": "Unsplash+"}, {"licence": "CC BY-NC 4.0"}, {"source_url": ""}, {"credit": ""},
+                                    {"file": "../port.jpg"}, {"file": "gone.jpg"}, {"sectors": ["nonsense"]}])
+def test_unlicensed_or_incomplete_photos_stop_the_build(tmp_path, change):
+    with pytest.raises(photos.PhotoError):
+        photos.load(*_library(tmp_path, {**ENTRY, **change}))
+
+
+def test_a_photo_with_no_entry_stops_the_build(tmp_path):
+    with pytest.raises(photos.PhotoError, match="stray.jpg"):
+        photos.load(*_library(tmp_path, ENTRY, files=("port.jpg", "stray.jpg")))
+
+
+def test_photo_is_matched_by_sector_credited_and_never_repeated_in_the_leads(session, tmp_path, monkeypatch):
+    library = photos.load(*_library(tmp_path, ENTRY))
+    assert photos.pick(library, ["health"]) is None
+    monkeypatch.setattr(photos, "load", lambda: library)
+    first = _stories(session, 3)[0]
+    page = _build(session, tmp_path / "site")
+    assert page("index.html").count("/static/photos/port.jpg") == 1
+    story = page(f"brief/{first.id}.html")
+    assert "Library photo: a container port. Photo by A on Unsplash" in story
+    assert '<meta property="og:image" content="https://eaiag.example/static/photos/port.jpg">' in story
+
+
+# ---- Codex integration review: World Bank projects, and 17 new sources that stay off
+
+def test_worldbank_projects_and_notices_link_to_their_own_pages():
+    project = {"id": "P1", "project_name": "SAMPLE roads", "countryshortname": "Kenya", "totalamt": "250,000,000",
+               "lendinginstr": "Investment Project Financing", "boardapprovaldate": "2026-06-10T00:00:00Z",
+               "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/P1"}
+    e = worldbank(json.dumps({"projects": {"P1": project}}).encode())[0]
+    assert e.link.endswith("/project-detail/P1") and "Commitment: USD 250,000,000." in e.summary and e.published.date() == date(2026, 6, 10)
+    notice = worldbank(json.dumps({"procnotices": [{"id": "OP1", "bid_description": "SAMPLE", "project_name": "x"}]}).encode())[0]
+    assert notice.link.endswith("/procurement-detail/OP1") and "Commitment" not in notice.summary
+
+
+def test_new_sources_are_registered_but_off():
+    entries = {e["key"]: e for e in read_registry(ROOT / "sources.yaml")}
+    new = ["us-dfc-news", "us-ita-trade-gov", "gdelt-west-na-africa-fdi", "openalex-africa-rd-2026", "worldbank-projects-africa-api",
+           "propertywheel-za", "african-business", "nairametrics", "businessday-ng", "moneyweb-za", "disruptafrica-current", "weetracker",
+           "techcrunch", "crunchbase-news", "mit-news", "phys-org", "sciencedaily-tech"]
+    assert not [k for k in new if entries[k]["active"]]  # when the owner approves one, take it off this list

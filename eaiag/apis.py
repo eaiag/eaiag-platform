@@ -77,9 +77,12 @@ def gdelt(raw: bytes) -> list[Entry]:
 
 
 def worldbank(raw: bytes) -> list[Entry]:
-    """World Bank search API (procurement notices or news). Facts and a link only."""
+    """World Bank search API (procurement notices, news, or Projects API v2). Facts and a link only."""
     data = json.loads(raw or b"{}")
-    rows = data.get("procnotices") or data.get("documents") or data.get("news") or []
+    is_projects = bool(data.get("projects")) and not (
+        data.get("procnotices") or data.get("documents") or data.get("news")
+    )
+    rows = data.get("procnotices") or data.get("documents") or data.get("news") or data.get("projects") or []
     if isinstance(rows, dict):
         rows = [v for v in rows.values() if isinstance(v, dict)]
     entries = []
@@ -89,15 +92,22 @@ def worldbank(raw: bytes) -> list[Entry]:
             title = title.get("cdata!", "") or ""
         country = r.get("project_ctry_name") or r.get("countryshortname") or ""
         deadline = r.get("submission_deadline_date") or r.get("submission_date") or ""
+        commitment = r.get("totalamt") or ""
+        instrument = r.get("lendinginstr") or ""
         summary = " ".join(p for p in [
             r.get("notice_type", ""), f"Country: {country}." if country else "",
             f"Project: {r['project_name']}." if r.get("project_name") and r.get("project_name") != title else "",
+            f"Instrument: {instrument}." if is_projects and instrument else "",
+            f"Commitment: USD {commitment}." if is_projects and commitment and commitment != "0" else "",
             f"Submission deadline: {deadline}." if deadline else ""] if p)
         link = r.get("url") or r.get("noticeurl") or ""
-        if not link and r.get("id"):
+        if is_projects and r.get("id") and (not link or "procurement-detail" in link):
+            link = f"https://projects.worldbank.org/en/projects-operations/project-detail/{r['id']}"
+        elif not link and r.get("id"):
             link = f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{r['id']}"
         entries.append(Entry(str(title), link, summary,
-                             _date(r.get("noticedate") or r.get("lnchdt") or r.get("docdt"), "%d-%b-%Y", "%Y-%m-%d")))
+                             _date(r.get("noticedate") or r.get("lnchdt") or r.get("docdt") or r.get("boardapprovaldate"),
+                                   "%d-%b-%Y", "%Y-%m-%d")))
     return entries
 
 

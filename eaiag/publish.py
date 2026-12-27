@@ -8,6 +8,7 @@ deadline are checked again just before release.
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 import shutil
@@ -21,7 +22,7 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import freshness, taxonomy
+from . import freshness, photos, taxonomy
 from .db import audit
 from .models import Brief, Edition
 
@@ -36,6 +37,23 @@ EDITION_KINDS = {
 NEWSLETTER_KINDS = ("tue", "fri")
 TARGET_BRIEFS = (5, 8)
 HOME_STORIES = 20
+LEAD_STORIES = 4      # the changing lead and the top stories beside it
+LATEST_STORIES = 5
+BRIEFINGS = 3
+HOME_DEALS = 8
+RELATED_STORIES = 3
+# The desks on the front page (Manus V2 design) and the EAIAG sectors each one covers.
+DESKS = {
+    "world": ("Global Business", ()),
+    "infrastructure": ("Infrastructure & Construction", ("realestate", "manufacturing")),
+    "agribusiness": ("Agriculture & Agribusiness", ("farming",)),
+    "energy-mining": ("Energy, Mining & Resources", ("energy", "oil", "minerals")),
+    "property": ("Real Estate & Land", ("realestate", "land")),
+    "logistics": ("Transport & Logistics", ("transport",)),
+    "carbon": ("Carbon & Climate Finance", ("carbon", "environment")),
+    "finance": ("Finance & Investment", ("business", "invest")),
+    "sports-tourism": ("Sports & Tourism Impact", ("sports", "tourism", "culture", "arts")),
+}
 LIST_STORIES = 60
 
 
@@ -63,6 +81,10 @@ def _capital(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
+def _plain(text: str | None) -> str:
+    return _capital(re.sub(r"^\s*(?:interpretation|analysis)\s*:\s*", "", text or "", flags=re.IGNORECASE))
+
+
 def _environment() -> Environment:
     env = Environment(loader=PackageLoader("eaiag", "templates/site"), autoescape=select_autoescape(["html", "xml"]))
     env.globals.update(sector_label=taxonomy.sector_label, labels=taxonomy.LABELS, stage_labels=taxonomy.STAGE_LABELS,
@@ -71,8 +93,13 @@ def _environment() -> Environment:
     env.filters["day"] = lambda d: d.strftime("%d %B %Y") if d else ""
     # Links to other sites: only http(s), whatever reached the database (defence in depth).
     env.filters["safe_url"] = lambda u: u if isinstance(u, str) and u.strip().lower().startswith(("https://", "http://")) else "#"
+    env.filters["longday"] = lambda dt: f"{dt.astimezone(EAT):%A}, {dt.astimezone(EAT).day} {dt.astimezone(EAT):%B %Y}" if dt else ""
+    env.filters["shortday"] = lambda dt: f"{dt.day} {dt:%b}" if dt else ""
+    env.filters["clock"] = lambda sec: f"{sec // 60:02d}:{sec % 60:02d}"
+    # "Mining and minerals" inside a line becomes "mining and minerals", but "AI" stays "AI".
+    env.filters["lower_first"] = lambda t: t[:1].lower() + t[1:] if t and not t[:2].isupper() else t
     # The heading already says it is analysis, so the word is not repeated in lists.
-    env.filters["plain_analysis"] = lambda t: _capital(re.sub(r"^\s*(?:interpretation|analysis)\s*:\s*", "", t or "", flags=re.IGNORECASE))
+    env.filters["plain_analysis"] = _plain
     from .dealroom import slug as _country_slug
     env.filters["country_slug"] = _country_slug
     from .translate import LANGS
@@ -137,6 +164,56 @@ def publish_edition(session: Session, site_dir: Path, site_url: str, kind: str |
     return result
 
 
+def _script(brief: Brief) -> str:
+    """What the reader's device reads aloud: only words already on the published page."""
+    parts = [brief.headline, brief.summary, f"What it could mean for Africa. {_plain(brief.analysis)}" if brief.analysis else ""]
+    return " ".join(p.strip() if p.strip().endswith((".", "?", "!")) else f"{p.strip()}." for p in parts if p and p.strip())
+
+
+def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Photo], today: date) -> dict:
+    used: set[str] = set()
+
+    def with_photo(items: list[Brief]) -> list[tuple[Brief, photos.Photo | None]]:
+        out = []
+        for b in items:  # one picture appears only once on the page
+            p = photos.pick(library, b.sectors, used)
+            if p:
+                used.add(p.file)
+            out.append((b, p))
+        return out
+
+    leads, more = front[:LEAD_STORIES], front[LEAD_STORIES:]
+    latest = sorted(front, key=lambda b: _aware((b.item.published_at if b.item else None) or b.approved_at), reverse=True)
+    deals = [b for b in briefs if (b.deadline and b.deadline >= today) or (not b.deadline and b.stage in ("announced", "financing", "tender_open"))]
+    deals = sorted(deals, key=lambda b: (b.deadline is None, b.deadline or date.max))[:HOME_DEALS]
+
+    def desks_of(b: Brief) -> list[str]:
+        return [k for k, (_, sectors) in DESKS.items() if set(sectors) & set(b.sectors) or (k == "world" and b.region == taxonomy.GLOBAL)]
+
+    is_research = [b for b in front if b.item and b.item.source and b.item.source.family == "research"]
+    tech = [b for b in front if "tech" in b.sectors and b not in is_research]
+    shown = {k for b in front for k in desks_of(b)}
+    filled = lambda get: sorted({v for b in deals for v in get(b)})
+    return {
+        "leads": with_photo(leads), "more": more, "latest": latest[:LATEST_STORIES],
+        "briefings": [{"brief": b, "script": _script(b), "seconds": max(10, round(len(_script(b).split()) / 2.5))} for b in front[:BRIEFINGS]],
+        "tech": with_photo(tech[:4]), "research": with_photo(is_research[:3]), "deals": deals,
+        "deal_filters": [("country", "All countries", [(c, c) for c in filled(lambda b: b.countries)]),
+                         ("sector", "All sectors", [(k, taxonomy.sector_label(k)) for k in filled(lambda b: b.sectors)]),
+                         ("stage", "All stages", [(k, taxonomy.STAGE_LABELS.get(k, k)) for k in filled(lambda b: [b.stage] if b.stage else [])])],
+        "desks": [(k, label) for k, (label, _) in DESKS.items() if k in shown],
+        "desk_stories": [(b, p, " ".join(desks_of(b)) or "other") for b, p in with_photo(more or front)],
+    }
+
+
+def _write_search(site_dir: Path, front: list[Brief]) -> None:
+    """Published stories for the search window. Built from the same list as the pages, so nothing unapproved is in it."""
+    rows = [{"id": b.id, "headline": b.headline, "summary": b.summary, "sector": taxonomy.sector_label(b.sectors[0]) if b.sectors else "",
+             "where": "World" if b.region == taxonomy.GLOBAL else ", ".join(b.countries) or b.region,
+             "date": f"{b.item.published_at:%d %B %Y}" if b.item and b.item.published_at else ""} for b in front[:500]]
+    (site_dir / "stories.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8", newline="")
+
+
 def build_site(session: Session, site_dir: Path, site_url: str, now: datetime | None = None, public_url: str | None = None) -> int:
     """Render every published page. Safe to run again at any time (for example after a correction)."""
     now = now or datetime.now(timezone.utc)
@@ -169,11 +246,15 @@ def build_site(session: Session, site_dir: Path, site_url: str, now: datetime | 
     # Home: the latest morning first, and within it world news leads, newest first (owner, Dec 2026).
     front = sorted(briefs, key=lambda b: (b.edition_id or 0, b.region == taxonomy.GLOBAL,
                                           _aware((b.item.published_at if b.item else None) or b.approved_at or now)), reverse=True)
-    write("index.html", "index.html", briefs=front[:HOME_STORIES], today=today)
+    library = photos.load()
+    write("index.html", "index.html", **_front_page(front[:HOME_STORIES], briefs, library, today))
+    _write_search(site_dir, front)
     from . import translate
     translations = translate.approved_for(session, [b.id for b in briefs])
     for brief in briefs:
-        write(f"brief/{brief.id}.html", "brief.html", brief=brief, translations=translations.get(brief.id, {}))
+        write(f"brief/{brief.id}.html", "brief.html", brief=brief, translations=translations.get(brief.id, {}),
+              photo=photos.pick(library, brief.sectors),
+              related=[b for b in front if brief.sectors and brief.sectors[0] in b.sectors and b.id != brief.id][:RELATED_STORIES])
     for lang in translate.LANGS:
         done = [(b, translations[b.id][lang]) for b in briefs if lang in translations.get(b.id, {})]
         for b, t in done:

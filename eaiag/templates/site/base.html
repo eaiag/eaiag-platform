@@ -1,37 +1,65 @@
-<!DOCTYPE html>
+{% from "_v2.html" import logo %}{% from "_icons.html" import icon %}<!DOCTYPE html>
 <html lang="{{ lang|default('en') }}" dir="{{ langs[lang][1] if lang is defined and langs is defined and lang in langs else 'ltr' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}EAIAG{% endblock %}</title>
 <meta name="description" content="{% block description %}World business news, and what it means for Africa. Free, short and linked to the original source.{% endblock %}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 35V16C5 9.373 10.373 4 17 4H35V13.5H19.2C16.05 13.5 14.5 15.05 14.5 18.2V35H5Z' fill='%23F51022'/%3E%3Cpath d='M25.5 29V18.5M25.5 18.5L21 23M25.5 18.5L30 23' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F51022">
+<link rel="preload" href="/static/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/site.css">
+<link rel="stylesheet" href="/static/v2.css">
 <link rel="alternate" type="application/rss+xml" title="EAIAG" href="/feed.xml">
-{% block alternates %}{% endblock %}
+{% if page is defined and page.endswith('.html') and not page.startswith('edition/') %}<link rel="canonical" href="{{ site_url }}/{{ '' if page == 'index.html' else page[:-5] }}">
+{% endif %}<meta property="og:site_name" content="EAIAG">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+{% block og_image %}{% endblock %}{% block alternates %}{% endblock %}
 </head>
 <body>
-{% set here = page|default('') %}
-<header class="top"><div class="wrap">
- <a class="logo" href="/">EAIAG</a>
- <nav class="main" aria-label="Main">{% for href, label in [('world', 'World'), ('africa', 'Africa'), ('sectors', 'Sectors'), ('opportunities', 'Opportunities')] %}<a href="/{{ href }}.html"{% if here == href ~ '.html' or (href == 'sectors' and here.startswith('sector/')) or (href == 'africa' and here.startswith('country/')) %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
-</div></header>
-<main>{% block main %}{% endblock %}</main>
-<footer class="band"><div class="wrap">
- <div><h3>EAIAG</h3><p>World business news, and what it means for African economies and sectors. We share stories other publishers have released and link you to each one. AI drafts the summaries and an editor approves every story. <a href="/standards.html">Our standards</a></p></div>
- <div><h3>Complaints and corrections</h3><p>Something wrong, or a story you want taken down? Write to <a href="mailto:engage@eaiag.com">engage@eaiag.com</a>. Corrections are listed on the <a href="/standards.html">standards page</a>.</p></div>
- <div><h3>Free newsletter</h3><p>Tuesdays and Fridays at 07:00 EAT. Choose your sectors and countries.</p>
-  {% if public_url %}<form class="signup mini" method="post" action="{{ public_url }}/subscribe"><label class="sr">Email<input type="email" name="email" required maxlength="254" placeholder="you@company.com" autocomplete="email"></label>
-  <div aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-  <button class="btn" type="submit">Subscribe</button> <a href="{{ public_url }}/subscribe">Pick sectors and countries</a></form>
-  {% elif signup_url %}<form class="signup mini" method="post" action="{{ signup_url }}"><label class="sr">Email<input type="email" name="EMAIL" required maxlength="254" placeholder="you@company.com" autocomplete="email"></label>
-  <div aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div><input type="hidden" name="locale" value="en">
-  <button class="btn" type="submit">Subscribe</button> <a href="/newsletter.html">Pick sectors and countries</a></form>
-  {% else %}<p class="note">Sign-up opens soon.</p>{% endif %}
-  <p class="note">Unsubscribe any time with one click. <a href="/privacy.html">Privacy</a></p></div>
- <div><h3>More</h3><nav class="more" aria-label="More pages"><a href="/editions.html">Editions</a><a href="/countries.html">Countries</a><a href="/events.html">Events</a><a href="/dealroom.html">Deal room</a><a href="/diaspora.html">Diaspora</a>{% if public_url %}<a href="{{ public_url }}/ask">Ask EAIAG</a>{% endif %}<a href="{{ public_url ~ '/subscribe' if public_url else '/newsletter.html' }}">Newsletter</a><a href="/privacy.html">Privacy</a></nav>
- <p>Write for EAIAG: {% if public_url %}<a href="{{ public_url }}/contribute">apply to contribute</a>{% else %}Applications open soon.{% endif %}</p>
- <nav class="langs" aria-label="Languages"><a href="/" hreflang="en" lang="en">English</a>{% for code, (name, d) in langs.items() %}<a href="/{{ code }}/" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>{% endfor %}</nav></div>
+{% set here = page|default('') %}{% set menu = [('/#latest', 'Latest'), ('/world.html', 'World'), ('/africa.html', 'Africa'), ('/#briefings', 'Briefings'), ('/sector/tech.html', 'AI & Technology'), ('/opportunities.html', 'Deal Window'), ('/sectors.html', 'Sectors')] %}
+<div class="v2">
+<a href="#main" class="skip-link">Skip to main content</a>
+<header class="site-header">
+ <div class="utility-bar"><span class="utility-left">{{ icon('clock-3', 13) }}<strong>{{ built_at|longday }}</strong></span>
+  <span class="utility-right"><a href="/#advertise">Advertise</a><a href="mailto:engage@eaiag.com">engage@eaiag.com</a></span></div>
+ <div class="masthead">
+  <button type="button" class="mobile-menu" data-open="menu" aria-label="Open navigation menu">{{ icon('menu', 22) }}</button>
+  {{ logo() }}
+  <div class="tagline">Africa’s Business<br><strong>Intelligence Network</strong></div>
+  <nav class="main-nav" aria-label="Primary">{% for href, label in menu %}<a href="{{ href }}"{% if href == '/' ~ here or (href == '/sectors.html' and here.startswith('sector/') and here != 'sector/tech.html') or (href == '/africa.html' and here.startswith('country/')) %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+  <div class="header-actions"><button type="button" class="search-trigger" data-open="search" aria-label="Search EAIAG">{{ icon('search', 17) }}<span>Search</span></button>
+   <a class="subscribe-button" href="/#advertise">Advertise {{ icon('arrow-up-right', 15) }}</a></div>
+ </div>
+</header>
+<dialog class="mobile-nav-dialog" id="menu" aria-label="Navigation"><div class="mobile-nav-drawer">
+ <div class="mobile-nav-top">{{ logo() }}<button type="button" class="drawer-close-inline" data-close aria-label="Close navigation menu">{{ icon('x', 20) }}</button></div>
+ <nav class="mobile-nav-links" aria-label="Mobile">{% for href, label in menu + [('/#advertise', 'Advertise')] %}<a href="{{ href }}">{{ label }}{{ icon('arrow-up-right', 16) }}</a>{% endfor %}</nav>
+</div></dialog>
+<dialog class="search-dialog" id="search" aria-label="Search EAIAG"><div class="search-panel">
+ <div class="search-panel-top"><span>{{ icon('search', 17) }} Search EAIAG</span><button type="button" data-close aria-label="Close search">{{ icon('x', 20) }}</button></div>
+ <input type="search" aria-label="Search stories" placeholder="Search mining, solar, Kenya, interest rates…" autocomplete="off">
+ <div class="search-meta"><span data-search-count>Latest stories</span></div>
+ <div class="search-results"></div>
+</div></dialog>
+<noscript><nav class="noscript-nav" aria-label="Menu">{% for href, label in menu %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</nav></noscript>
+</div>
+<main id="main"{% block main_class %}{% endblock %}>{% block main %}{% endblock %}</main>
+<footer class="site-footer v2"><div class="footer-inner">
+ <div class="footer-brand">{{ logo() }}<p>World business news, and what it means for African economies and sectors. We share stories other publishers have released and link you to each one. AI drafts the summaries and an editor approves every story.</p></div>
+ <div class="footer-links">
+  <div><span>Read</span><a href="/world.html">World</a><a href="/africa.html">Africa</a><a href="/opportunities.html">Deal Window</a><a href="/sectors.html">Sectors</a><a href="/countries.html">Countries</a><a href="/events.html">Events</a><a href="/editions.html">Editions</a></div>
+  <div><span>Take part</span><a href="{{ public_url ~ '/subscribe' if public_url else '/newsletter.html' }}">Free newsletter</a>{% if public_url %}<a href="{{ public_url }}/ask">Ask EAIAG</a><a href="{{ public_url }}/contribute">Write for EAIAG</a>{% endif %}<a href="/dealroom.html">Deal room</a><a href="/diaspora.html">Diaspora</a><a href="/#advertise">Advertise</a>{% for code, (name, d) in langs.items() %}<a href="/{{ code }}/" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>{% endfor %}</div>
+  <div><span>Complaints and corrections</span><a href="mailto:engage@eaiag.com">engage@eaiag.com</a><a href="/standards.html">Our standards</a><a href="/privacy.html">Privacy</a></div>
+ </div>
+ <div class="footer-signup"><span>Free newsletter, Tuesdays and Fridays</span>
+  {% if public_url or signup_url %}<form class="signup mini" method="post" action="{{ public_url ~ '/subscribe' if public_url else signup_url }}"><label>Email<input type="email" name="{{ 'email' if public_url else 'EMAIL' }}" required maxlength="254" autocomplete="email"></label>
+  <div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"><input type="text" name="{{ 'website' if public_url else 'email_address_check' }}" tabindex="-1" autocomplete="off"></div>{% if not public_url %}<input type="hidden" name="locale" value="en">{% endif %}
+  <button class="square-button" type="submit">Subscribe</button></form>{% else %}<p>Sign-up opens soon.</p>{% endif %}{% if not public_url %}<p>Write for EAIAG: Applications open soon.</p>{% endif %}</div>
+ <div class="footer-bottom"><span>© {{ built_at.year }} EAIAG</span><span>Connecting capital, commerce and opportunity.</span></div>
 </div></footer>
+<script src="/static/site.js" defer></script>
 </body>
 </html>

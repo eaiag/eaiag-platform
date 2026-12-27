@@ -1,0 +1,18 @@
+# Pictures the site may show. Each one needs its file in eaiag/static/photos/ and an entry like this:
+#
+#   - file: container-port.jpg
+#     alt: Cargo ship leaving a container port
+#     shows: a container port            # printed as "Library photo: a container port."
+#     credit: Photo by Name on Unsplash
+#     licence: Unsplash License          # see LICENCES in eaiag/photos.py; never "Unsplash+" previews
+#     source_url: https://unsplash.com/photos/...
+#     checked: '2026-12-27'
+#     width: 1200
+#     height: 900
+#     sectors: [transport, business]
+#
+# Manus V2 pictures (checked 27 December 2026):
+#   Watermarked "Unsplash+" previews, never to be used: city-aerial, city-wide, logistics-terminal, research-lab.
+#   No watermark found, waiting for a source link: port-aerial, nairobi-expressway, johannesburg-skyline,
+#   kenya-agribusiness, africa-solar-energy.
+photos: []

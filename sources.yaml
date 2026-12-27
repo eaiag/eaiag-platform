@@ -2376,3 +2376,321 @@ sources:
     last_item: '2026-12-24'
     permitted_use: CC BY 3.0 (Global Voices attribution policy). Original summary, credit author and Global Voices, link the
       post.
+
+  # ---- Verified additions: Pilot — collect now (public-domain US gov & open APIs) (all off until the owner approves each one)
+
+  - key: us-dfc-news
+    name: U.S. International Development Finance Corporation (DFC) news
+    url: https://www.dfc.gov/rss.xml
+    kind: rss
+    family: government
+    publisher: U.S. International Development Finance Corporation
+    tier: pilot
+    status: approved
+    active: false
+    sectors: [invest, business, energy, minerals, tech, realestate, health]
+    regions: [Worldwide to Africa, Africa]
+    licence: Public domain (U.S. federal government work under 17 U.S.C. 105)
+    robots: allowed
+    terms_url: https://www.dfc.gov/terms-use
+    checked: '2026-12-27'
+    last_item: '2026-12-17'
+    permitted_use: U.S. federal government work in the public domain. Write EAIAG's own summary, credit U.S. DFC, and link to the official release. Primary feed for U.S. outbound debt, equity and political-risk financing into Africa.
+
+  - key: us-ita-trade-gov
+    name: U.S. International Trade Administration (Trade.gov) news
+    url: https://www.trade.gov/rss.xml
+    kind: rss
+    family: government
+    publisher: U.S. International Trade Administration
+    tier: excluded
+    status: excluded
+    active: false
+    sectors: [business, invest, manufacturing, transport, tech]
+    regions: [Worldwide to Africa, World]
+    licence: Public domain (U.S. federal government work under 17 U.S.C. 105)
+    robots: allowed
+    terms_url: https://www.trade.gov/website-policies
+    checked: '2026-12-27'
+    last_item: '2025-03-06'
+    permitted_use: Excluded after live dry-run inspection. Although public domain, /rss.xml is a stale default Drupal feed containing a 2025 ACD_TEST placeholder node and 2024 static pages. Do not enable until ITA publishes a live press feed.
+    notes: Live dry-run on 2026-12-27 confirmed stale Drupal test content (ACD_TEST). Kept inactive to prevent low-quality ingestion.
+
+  - key: gdelt-west-na-africa-fdi
+    name: 'GDELT discovery: Western & North American capital, mining and real estate into Africa'
+    url: https://api.gdeltproject.org/api/v2/doc/doc?query=Africa%20%28%22real%20estate%22%20OR%20mining%20OR%20%22critical%20minerals%22%20OR%20%22venture%20capital%22%20OR%20%22private%20equity%22%29%20%28%22United%20States%22%20OR%20Canada%20OR%20Europe%20OR%20UK%29&mode=artlist&format=json&maxrecords=25&timespan=2d
+    kind: gdelt
+    family: media
+    publisher: GDELT Project
+    tier: pilot
+    status: approved
+    active: false
+    sectors: [invest, minerals, realestate, business, tech]
+    regions: [Worldwide to Africa, Africa]
+    licence: Free commercial use with GDELT citation
+    robots: allowed (official open API)
+    terms_url: https://www.gdeltproject.org/about.html
+    checked: '2026-12-27'
+    permitted_use: GDELT discovery index allowed for commercial use with citation. Results arrive as /leads only; editors trace each lead to its primary source before drafting. Replaces excluded Google News RSS searches.
+
+  - key: openalex-africa-rd-2026
+    name: 'OpenAlex: African & international university R&D (2026)'
+    url: https://api.openalex.org/works?filter=authorships.institutions.country_code:ZA|KE|NG|EG|GH|MA,publication_year:2026&sort=publication_date:desc&per-page=25
+    kind: openalex
+    family: research
+    publisher: OurResearch (OpenAlex)
+    tier: pilot
+    status: approved
+    active: false
+    sectors: [education, tech, health, energy, minerals, farming]
+    regions: [Africa, Worldwide to Africa]
+    licence: CC0 (public domain) metadata; uses free EAIAG_OPENALEX_KEY
+    robots: allowed
+    terms_url: https://help.openalex.org/access/pricing/
+    checked: '2026-12-27'
+    permitted_use: 'CC0 metadata: title, venue, date and link. Uses EAIAG_OPENALEX_KEY via eaiag/apis.py. Paper text keeps its own licence: check before quoting.'
+    notes: Tracks co-authored university research linking South Africa, Kenya, Nigeria, Egypt, Ghana and Morocco with North American and European institutions.
+
+
+  # ---- Verified additions: JSON API ready after 1-line eaiag/apis.py update (1)
+
+  - key: worldbank-projects-africa-api
+    name: World Bank Projects API v2 (active African capital commitments)
+    url: https://search.worldbank.org/api/v2/projects?format=json&countrycode=KE;NG;TZ;ZA;GH;MA;RW;UG;EG&rows=45
+    kind: worldbank
+    family: open_data
+    publisher: World Bank Group
+    tier: later
+    status: summary_only
+    active: false
+    sectors: [invest, business, transport, energy, health, education, farming]
+    regions: [Africa]
+    licence: World Bank Open Data / API (facts and official project link only)
+    robots: allowed (official public API; no robots.txt on search.worldbank.org)
+    terms_url: https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets
+    checked: '2026-12-27'
+    permitted_use: Headline, commitment figures, facts and official projects.worldbank.org link only. Never copy World Bank prose or images verbatim.
+    notes: Already powers the EAIAG V2 Deal Window (/api/deals). Add `or data.get("projects")` to eaiag/apis.py worldbank() before setting tier to pilot and active to true.
+
+
+  # ---- Verified additions: Live RSS candidates awaiting terms / permission check (12)
+
+  - key: propertywheel-za
+    name: PropertyWheel
+    url: https://propertywheel.co.za/feed/
+    kind: rss
+    family: media
+    publisher: PropertyWheel
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [realestate, invest, business]
+    regions: [Southern Africa]
+    countries: [South Africa]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-21'
+    permitted_use: Do not collect until publisher terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (10 items). Strong Southern African commercial, industrial and residential property coverage.
+
+  - key: african-business
+    name: African Business
+    url: https://african.business/feed
+    kind: rss
+    family: media
+    publisher: IC Publications
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [business, invest, energy, minerals, tech, transport]
+    regions: [Africa]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-24'
+    permitted_use: Do not collect until IC Publications terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (25 items). Pan-African macro, banking, capital markets and corporate news.
+
+  - key: nairametrics
+    name: Nairametrics
+    url: https://nairametrics.com/feed/
+    kind: rss
+    family: media
+    publisher: Nairametrics
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [business, invest, realestate, oil, tech]
+    regions: [West Africa]
+    countries: [Nigeria]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-27'
+    permitted_use: Do not collect until Nairametrics terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (20 items, updated daily). West African corporate filings, FX, equities and property finance.
+
+  - key: businessday-ng
+    name: BusinessDay Nigeria
+    url: https://businessday.ng/feed/
+    kind: rss
+    family: media
+    publisher: BusinessDay Media Ltd
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [business, invest, realestate, energy, tech]
+    regions: [West Africa]
+    countries: [Nigeria]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-27'
+    permitted_use: Do not collect until BusinessDay terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (updated daily). Covers Nigerian capital markets, banking, real estate and policy.
+
+  - key: moneyweb-za
+    name: Moneyweb
+    url: https://www.moneyweb.co.za/feed/
+    kind: rss
+    family: media
+    publisher: African Media Entertainment (Moneyweb)
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [business, invest, minerals, realestate]
+    regions: [Southern Africa]
+    countries: [South Africa]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-27'
+    permitted_use: Do not collect until Moneyweb terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (10 items, updated daily). JSE equities, mining groups and listed REIT / property news.
+
+  - key: disruptafrica-current
+    name: Disrupt Africa (current domain)
+    url: https://disruptafrica.com/feed/
+    kind: rss
+    family: media
+    publisher: Disrupt Africa
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [tech, invest, business]
+    regions: [Africa]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-24'
+    permitted_use: Do not collect until Disrupt Africa terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Replaces excluded legacy hyphenated disrupt-africa.com feed (which stopped in Jan 2024). Current unhyphenated domain is live with 10 recent items.
+
+  - key: weetracker
+    name: WeeTracker
+    url: https://weetracker.com/feed/
+    kind: rss
+    family: media
+    publisher: WeeTracker Media
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [tech, invest, business]
+    regions: [Africa]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-22'
+    permitted_use: Do not collect until WeeTracker terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (8 items). African venture capital deals, exits and startup analysis.
+
+  - key: techcrunch
+    name: TechCrunch
+    url: https://techcrunch.com/feed/
+    kind: rss
+    family: media
+    publisher: TechCrunch
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [tech, invest]
+    regions: [Worldwide to Africa, World]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-26'
+    permitted_use: Do not collect until TechCrunch terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (20 items). North American VC, AI infrastructure and global tech deals relevant to Worldwide to Africa.
+
+  - key: crunchbase-news
+    name: Crunchbase News
+    url: https://news.crunchbase.com/feed/
+    kind: rss
+    family: media
+    publisher: Crunchbase Inc.
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [invest, tech, business]
+    regions: [Worldwide to Africa, World]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-23'
+    permitted_use: Do not collect until Crunchbase terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (10 items). North American and global venture funding flows, M&A and investor trends.
+
+  - key: mit-news
+    name: MIT News
+    url: https://news.mit.edu/rss/feed
+    kind: rss
+    family: research
+    publisher: Massachusetts Institute of Technology
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [tech, education, energy, health]
+    regions: [Worldwide to Africa, World]
+    licence: MIT News Office (check republishing/attribution terms for commercial summary use)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-24'
+    permitted_use: Review MIT News attribution terms before enabling. Write EAIAG's own summary, credit MIT News, and link to the original story; never copy photos without separate credit clearance.
+    notes: Verified HTTP 200 (50 items). North American R&D, AI, clean energy, biotech and higher-education breakthroughs.
+
+  - key: phys-org
+    name: Phys.org Science & Technology
+    url: https://phys.org/rss-feed/
+    kind: rss
+    family: research
+    publisher: Science X Network (Phys.org)
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [tech, education, energy, environment]
+    regions: [Worldwide to Africa, World]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-26'
+    permitted_use: Do not collect until Science X / Phys.org terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (30 items). Broad Western and international scientific R&D coverage.
+
+  - key: sciencedaily-tech
+    name: 'ScienceDaily: Top Technology'
+    url: https://www.sciencedaily.com/rss/top/technology.xml
+    kind: rss
+    family: research
+    publisher: ScienceDaily
+    tier: pilot_pending
+    status: check_terms
+    active: false
+    sectors: [tech, education, energy]
+    regions: [Worldwide to Africa, World]
+    licence: Commercial publisher (terms check required before automated collection)
+    robots: allowed
+    checked: '2026-12-27'
+    last_item: '2026-12-26'
+    permitted_use: Do not collect until ScienceDaily terms are reviewed or written permission is obtained. Intended for original attributed summaries and outbound links only.
+    notes: Verified HTTP 200 (60 items). Daily university and lab technology research releases.

@@ -3,6 +3,12 @@
 Checked on 19 December 2026. The machine-readable list is [`sources.yaml`](../sources.yaml); `eaiag sources` loads it.
 
 
+## Update, 27 December 2026
+
+17 sources from the Manus and Codex review were added, **all switched off**. Twelve need their terms checked, one (Trade.gov) is
+stale and excluded, and four need the owner's approval: US DFC news, a GDELT search, an OpenAlex search and World Bank projects.
+World Bank projects carry their approval date, so the seven-day rule will reject most of them as news.
+
 ## Update, 25 December 2026
 
 **Added** (feed and terms read on 25 December; their first live run comes after this change is merged):

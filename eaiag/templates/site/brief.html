@@ -1,31 +1,31 @@
-{% extends "base.html" %}{% from "_card.html" import place %}{% from "_ad.html" import slot %}
+{% extends "base.html" %}{% from "_v2.html" import place, sector, img, when %}{% from "_icons.html" import icon %}{% from "_ad.html" import slot %}
 {% block title %}{{ brief.headline }} | EAIAG{% endblock %}
 {% block description %}{{ brief.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}{% if photo %}<meta property="og:image" content="{{ site_url }}/static/photos/{{ photo.file }}">
+{% endif %}{% endblock %}
+{% block main_class %} class="v2"{% endblock %}
 {% block main %}
-<article class="band"><div class="wrap article">
- <div class="meta">{% for s in brief.sectors %}<a class="pill" href="/sector/{{ s }}.html">{{ sector_label(s) }}</a>{% endfor %}<span>{{ place(brief) }}</span></div>
-<h1>{{ brief.headline }}</h1>
- <p class="lede">{{ brief.summary }}</p>
- {% set main = brief.sources[0] if brief.sources else none %}{% if main and main.url and main.url|safe_url != '#' %}<p class="go"><a class="cta source-btn" href="{{ main.url|safe_url }}" rel="noopener">Read the full story at {{ main.publisher or 'the source' }}</a></p>
- {% if brief.item and brief.item.published_at %}<p class="note">Published there on {{ brief.item.published_at|day }}.</p>{% endif %}{% endif %}
- {% if translations %}<p class="note langs">Also in: {% for code, tr in translations.items() %}<a href="/{{ code }}/brief/{{ brief.id }}.html" hreflang="{{ code }}" lang="{{ code }}">{{ langs[code][0] }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
- {% if brief.byline %}<p class="byline">By {{ brief.byline }}</p>{% endif %}
- {% if brief.disclosure %}<p class="note"><strong>Disclosure:</strong> {{ brief.disclosure }}</p>{% endif %}
- <p class="note"><span class="label {{ brief.label }}">{{ labels[brief.label][0] }}.</span> {{ labels[brief.label][1] }}</p>
- <div class="three">
-  <div><h3>Reported fact</h3>{{ brief.reported_fact }}</div>
-  <div><h3>Official claim</h3>{{ brief.claim or 'None stated.' }}</div>
-  <div><h3>Our analysis</h3>{{ brief.analysis }}</div>
- </div>
+<article class="story">
+ <div class="drawer-kicker"><span class="label-tick"></span>{% for s in brief.sectors %}<a href="/sector/{{ s }}.html">{{ sector_label(s) }}</a>{% endfor %}<span>· {{ place(brief) }}</span></div>
+ <h1>{{ brief.headline }}</h1>
+ <p class="drawer-dek">{{ brief.summary }}</p>
+ <div class="drawer-byline">{% if brief.byline %}<span>By {{ brief.byline }}</span>{% endif %}{% if brief.item and brief.item.published_at %}<span>Published by the source on {{ brief.item.published_at|day }}</span>{% endif %}<span>{{ labels[brief.label][0] }}</span></div>
+ {% set main = brief.sources[0] if brief.sources else none %}{% if main and main.url and main.url|safe_url != '#' %}<a class="source-btn" href="{{ main.url|safe_url }}" rel="noopener">Read the full story at {{ main.publisher or 'the source' }} {{ icon('external-link', 16) }}</a>{% endif %}
+ {% if photo %}<figure class="story-photo">{{ img(photo, eager=True, class='drawer-hero-img') }}<figcaption>Library photo: {{ photo.shows }}. {{ photo.credit }}</figcaption></figure>{% endif %}
+ {% if translations %}<p class="small">Also in: {% for code, tr in translations.items() %}<a href="/{{ code }}/brief/{{ brief.id }}.html" hreflang="{{ code }}" lang="{{ code }}">{{ langs[code][0] }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
+ {% if brief.disclosure %}<p class="small"><strong>Disclosure:</strong> {{ brief.disclosure }}</p>{% endif %}
+ {% if brief.deadline or brief.stage %}<div class="story-deal"><span>Investment opportunity{% if stage_labels.get(brief.stage) %} · {{ stage_labels[brief.stage] }}{% endif %}</span>{% if brief.deadline %}<strong>Closes {{ brief.deadline|day }}</strong><p>{{ brief.deadline_note }} Always confirm on the official notice before applying.</p>{% endif %}</div>{% endif %}
+ <section class="story-part"><h2>Reported fact</h2><p>{{ brief.reported_fact }}</p></section>
+ <section class="story-part"><h2>Official claim</h2><p>{{ brief.claim or 'None stated.' }}</p></section>
+ <section class="story-part analysis"><h2>Our analysis</h2><p>{{ brief.analysis|plain_analysis }}</p></section>
+ <p class="small"><strong>{{ labels[brief.label][0] }}.</strong> {{ labels[brief.label][1] }}</p>
  {{ slot(ads.get('home')) }}
- {% if brief.stage or brief.deadline %}<p><span class="opp-tag">Opportunity{% if brief.stage and stage_labels.get(brief.stage) %} · {{ stage_labels[brief.stage] }}{% endif %}</span></p>{% endif %}
- {% if brief.deadline %}<p class="deadline">Closes {{ brief.deadline|day }}</p><p class="note">{{ brief.deadline_note }} Always confirm on the official notice before applying.</p>{% endif %}
- <h2>Sources</h2>
- <ul class="links">{% for s in brief.sources %}<li>{% if s.url %}<a href="{{ s.url|safe_url }}" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}<br><span class="note">{{ s.publisher }}</span></li>{% endfor %}</ul>
- {% if brief.explore_links %}<h2>Explore further</h2>
- <ul class="links explore">{% for l in brief.explore_links %}<li><a href="{{ l.url|safe_url }}" rel="noopener">{{ l.title }}</a>{% if l.kind %}<br><span class="note">{{ l.kind }}</span>{% endif %}</li>{% endfor %}</ul>
- <p class="note">Added by the editor for context. Not sources for this brief.</p>{% endif %}
- {% if brief.corrections %}<h2>Corrections</h2><ul class="links">{% for c in brief.corrections %}<li>{{ c.date }}: {{ c.text }}</li>{% endfor %}</ul>{% endif %}
- <p class="note" style="margin-top:48px">See an error? Write to <a href="mailto:engage@eaiag.com">engage@eaiag.com</a>. Approved by an EAIAG editor on {{ brief.approved_at|eat }}. {{ 'Written by the contributor.' if brief.contributor_id else 'AI-assisted draft.' }}</p>
-</div></article>
+ {% set link = site_url ~ '/brief/' ~ brief.id %}<p class="share"><span>Share this story</span><a href="https://wa.me/?text={{ (brief.headline ~ ' ' ~ link)|urlencode }}" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text={{ brief.headline|urlencode }}&amp;url={{ link|urlencode }}" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ link|urlencode }}" rel="noopener">LinkedIn</a></p>
+ <h2 class="story-h">Sources</h2><ul class="story-list">{% for s in brief.sources %}<li>{% if s.url %}<a href="{{ s.url|safe_url }}" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}<span>{{ s.publisher }}</span></li>{% endfor %}</ul>
+ {% if brief.explore_links %}<h2 class="story-h">Explore further</h2><ul class="story-list">{% for l in brief.explore_links %}<li><a href="{{ l.url|safe_url }}" rel="noopener">{{ l.title }}</a><span>{{ l.kind }}</span></li>{% endfor %}</ul><p class="small">Added by the editor for context. Not sources for this brief.</p>{% endif %}
+ {% if brief.corrections %}<h2 class="story-h">Corrections</h2><ul class="story-list">{% for c in brief.corrections %}<li>{{ c.date }}: {{ c.text }}</li>{% endfor %}</ul>{% endif %}
+ {% if related %}<h2 class="story-h">More in {{ sector_label(brief.sectors[0])|lower_first }}</h2><ul class="story-list related">{% for r in related %}<li><a href="/brief/{{ r.id }}.html">{{ r.headline }}</a><span>{{ place(r) }} · {{ when(r) }}</span></li>{% endfor %}</ul>{% endif %}
+ <p class="small">See an error? Write to <a href="mailto:engage@eaiag.com">engage@eaiag.com</a>. Approved by an EAIAG editor on {{ brief.approved_at|eat }}. {{ 'Written by the contributor.' if brief.contributor_id else 'AI-assisted draft.' }}</p>
+</article>
 {% endblock %}
