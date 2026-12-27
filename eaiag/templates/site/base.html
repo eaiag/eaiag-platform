@@ -5,18 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}EAIAG{% endblock %}</title>
 <meta name="description" content="{% block description %}World business news, and what it means for Africa. Free, short and linked to the original source.{% endblock %}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" href="/static/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/site.css">
 <link rel="alternate" type="application/rss+xml" title="EAIAG" href="/feed.xml">
-{% block alternates %}{% endblock %}
+{% if page is defined and page.endswith('.html') and not page.startswith('edition/') %}<link rel="canonical" href="{{ site_url }}/{{ '' if page == 'index.html' else page[:-5] }}">
+{% endif %}<meta property="og:site_name" content="EAIAG">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+{% block og_image %}{% endblock %}{% block alternates %}{% endblock %}
 </head>
 <body>
+<a class="skip" href="#main">Skip to the stories</a>
 {% set here = page|default('') %}
+<div class="dateline"><div class="wrap"><span>{{ built_at|longday if built_at is defined else 'World business news for Africa' }}</span><a href="mailto:engage@eaiag.com?subject=Advertising%20on%20EAIAG">Advertise</a></div></div>
 <header class="top"><div class="wrap">
  <a class="logo" href="/">EAIAG</a>
  <nav class="main" aria-label="Main">{% for href, label in [('world', 'World'), ('africa', 'Africa'), ('sectors', 'Sectors'), ('opportunities', 'Opportunities')] %}<a href="/{{ href }}.html"{% if here == href ~ '.html' or (href == 'sectors' and here.startswith('sector/')) or (href == 'africa' and here.startswith('country/')) %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
 </div></header>
-<main>{% block main %}{% endblock %}</main>
+<main id="main">{% block main %}{% endblock %}</main>
 <footer class="band"><div class="wrap">
  <div><h3>EAIAG</h3><p>World business news, and what it means for African economies and sectors. We share stories other publishers have released and link you to each one. AI drafts the summaries and an editor approves every story. <a href="/standards.html">Our standards</a></p></div>
  <div><h3>Complaints and corrections</h3><p>Something wrong, or a story you want taken down? Write to <a href="mailto:engage@eaiag.com">engage@eaiag.com</a>. Corrections are listed on the <a href="/standards.html">standards page</a>.</p></div>

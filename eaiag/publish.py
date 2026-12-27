@@ -21,7 +21,7 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import freshness, taxonomy
+from . import freshness, photos, taxonomy
 from .db import audit
 from .models import Brief, Edition
 
@@ -36,6 +36,9 @@ EDITION_KINDS = {
 NEWSLETTER_KINDS = ("tue", "fri")
 TARGET_BRIEFS = (5, 8)
 HOME_STORIES = 20
+LEAD_STORIES = 4      # the changing lead and the top stories beside it
+HOME_OPPORTUNITIES = 6
+RELATED_STORIES = 3
 LIST_STORIES = 60
 
 
@@ -71,6 +74,9 @@ def _environment() -> Environment:
     env.filters["day"] = lambda d: d.strftime("%d %B %Y") if d else ""
     # Links to other sites: only http(s), whatever reached the database (defence in depth).
     env.filters["safe_url"] = lambda u: u if isinstance(u, str) and u.strip().lower().startswith(("https://", "http://")) else "#"
+    env.filters["longday"] = lambda dt: f"{dt.astimezone(EAT):%A}, {dt.astimezone(EAT).day} {dt.astimezone(EAT):%B %Y}" if dt else ""
+    # "Mining and minerals" inside a line becomes "mining and minerals", but "AI" stays "AI".
+    env.filters["lower_first"] = lambda t: t[:1].lower() + t[1:] if t and not t[:2].isupper() else t
     # The heading already says it is analysis, so the word is not repeated in lists.
     env.filters["plain_analysis"] = lambda t: _capital(re.sub(r"^\s*(?:interpretation|analysis)\s*:\s*", "", t or "", flags=re.IGNORECASE))
     from .dealroom import slug as _country_slug
@@ -169,11 +175,19 @@ def build_site(session: Session, site_dir: Path, site_url: str, now: datetime | 
     # Home: the latest morning first, and within it world news leads, newest first (owner, Dec 2026).
     front = sorted(briefs, key=lambda b: (b.edition_id or 0, b.region == taxonomy.GLOBAL,
                                           _aware((b.item.published_at if b.item else None) or b.approved_at or now)), reverse=True)
-    write("index.html", "index.html", briefs=front[:HOME_STORIES], today=today)
+    library = photos.load()
+    leads: list[tuple[Brief, photos.Photo | None]] = []
+    for b in front[:LEAD_STORIES]:  # never the same picture twice side by side
+        leads.append((b, photos.pick(library, b.sectors, used={p.file for _, p in leads if p})))
+    open_now = sorted((b for b in briefs if b.deadline and b.deadline >= today), key=lambda b: b.deadline)
+    write("index.html", "index.html", leads=leads, more=front[LEAD_STORIES:HOME_STORIES],
+          opportunities=open_now[:HOME_OPPORTUNITIES], today=today)
     from . import translate
     translations = translate.approved_for(session, [b.id for b in briefs])
     for brief in briefs:
-        write(f"brief/{brief.id}.html", "brief.html", brief=brief, translations=translations.get(brief.id, {}))
+        write(f"brief/{brief.id}.html", "brief.html", brief=brief, translations=translations.get(brief.id, {}),
+              photo=photos.pick(library, brief.sectors),
+              related=[b for b in front if brief.sectors and brief.sectors[0] in b.sectors and b.id != brief.id][:RELATED_STORIES])
     for lang in translate.LANGS:
         done = [(b, translations[b.id][lang]) for b in briefs if lang in translations.get(b.id, {})]
         for b, t in done:

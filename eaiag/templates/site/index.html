@@ -1,10 +1,36 @@
-{% extends "base.html" %}{% from "_card.html" import card %}{% from "_ad.html" import slot %}
+{% extends "base.html" %}{% from "_card.html" import card, tag, africa_line, foot, photo, place %}{% from "_ad.html" import slot %}
 {% block title %}EAIAG: world business news, and what it means for Africa{% endblock %}
 {% block main %}
-<section class="band front"><div class="wrap">
+<div class="front">
+<section class="wrap" aria-label="Lead stories">
  <h1 class="front-title">World business news, and what it means for Africa</h1>
- {% if briefs %}<div class="grid" id="feed">{% for b in briefs %}{{ card(b, lead=loop.first) }}{% if loop.index == 3 or (loop.last and loop.index < 3) %}{{ slot(ads.get('home')) }}{% endif %}{% endfor %}</div>
- <p class="onward"><a href="/world.html">All world stories</a><a href="/africa.html">All Africa stories</a><a href="/opportunities.html">Open opportunities</a></p>
- {% else %}{{ slot(ads.get('home')) }}<p>The first stories have not been published yet.</p>{% endif %}
-</div></section>
+ {% if leads %}<div class="leads" id="feed">
+  <div class="lead-main">
+   {% if leads|length > 1 %}<input class="lead-radio" type="radio" name="lead" id="lead-auto" checked aria-label="Change the lead story automatically">{% for b, p in leads %}<input class="lead-radio" type="radio" name="lead" id="lead-{{ loop.index }}" aria-label="Show lead story {{ loop.index }} and stop: {{ b.headline }}">{% endfor %}{% endif %}
+   <div class="lead-stage n{{ leads|length }}" style="--n:{{ leads|length }}">
+    {% for b, p in leads %}<article class="lead-story s{{ loop.index }}{{ ' has-photo' if p }}" style="--i:{{ loop.index0 }}">
+     <div class="lead-copy">{{ tag(b) }}<h2><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h2>{% if not p and b.analysis %}<p class="lead-sum">{{ b.summary }}</p>{% endif %}{{ africa_line(b) }}{{ foot(b) }}</div>
+     {{ photo(p, eager=loop.first) }}
+    </article>{% endfor %}
+   </div>
+   {% if leads|length > 1 %}<div class="lead-pick" aria-hidden="true"><label for="lead-auto">Auto</label>{% for b, p in leads %}<label for="lead-{{ loop.index }}">{{ loop.index }}</label>{% endfor %}<span class="lead-hint">Choose a number to stop on that story</span></div>{% endif %}
+  </div>
+  {% if leads|length > 1 %}<div class="top-list"><h2>Top stories</h2>
+   {% for b, p in leads[1:] %}<article>{{ tag(b) }}<h3><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h3>{{ foot(b) }}</article>{% endfor %}
+  </div>{% endif %}
+ </div>{% else %}<p>The first stories have not been published yet.</p>{% endif %}
+ {{ slot(ads.get('home')) }}
+</section>
+{% if more %}<section class="wrap band-in"><div class="section-head"><h2>Latest</h2></div>
+ <div class="grid">{% for b in more %}{{ card(b) }}{% endfor %}</div>
+</section>{% endif %}
+{% if leads %}<div class="wrap"><p class="onward"><a href="/world.html">All world stories</a><a href="/africa.html">All Africa stories</a><a href="/sectors.html">Choose a sector</a></p></div>{% endif %}
+{% if opportunities %}<section class="opps" aria-labelledby="opps-title"><div class="wrap">
+ <div class="section-head"><h2 id="opps-title">Open opportunities</h2><p class="note">Nearest closing date first. Confirm on the official notice before applying.</p></div>
+ <table class="opp-table"><thead><tr><th scope="col">Opportunity</th><th scope="col">Where</th><th scope="col">Closes</th></tr></thead><tbody>
+ {% for b in opportunities %}<tr><td><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a></td><td>{{ place(b) }}</td><td><time datetime="{{ b.deadline.isoformat() }}">{{ b.deadline|day }}</time></td></tr>{% endfor %}
+ </tbody></table>
+ <p class="onward"><a href="/opportunities.html">All opportunities</a></p>
+</div></section>{% else %}<div class="band-in"></div>{% endif %}
+</div>
 {% endblock %}
