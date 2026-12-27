@@ -9,6 +9,7 @@ venv/
 logs/
 .pytest_cache/
 /shorts/
+/voice/
 email-outbox/
 data/
 review/

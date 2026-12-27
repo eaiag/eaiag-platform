@@ -143,13 +143,23 @@ def cmd_shorts(args, settings) -> int:
     from .shorts import service
     from .shorts.plan import plan_day
 
+    if args.action == "voice":
+        from .shorts import voice
+        for path in voice.download(settings.voice_dir):
+            print(f"Ready: {path}")
+        return 0
     day = date.fromisoformat(args.date) if args.date else datetime.now(settings.timezone).date()
     with session_scope(settings.database_url) as s:
         if args.action == "plan":
             for p in plan_day(s, day):
                 print(f"{p.slot.at:%H:%M} EAT  {p.slot.segment:<18} {p.slot.fmt:<11} briefs {[b.id for b in p.briefs]}")
         elif args.action == "render":
-            made = service.render_day(s, day, settings.shorts_dir, settings.site_url, args.aspects.split(",") if args.aspects else None)
+            narrator = None
+            if settings.shorts_voice and plan_day(s, day):
+                from .shorts.voice import Narrator
+                narrator = Narrator(settings.shorts_voice, settings.voice_dir)
+            made = service.render_day(s, day, settings.shorts_dir, settings.site_url, args.aspects.split(",") if args.aspects else None,
+                                      narrator)
             print(f"Rendered {len(made)} shorts into {settings.shorts_dir}. Each needs an editor's approval.")
         elif args.action in ("approve", "reject"):
             if not args.key or not args.editor:
@@ -266,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--signed-off", default="", help="draft numbers whose specialist sign-off the owner gives")
     p.add_argument("--by", default="owner", help="name recorded as the approver")
     p = sub.add_parser("shorts", help="plan, render, review and release EAIAG Shorts (posting is off by default)")
-    p.add_argument("action", choices=["plan", "render", "approve", "reject", "outbox"])
+    p.add_argument("action", choices=["plan", "voice", "render", "approve", "reject", "outbox"])
     p.add_argument("--date", help="YYYY-MM-DD, default today in EAT")
     p.add_argument("--aspects", help="comma list of 9x16,1x1,16x9 (default all)")
     p.add_argument("--key", help="short key for approve or reject, e.g. 2026-12-22-0730")

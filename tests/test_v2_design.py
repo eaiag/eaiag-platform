@@ -227,7 +227,7 @@ def test_no_manus_badge_script_or_name_on_any_page(session, tmp_path):
 def test_shorts_job_installs_what_it_needs():
     steps = yaml.safe_load((ROOT / ".github/workflows/pipeline.yml").read_text(encoding="utf-8"))["jobs"]["run"]["steps"]
     run = next(s["run"] for s in steps if s.get("name") == "Render Shorts")
-    assert run.index("apt-get update") < run.index("ffmpeg") < run.index('".[shorts]"') < run.index("eaiag shorts render")
+    assert run.index("apt-get update") < run.index("ffmpeg") < run.index('".[shorts,voice]"') < run.index("eaiag shorts voice") < run.index("eaiag shorts render")
 
 
 def test_old_draft_with_cut_off_wording_cannot_be_approved(session):

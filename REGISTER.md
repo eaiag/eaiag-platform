@@ -34,4 +34,4 @@ public until the owner merges it and turns publishing on.
 |---|---|---|
 | New Shorts look: website colours, ChatGPT layout ("go ahead but let see them first") | Built, waiting for the owner to see the samples | `test_the_new_look_uses_the_website_colours`, `test_large_figure_is_copied_and_never_chosen_between_two`, `test_source_line_and_photo_credit`. Not merged |
 | Sentences no longer break after "Dr." or "p.m." | Built | `test_abbreviations_do_not_break_sentences` |
-| Computer voice | Not started | Second step, after the owner approves a sample |
+| "the have no audio" (27 Dec) | Built, waiting for the owner to choose the voice | `test_the_voice_sets_the_pace_and_is_in_the_video`, `test_a_missing_voice_stops_the_render`. Samples checked by speech recognition, not by ear |

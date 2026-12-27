@@ -134,8 +134,8 @@ def source_line(brief) -> str:
 class Painter:
     """Draws one short at one size: a picture area and a text area that never overlap."""
 
-    def __init__(self, w: int, h: int):
-        self.w, self.h = w, h
+    def __init__(self, w: int, h: int, voiced: bool = False):
+        self.w, self.h, self.voiced = w, h, voiced
         self.u = min(w, h) / 1080  # one unit at 1080 px on the short side
         self.pad = int(72 * self.u)
         self.wide = w > h * 1.3
@@ -263,7 +263,7 @@ class Painter:
                     break
             d.text((x, y), text, font=font, fill=soft, anchor="lm")
 
-        one_line(source_line(brief) if scene.kind != "end" else "Every story links to its publisher", x0 + lw + 22 * u, fy + 23 * u, 27)
+        one_line(source_line(brief) if scene.kind != "end" else ("Computer voice. " if self.voiced else "") + "Every story links to its publisher", x0 + lw + 22 * u, fy + 23 * u, 27)
         if photo:
             one_line(f"Library photo: {photo.shows}. {photo.credit}", x0, fy + 74 * u, 23)
         # The words.
@@ -372,9 +372,11 @@ def scene_photos(plan: ShortPlan) -> list[photos.Photo | None]:
     return chosen
 
 
-def _encoder(w: int, h: int, out: Path) -> subprocess.Popen:
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
-           "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", "-an", str(out)]
+def _encoder(w: int, h: int, out: Path, sound: Path | None = None) -> subprocess.Popen:
+    # Speech at the usual loudness for social video, so it is as loud as the videos around it.
+    audio = ["-i", str(sound), "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "128k", "-ar", "48000"] if sound else ["-an"]
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", *audio[:2 if sound else 0],
+           "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", *audio[2 if sound else 0:], str(out)]
     return subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
 
@@ -390,7 +392,7 @@ def _srt(scenes: list[Scene]) -> str:
     return "\n".join(out)
 
 
-def post_text(plan: ShortPlan, channel: str, site_url: str) -> str:
+def post_text(plan: ShortPlan, channel: str, site_url: str, voiced: bool = False) -> str:
     """The caption for one channel: EAIAG's summary in 50 to 100 words, links and attribution."""
     from .plan import sentences
     lead = plan.briefs[0]
@@ -405,7 +407,7 @@ def post_text(plan: ShortPlan, channel: str, site_url: str) -> str:
     tags += ["#" + "".join(p.title() for p in taxonomy.sector_label(s).replace("and", " ").split()) for s in lead.sectors[:1]]
     tags += ["#" + c.replace(" ", "").replace("'", "") for c in lead.countries[:2]]
     link = brief_link(site_url, lead.id, channel, f"short-{plan.key}")
-    label = "Reported. Summary by EAIAG. Read the full story on eaiag.com."
+    label = "Reported. Summary by EAIAG. Read the full story on eaiag.com." + (" Read by a computer voice." if voiced else "")
     if channel == "x":  # 280 characters: headline, link and label only
         short = lead.headline if len(lead.headline) <= 150 else lead.headline[:147] + "…"
         return f"{short}\n{link}\nReported. Full story on EAIAG.\n{' '.join(tags[:3])}"
@@ -416,7 +418,7 @@ def post_text(plan: ShortPlan, channel: str, site_url: str) -> str:
 
 
 def render_plan(plan: ShortPlan, out_root: Path, site_url: str, aspects: list[str] | None = None,
-                carousel: bool = True) -> dict:
+                carousel: bool = True, narrator=None) -> dict:
     """Render one short: a video per aspect ratio, captions, carousel, per-channel captions and a manifest."""
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg is not installed. It is free: https://ffmpeg.org/download.html")
@@ -426,12 +428,16 @@ def render_plan(plan: ShortPlan, out_root: Path, site_url: str, aspects: list[st
     lead = plan.briefs[0]
     qr_link = brief_link(site_url, lead.id, "qr", f"short-{plan.key}")
     pictures = scene_photos(plan)
+    sound = None
+    if narrator is not None:  # the words set the pace: each scene lasts as long as they take to say
+        sound = out / "voice.wav"
+        narrator.narrate(plan, sound)
     for aspect in aspects or list(ASPECTS):
         w, h = ASPECTS[aspect]
-        painter = Painter(w, h)
+        painter = Painter(w, h, voiced=narrator is not None)
         qr = _qr(qr_link, int(300 * painter.u))
         target = out / f"video-{aspect}.mp4"
-        encoder = _encoder(w, h, target)
+        encoder = _encoder(w, h, target, sound)
         clock, shown = 0.0, 0
         try:
             for i, scene in enumerate(plan.scenes):
@@ -449,6 +455,8 @@ def render_plan(plan: ShortPlan, out_root: Path, site_url: str, aspects: list[st
         if failed:
             raise RuntimeError(f"ffmpeg could not make {target.name}")
         files[f"video_{aspect}"] = f"video-{aspect}.mp4"
+    if sound:
+        sound.unlink()  # it is inside the videos now
     (out / "captions.srt").write_text(_srt(plan.scenes), encoding="utf-8")
     files["captions"] = "captions.srt"
     (out / "voiceover-script.txt").write_text(
@@ -464,7 +472,7 @@ def render_plan(plan: ShortPlan, out_root: Path, site_url: str, aspects: list[st
                 .save(out / f"carousel-{i + 1}.png")
         files["carousel"] = [f"carousel-{i + 1}.png" for i in range(len(slides))]
     for channel in CHANNELS:
-        (out / f"post-{channel}.txt").write_text(post_text(plan, channel, site_url), encoding="utf-8")
+        (out / f"post-{channel}.txt").write_text(post_text(plan, channel, site_url, voiced=narrator is not None), encoding="utf-8")
     files["posts"] = [f"post-{c}.txt" for c in CHANNELS]
     manifest = {
         "key": plan.key, "segment": plan.slot.segment, "format": plan.slot.fmt,
@@ -472,7 +480,7 @@ def render_plan(plan: ShortPlan, out_root: Path, site_url: str, aspects: list[st
         "briefs": [b.id for b in plan.briefs], "seconds": sum(s.seconds for s in plan.scenes),
         "links": {"eaiag": brief_link(site_url, lead.id, "short", f"short-{plan.key}"),
                   "sources": [s.get("url") for s in lead.sources or [] if str(s.get("url", "")).startswith(("http://", "https://"))]},
-        "label": "Reported", "files": files,
+        "label": "Reported", "voice": narrator.voice if narrator else "", "files": files,
         "posting": "off until an editor approves this short and the owner switches posting on",
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

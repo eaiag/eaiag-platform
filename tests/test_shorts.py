@@ -9,7 +9,7 @@ pytest.importorskip("PIL")
 pytest.importorskip("segno")
 
 from eaiag.models import Brief, Short
-from eaiag.shorts import service
+from eaiag.shorts import service, voice
 from eaiag.shorts import render
 from eaiag.shorts.plan import ASPECTS, FORMATS, plan_day, sentences
 from eaiag.shorts.render import Painter, figure_in, post_text, render_plan, scene_photos, source_line
@@ -129,3 +129,53 @@ def test_the_new_look_uses_the_website_colours(session, aspect):
                 painter.frame(plan, scene, i, len(plan.scenes), t, None, clock=0.5, photo=photo)
             img = painter.frame(plan, scene, i, len(plan.scenes), 1.0, None, clock=1.0, photo=photo)
             assert img.size == ASPECTS[aspect] and img.getpixel((painter.pad + 3, int(60 * painter.u))) == render.RED
+
+
+# ---- The voice
+
+@pytest.mark.parametrize("text, expected", [
+    ("worth US$290 million, up 10.9%", "worth 290 million US dollars, up 10.9 percent"),
+    ("KES 1.5bn and £4", "1.5 billion Kenyan shillings and 4 pounds"),
+    ("a 10 GW target", "a 10 gigawatts target"),
+    ("Read the full brief at eaiag.com", "Read the full brief at E, A, I, A, G, dot com"),
+    ("by 11:59 p.m. EST", "by 11:59 p.m. Eastern Time"),
+])
+def test_amounts_and_names_are_said_properly(text, expected):
+    assert voice.spoken(text) == expected
+
+
+class _Tone(voice.Narrator):
+    """Stands in for the 200 MB voice: one second of tone for each line."""
+    voice = "bf_emma"
+
+    def __init__(self):
+        self.lines = []
+
+    def say(self, text):
+        np = pytest.importorskip("numpy")
+        self.lines.append(text)
+        return (0.3 * np.sin(np.arange(24000) * 0.06)).astype("float32"), 24000
+
+
+@needs_ffmpeg
+def test_the_voice_sets_the_pace_and_is_in_the_video(session, tmp_path):
+    pytest.importorskip("numpy")
+    _briefs(session)
+    plan = next(p for p in plan_day(session, DAY) if p.slot.fmt == "flash")
+    narrator = _Tone()
+    manifest = render_plan(plan, tmp_path, "https://eaiag.com", aspects=["1x1"], carousel=False, narrator=narrator)
+    assert len(narrator.lines) == len(plan.scenes) and all(s.seconds == 2.0 for s in plan.scenes)
+    probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration", "-of", "json",
+                                       str(tmp_path / plan.key / "video-1x1.mp4")], capture_output=True, text=True, encoding="utf-8",
+                                      check=True).stdout)["streams"]
+    lengths = {s["codec_type"]: float(s["duration"]) for s in probe}
+    assert abs(lengths["video"] - 2 * len(plan.scenes)) < 0.1 and abs(lengths["audio"] - lengths["video"]) < 0.2
+    assert manifest["voice"] == "bf_emma" and not (tmp_path / plan.key / "voice.wav").exists()
+    assert "computer voice" in (tmp_path / plan.key / "post-linkedin.txt").read_text(encoding="utf-8")
+
+
+def test_a_missing_voice_stops_the_render(tmp_path):
+    with pytest.raises(voice.VoiceError, match="eaiag shorts voice"):
+        voice.Narrator("bf_emma", tmp_path)
+    with pytest.raises(voice.VoiceError, match="Unknown voice"):
+        voice.Narrator("somebody", tmp_path)

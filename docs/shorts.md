@@ -29,6 +29,10 @@ Each short is written to `shorts/<date>-<time>/`:
 
 On screen: a picture above and the words below. The picture is a registered library photo that matches the story's main sector (`eaiag/photos.yaml`), with its credit; when there is none, it is the moving dotted map of Africa with the story's countries marked. The words are the headline, up to three sentences of the summary, the closing date for an opportunity, and an end card with a QR code and @eaiag1. A sentence with exactly one amount shows it large, copied exactly; with two or more, none is picked out. The Reported label and the source are always visible. Colours and fonts are the website's. The bottom of a 9:16 video is left empty because TikTok, Reels and Shorts cover it with their own buttons. Every word comes from the published brief, so the editor's approval covers it.
 
+## The voice
+
+A free computer voice reads the headline and the sentences on screen, and nothing else. It is Kokoro (Apache 2.0 licence): it runs on our own machine, so there is no fee, no account and no text sent anywhere. Set `EAIAG_SHORTS_VOICE` to `bf_emma` (British woman) or `bm_george` (British man), install `pip install -e ".[voice]"` and run `eaiag shorts voice` once to download it (about 200 MB, checked against a fingerprint). With a voice, each scene lasts as long as its words take to say, so the lengths in the table are a guide. The end card and the captions say that it is a computer voice. If a voice is set and cannot be used, rendering stops instead of making silent videos.
+
 ## Review and posting
 
 1. `eaiag shorts render` (cron, 05:00 EAT) renders the day and records each short as `rendered`.
