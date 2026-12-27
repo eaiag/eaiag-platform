@@ -9,11 +9,13 @@ import pytest
 import yaml
 
 from conftest import NOW
-from eaiag import photos
+from eaiag import freshness, photos
 from eaiag.apis import worldbank
 from eaiag.models import Ad, Brief, Item, Source
 from eaiag.publish import build_site
+from eaiag.review import blocker
 from eaiag.sources import read_registry
+from eaiag.workflow import WorkflowError, approve
 
 ROOT = Path(__file__).parent.parent
 
@@ -210,3 +212,43 @@ def test_new_sources_are_registered_but_off():
            "propertywheel-za", "african-business", "nairametrics", "businessday-ng", "moneyweb-za", "disruptafrica-current", "weetracker",
            "techcrunch", "crunchbase-news", "mit-news", "phys-org", "sciencedaily-tech"]
     assert not [k for k in new if entries[k]["active"]]  # when the owner approves one, take it off this list
+
+
+# ---- "Keep Manus badge off and making sure everything else works" (owner, 27 Dec 2026)
+
+def test_no_manus_badge_script_or_name_on_any_page(session, tmp_path):
+    _stories(session, 5)
+    _build(session, tmp_path)
+    served = [f for f in tmp_path.rglob("*") if f.suffix in (".html", ".css", ".js", ".json", ".xml", ".txt")]
+    assert len(served) > 10
+    assert [f.name for f in served if "manus" in f.read_text(encoding="utf-8").lower()] == []
+
+
+def test_shorts_job_installs_what_it_needs():
+    steps = yaml.safe_load((ROOT / ".github/workflows/pipeline.yml").read_text(encoding="utf-8"))["jobs"]["run"]["steps"]
+    run = next(s["run"] for s in steps if s.get("name") == "Render Shorts")
+    assert run.index("apt-get update") < run.index("ffmpeg") < run.index('".[shorts]"') < run.index("eaiag shorts render")
+
+
+def test_old_draft_with_cut_off_wording_cannot_be_approved(session):
+    good, bad = _stories(session, 2)
+    for b in (good, bad):
+        b.status = "pending"
+    bad.analysis = "The source text was truncated, so details are missing."  # saved checks are empty: drafted before the rule
+    assert blocker(good, NOW) == "" and "cut off" in blocker(bad, NOW)
+    with pytest.raises(WorkflowError, match="cut off"):
+        approve(session, bad, "owner", now=NOW)
+    approve(session, good, "owner", now=NOW)
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("The port is due to open on 15 March 2027", None),
+    ("The minister is due in Kampala on 15 March 2027", None),
+    ("Bids for the road are due to start on 15 March 2027", None),
+    ("Applications are due by 15 March 2027", date(2027, 3, 15)),
+    ("Proposals due 2027-03-15", date(2027, 3, 15)),
+    ("Due date: 15 March 2027", date(2027, 3, 15)),
+    ("Closing date 15 March 2027", date(2027, 3, 15)),
+])
+def test_due_is_a_deadline_only_for_something_handed_in(text, expected):
+    assert freshness.stated_deadline(text) == expected

@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import freshness, taxonomy
-from .checks import has_failures, run_checks
+from .checks import has_failures, run_checks, tells_cut_off
 from .db import audit
 from .models import Brief
 
@@ -60,6 +60,8 @@ def approve(session: Session, brief: Brief, editor: str, note: str = "", now: da
         raise WorkflowError("This brief needs specialist sign-off before approval")
     if has_failures(brief.checks):
         raise WorkflowError("Fix the failed checks before approving")
+    if tells_cut_off(brief):
+        raise WorkflowError("It tells readers the source text was cut off")
     if why := freshness.brief_problem(brief, now):
         raise WorkflowError(f"Too old to publish: {why}")
     brief.status = "approved"

@@ -17,7 +17,9 @@ EAT = ZoneInfo("Africa/Nairobi")
 
 _MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
 _DATE = r"(\d{4})-(\d{2})-(\d{2})|(\d{1,2})\s+(" + "|".join(_MONTHS) + r")\s+(\d{4})"
-_DEADLINE = re.compile(r"\b(?:deadline|closing date|closes?|due)\b[^.;\n]{0,40}?(?:" + _DATE + ")", re.IGNORECASE)
+# "Due" is a deadline only for something handed in: "bids are due on", never "the port is due to open on".
+_HANDED_IN = r"(?:applications?|bids?|tenders?|proposals?|submissions?|entries|quotations?|offers?|expressions? of interest)"
+_DEADLINE = re.compile(r"\b(?:deadline|closing date|closes?|due date|" + _HANDED_IN + r"\b[^.;\n]{0,30}?\bdue(?! to\b))\b[^.;\n]{0,40}?(?:" + _DATE + ")", re.IGNORECASE)
 
 
 def stated_deadline(text: str) -> date | None:

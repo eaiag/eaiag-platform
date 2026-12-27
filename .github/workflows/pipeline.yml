@@ -76,7 +76,10 @@ jobs:
         run: eaiag publish || echo "No edition published"
       - name: Render Shorts
         if: steps.step.outputs.name == 'shorts'
-        run: sudo apt-get install -y -q ffmpeg && eaiag shorts render
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -e ".[shorts]"   # Pillow draws the frames
+          eaiag shorts render
       - uses: actions/upload-artifact@v4
         if: steps.step.outputs.name == 'shorts'
         with:

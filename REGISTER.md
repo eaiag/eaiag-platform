@@ -9,7 +9,7 @@ public until the owner merges it and turns publishing on.
 |---|---|---|
 | "You are using the wrong old colour choice, design, layout etc. I gave you new files made by Manus why didnt you use those?" (27 Dec) | Built | The first attempt simplified the design and was rejected. The pages now use Manus's own stylesheet and structure: `test_front_page_follows_the_manus_layout`, `test_exact_manus_colours_and_fonts`, and a side-by-side look at both pages |
 | "Preserve the rotating hero stories" | Built | Browser test: changes every 7 seconds, arrows, numbers, pause, swipe; starts still for reduced motion |
-| "colourful photography" | Waiting for picture sources | Built and shown to the owner with the five clean Manus pictures. Four of the nine carry "Unsplash+" watermarks; none has a source link. `eaiag/photos.py` refuses unlicensed pictures |
+| "colourful photography" | Partly built | Two of the nine Manus pictures are traced to free Unsplash pages and in use. Four are watermarked "Unsplash+" previews (paid licence). Three have no source page. `eaiag/photos.py` refuses unlicensed pictures |
 | "editorial layout" | Built | Checked at 1440, 390 and 320 pixels: nothing runs off the page |
 | "audio briefings" | Built | The reader's device reads published stories: `test_audio_reads_only_the_published_words`. Recorded audio not started |
 | "commercial intelligence features" | Partly built | Deal Window with filters, from published stories. Market prices need a source whose terms allow this use |
@@ -20,8 +20,10 @@ public until the owner merges it and turns publishing on.
 | "functional advertising submissions and campaign management" | Not started | After launch. The labelled sponsor place works: `test_sponsor_is_labelled_on_the_front_page` |
 | "Connecting actual MP4 videos" | Not started | After launch |
 
-## Known faults, not part of this branch
+## Branch `claude/everything-works-photos` (27 December 2026)
 
-- The daily Shorts job fails because Pillow is not installed in the scheduled run.
-- Drafts written before 27 December may tell readers the source was cut off; the check covers new drafts only.
-- An old story that says something is "due" on a future date can still be shortlisted. Approval refuses it.
+| Request | State | Proof |
+|---|---|---|
+| "keep Manus badge off" | Built | `test_no_manus_badge_script_or_name_on_any_page` |
+| "making sure everything else works" | Built | Shorts job installs Pillow: `test_shorts_job_installs_what_it_needs`. Old drafts are checked for cut-off wording at preview and approval: `test_old_draft_with_cut_off_wording_cannot_be_approved`. "Due to open" is no longer a deadline: `test_due_is_a_deadline_only_for_something_handed_in`. The scheduled jobs themselves are proven only when they next run |
+| "no need for you to ask for permission to use and copyright stuff" | Followed | Pictures are traced or left out without asking the owner. A licence is never guessed |

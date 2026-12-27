@@ -1,4 +1,4 @@
-// EAIAG front page and menus (Manus V2 design). Every story, link and page also works without this script.
+// EAIAG front page and menus (V2 design). Every story, link and page also works without this script.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   document.documentElement.classList.add("js");

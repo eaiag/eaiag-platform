@@ -18,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from . import freshness
-from .checks import has_failures
+from .checks import has_failures, tells_cut_off
 from .db import get_engine
 from .models import Brief
 from .publish import PublishError, edition_kind, publish_edition
@@ -41,6 +41,8 @@ def blocker(brief: Brief, now: datetime | None = None) -> str:
         return why
     if has_failures(brief.checks or []):
         return "an automated check failed"
+    if tells_cut_off(brief):
+        return "it tells readers the source text was cut off"
     if brief.needs_specialist and not brief.specialist_signed_by:
         return "needs specialist sign-off"
     return ""
