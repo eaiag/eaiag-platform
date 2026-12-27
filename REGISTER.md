@@ -27,3 +27,11 @@ public until the owner merges it and turns publishing on.
 | "keep Manus badge off" | Built | `test_no_manus_badge_script_or_name_on_any_page` |
 | "making sure everything else works" | Built | Shorts job installs Pillow: `test_shorts_job_installs_what_it_needs`. Old drafts are checked for cut-off wording at preview and approval: `test_old_draft_with_cut_off_wording_cannot_be_approved`. "Due to open" is no longer a deadline: `test_due_is_a_deadline_only_for_something_handed_in`. The scheduled jobs themselves are proven only when they next run |
 | "no need for you to ask for permission to use and copyright stuff" | Followed | Pictures are traced or left out without asking the owner. A licence is never guessed |
+
+## Shorts look, branch `claude/shorts-new-look` (27 December 2026)
+
+| Request | State | Proof |
+|---|---|---|
+| New Shorts look: website colours, ChatGPT layout ("go ahead but let see them first") | Built, waiting for the owner to see the samples | `test_the_new_look_uses_the_website_colours`, `test_large_figure_is_copied_and_never_chosen_between_two`, `test_source_line_and_photo_credit`. Not merged |
+| Sentences no longer break after "Dr." or "p.m." | Built | `test_abbreviations_do_not_break_sentences` |
+| Computer voice | Not started | Second step, after the owner approves a sample |

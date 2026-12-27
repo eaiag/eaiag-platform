@@ -55,6 +55,7 @@ class Scene:
     text: str
     sub: str = ""
     seconds: float = 3.0
+    brief: int = 0  # which of the short's briefs this scene belongs to
 
 
 @dataclass
@@ -78,10 +79,18 @@ class ShortPlan:
 
 
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9“\"'])")
+# A full stop after these does not end the sentence ("Minister Dr. Khalifa Abdulsadek", "11:59 p.m. Eastern").
+_ABBREVIATION = re.compile(r"(?:^|[\s(])(?:Dr|Mr|Mrs|Ms|Prof|Hon|Eng|Gen|Col|Capt|Sen|Rev|St|No|vs|approx|e\.g|i\.e|a\.m|p\.m|U\.S|U\.K|U\.N|[A-Z])\.$")
 
 
 def sentences(text: str) -> list[str]:
-    return [s.strip() for s in _SENTENCE.split(" ".join((text or "").split())) if s.strip()]
+    out: list[str] = []
+    for part in _SENTENCE.split(" ".join((text or "").split())):
+        if out and _ABBREVIATION.search(out[-1]):
+            out[-1] += " " + part
+        elif part.strip():
+            out.append(part.strip())
+    return out
 
 
 def _clip(text: str, words: int) -> str:
@@ -97,14 +106,14 @@ def build_scenes(plan: ShortPlan) -> list[Scene]:
     """Turn published briefs into timed scenes that fill the format's length exactly."""
     total = FORMATS[plan.slot.fmt]
     scenes: list[Scene] = []
-    for brief in plan.briefs:
+    for n, brief in enumerate(plan.briefs):
         tag = " · ".join(p for p in [taxonomy.sector_label(brief.sectors[0]) if brief.sectors else "", _where(brief)] if p)
-        scenes.append(Scene("title", _clip(brief.headline, 16), tag))
+        scenes.append(Scene("title", _clip(brief.headline, 18), tag, brief=n))
         points = sentences(brief.summary)[: (1 if plan.slot.fmt == "flash" else 2 if len(plan.briefs) > 1 else 3)]
-        scenes += [Scene("point", _clip(p, 24)) for p in points]
+        scenes += [Scene("point", _clip(p, 34), brief=n) for p in points]
         if brief.deadline:
             note = brief.deadline_note or "Check the official notice for the time and how to apply."
-            scenes.append(Scene("deadline", f"Closes {brief.deadline.strftime('%d %B %Y')}", _clip(note, 18)))
+            scenes.append(Scene("deadline", f"Closes {brief.deadline.strftime('%d %B %Y')}", _clip(note, 24), brief=n))
     scenes.append(Scene("end", "Read the full brief at eaiag.com", "Get the free newsletter: eaiag.com/newsletter"))
     # Share the time: titles and points get more, the end card stays short.
     weights = {"title": 1.3, "point": 1.6, "deadline": 1.3, "end": 0.9}

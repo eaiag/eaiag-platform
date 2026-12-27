@@ -27,7 +27,7 @@ Each short is written to `shorts/<date>-<time>/`:
 - `voiceover-script.txt` for anyone who records a voice track
 - `manifest.json`
 
-On screen: the headline, up to three sentences of the summary, the closing date in a gold Opportunity panel, and an end card with a QR code to the brief. The dotted map of Africa pulses at the countries in the story. Every word comes from the published brief, so the editor's approval covers it.
+On screen: a picture above and the words below. The picture is a registered library photo that matches the story's main sector (`eaiag/photos.yaml`), with its credit; when there is none, it is the moving dotted map of Africa with the story's countries marked. The words are the headline, up to three sentences of the summary, the closing date for an opportunity, and an end card with a QR code and @eaiag1. A sentence with exactly one amount shows it large, copied exactly; with two or more, none is picked out. The Reported label and the source are always visible. Colours and fonts are the website's. The bottom of a 9:16 video is left empty because TikTok, Reels and Shorts cover it with their own buttons. Every word comes from the published brief, so the editor's approval covers it.
 
 ## Review and posting
 
@@ -39,4 +39,4 @@ On screen: the headline, up to three sentences of the summary, the closing date 
 
 Install the free extras: `pip install -e ".[shorts]"` and ffmpeg (https://ffmpeg.org/download.html; on Windows `winget install ffmpeg`). Rendering one 90-second short in three sizes takes under a minute on a small server; the full day takes a few minutes.
 
-The fonts are Inter (SIL Open Font License, see `eaiag/shorts/fonts/OFL.txt`).
+The fonts are Source Serif 4 and Inter (SIL Open Font License, see `eaiag/shorts/fonts/OFL.txt`).
