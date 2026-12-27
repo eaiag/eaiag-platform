@@ -202,3 +202,5 @@ nav.langs a{text-decoration:none;color:var(--mute)}nav.langs a:hover{color:var(-
 [dir="rtl"] .article,[dir="rtl"] .reading{text-align:right}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:var(--s4);margin:var(--s4) 0}
 .plan{border-top:2px solid var(--ink);padding-top:var(--s2)}.plan .price{font:600 var(--t-h2)/1.1 var(--serif)}
+.app-qr svg{display:block;width:180px;height:180px}
+.app-page [hidden]{display:none}.app-page .btn{margin:14px 0;text-decoration:none}

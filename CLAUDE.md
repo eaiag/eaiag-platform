@@ -85,6 +85,7 @@ EAIAG.com is a free, simple, AI-run website that shares world business news and 
 - Every story page: tag, headline, summary, a large red "Read the full story at [source]" button, then Reported fact, Official claim and Our analysis. All four parts stay. Each story has its own address, share links and related stories.
 - Photos: only pictures listed in `eaiag/photos.yaml` with their licence and source; the build stops on anything else. Of the nine Manus pictures, four carry "Unsplash+" watermarks and must not be used. Two are traced and in use; three have no source page yet. The owner has asked not to be consulted on picture permissions (27 Dec 2026): trace the source or choose a properly licensed picture, and never guess a licence.
 - No Manus badge, script or name on any public page (owner, 27 Dec 2026).
+- The app (owner, 27 Dec 2026) is the website itself, installed from `/app`: `eaiag/static/sw.js`, a manifest and icons, see `docs/app.md`. No app store. Three ways to get it: the install button, a WhatsApp link and a QR code. Lead with the first two, because the owner says most readers do not scan codes.
 - No pop-ups and no video that starts by itself. The December hero map, headline tape, data board and sector loops are no longer shown; their files stay in `eaiag/static/` until the owner decides about them.
 - Complaints address on every page: engage@eaiag.com.
 - Cloudflare Pages serves `/x.html` at `/x`. Never add a redirect from `/x` to `/x.html`: it loops for ever.

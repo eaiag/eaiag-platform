@@ -35,3 +35,12 @@ public until the owner merges it and turns publishing on.
 | New Shorts look: website colours, ChatGPT layout ("go ahead but let see them first") | Built, waiting for the owner to see the samples | `test_the_new_look_uses_the_website_colours`, `test_large_figure_is_copied_and_never_chosen_between_two`, `test_source_line_and_photo_credit`. Not merged |
 | Sentences no longer break after "Dr." or "p.m." | Built | `test_abbreviations_do_not_break_sentences` |
 | "the have no audio" (27 Dec) | Built, waiting for the word to merge. "both voices of male and female sound good": the two take turns, `test_the_two_voices_take_turns_through_the_day` | `test_the_voice_sets_the_pace_and_is_in_the_video`, `test_a_missing_voice_stops_the_render`. Samples checked by speech recognition, not by ear |
+
+## The app, branch `claude/installable-app` (27 December 2026)
+
+| Request | State | Proof |
+|---|---|---|
+| "and app" (install EAIAG on a phone) | Built, waiting for the owner to see it | `tests/test_app.py` and a browser test: installable, reads offline, forgets removed stories. Not tried on a real phone yet |
+| "does the app attach to the website" | Yes, it is the website | `docs/app.md` |
+| "most africans dont use scanners for QR codes", then "All three options be available" | Built | Install button, WhatsApp link, and the QR code last: `test_app_page_offers_all_three_ways` |
+| Notifications, choosing interests, Discover | Not started | After launch |
