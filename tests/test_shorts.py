@@ -146,10 +146,9 @@ def test_amounts_and_names_are_said_properly(text, expected):
 
 class _Tone(voice.Narrator):
     """Stands in for the 200 MB voice: one second of tone for each line."""
-    voice = "bf_emma"
 
-    def __init__(self):
-        self.lines = []
+    def __init__(self, voices="bf_emma"):
+        self.voices, self.lines = voices.split(","), []
 
     def say(self, text):
         np = pytest.importorskip("numpy")
@@ -179,3 +178,13 @@ def test_a_missing_voice_stops_the_render(tmp_path):
         voice.Narrator("bf_emma", tmp_path)
     with pytest.raises(voice.VoiceError, match="Unknown voice"):
         voice.Narrator("somebody", tmp_path)
+
+
+def test_the_two_voices_take_turns_through_the_day(session, tmp_path):
+    pytest.importorskip("numpy")
+    _briefs(session)
+    narrator, used = _Tone("bf_emma,bm_george"), []
+    for plan in plan_day(session, DAY):
+        narrator.narrate(plan, tmp_path / "v.wav")
+        used.append(narrator.voice)
+    assert used == ["bf_emma", "bm_george"] * 3 + ["bf_emma"]

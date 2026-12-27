@@ -23,7 +23,7 @@ env:
   EAIAG_DATABASE_URL: sqlite:///data/eaiag.db
   EAIAG_SITE_DIR: site
   EAIAG_SHORTS_DIR: shorts
-  EAIAG_SHORTS_VOICE: bf_emma   # free computer voice (bf_emma or bm_george); empty for silent videos
+  EAIAG_SHORTS_VOICE: bf_emma,bm_george   # free computer voices, taking turns; empty for silent videos
   EAIAG_VOICE_DIR: voice
   EAIAG_SITE_URL: ${{ vars.EAIAG_SITE_URL || 'https://eaiag.com' }}
   EAIAG_PUBLIC_URL: ""        # no server: forms that need one stay off the site

@@ -31,7 +31,7 @@ On screen: a picture above and the words below. The picture is a registered libr
 
 ## The voice
 
-A free computer voice reads the headline and the sentences on screen, and nothing else. It is Kokoro (Apache 2.0 licence): it runs on our own machine, so there is no fee, no account and no text sent anywhere. Set `EAIAG_SHORTS_VOICE` to `bf_emma` (British woman) or `bm_george` (British man), install `pip install -e ".[voice]"` and run `eaiag shorts voice` once to download it (about 200 MB, checked against a fingerprint). With a voice, each scene lasts as long as its words take to say, so the lengths in the table are a guide. The end card and the captions say that it is a computer voice. If a voice is set and cannot be used, rendering stops instead of making silent videos.
+A free computer voice reads the headline and the sentences on screen, and nothing else. It is Kokoro (Apache 2.0 licence): it runs on our own machine, so there is no fee, no account and no text sent anywhere. Set `EAIAG_SHORTS_VOICE` to `bf_emma` (British woman) or `bm_george` (British man), or to both with a comma so that they take turns through the day (the owner likes both, 27 Dec 2026), install `pip install -e ".[voice]"` and run `eaiag shorts voice` once to download it (about 200 MB, checked against a fingerprint). With a voice, each scene lasts as long as its words take to say, so the lengths in the table are a guide. The end card and the captions say that it is a computer voice. If a voice is set and cannot be used, rendering stops instead of making silent videos.
 
 ## Review and posting
 

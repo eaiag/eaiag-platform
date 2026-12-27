@@ -13,7 +13,7 @@ import re
 import wave
 from pathlib import Path
 
-from .plan import Scene, ShortPlan
+from .plan import DAILY_SLOTS, Scene, ShortPlan
 
 RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 FILES = {
@@ -84,9 +84,12 @@ def download(folder: Path) -> list[Path]:
 
 
 class Narrator:
-    def __init__(self, voice: str, folder: Path):
-        if voice not in VOICES:
-            raise VoiceError(f"Unknown voice {voice!r}. Choose one of: {', '.join(VOICES)}")
+    def __init__(self, voices: str, folder: Path):
+        """One voice, or several separated by commas that take turns through the day."""
+        self.voices = [v.strip() for v in voices.split(",") if v.strip()]
+        for v in self.voices or [voices]:
+            if v not in VOICES:
+                raise VoiceError(f"Unknown voice {v!r}. Choose from: {', '.join(VOICES)}")
         missing = [n for n in FILES if not (folder / n).is_file()]
         if missing:
             raise VoiceError(f"The voice files are not in {folder}. Run: eaiag shorts voice")
@@ -94,7 +97,7 @@ class Narrator:
             from kokoro_onnx import Kokoro
         except ImportError as exc:
             raise VoiceError('The voice needs: pip install -e ".[voice]"') from exc
-        self.voice = voice
+        self.voice = self.voices[0]
         self._model = Kokoro(*(str(folder / n) for n in FILES))
 
     def say(self, text: str):
@@ -104,6 +107,8 @@ class Narrator:
     def narrate(self, plan: ShortPlan, out: Path) -> None:
         """Speak every scene into one sound file, and give each scene the time its words need."""
         import numpy as np
+        turn = DAILY_SLOTS.index(plan.slot) if plan.slot in DAILY_SLOTS else 0  # by slot, so a rerun gives the same voice
+        self.voice = self.voices[turn % len(self.voices)]
         parts = []
         for scene in plan.scenes:
             samples, rate = self.say(line_for(scene))
