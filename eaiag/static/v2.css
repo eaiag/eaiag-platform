@@ -462,3 +462,6 @@ html:not(.js) :is(.audio-briefing-section,.hero-arrow,.hero-controls,.search-tri
   .story {padding:26px 16px 48px}.source-btn {display:flex;width:100%;text-align:center}
   .noscript-nav {padding-inline:16px}
 }
+/* Hidden upwards, not sideways, so right-to-left pages do not scroll */
+.v2 .skip-link {left:16px;transform:translateY(-200%)}
+.v2 .skip-link:focus {transform:none}
