@@ -11,8 +11,28 @@
 #     height: 900
 #     sectors: [transport, business]
 #
-# Manus V2 pictures (checked 27 December 2026):
-#   Watermarked "Unsplash+" previews, never to be used: city-aerial, city-wide, logistics-terminal, research-lab.
-#   No watermark found, waiting for a source link: port-aerial, nairobi-expressway, johannesburg-skyline,
-#   kenya-agribusiness, africa-solar-energy.
-photos: []
+# Manus V2 pictures (checked 27 December 2026; source pages opened and compared with the files):
+#   In use: nairobi-expressway, johannesburg-skyline.
+#   Watermarked "Unsplash+" previews (a paid licence), never to be used: city-aerial, city-wide, logistics-terminal, research-lab.
+#   Source page not found: port-aerial, kenya-agribusiness, africa-solar-energy (this one looks computer-generated).
+photos:
+  - file: nairobi-expressway.jpg
+    alt: The Nairobi Expressway passing office towers in Westlands, Nairobi
+    shows: the Nairobi Expressway in Westlands, Kenya
+    credit: Photo by Wambui on Unsplash
+    licence: Unsplash License
+    source_url: https://unsplash.com/photos/a-bridge-with-a-city-in-the-background-ESmWYVFII9I
+    checked: '2026-12-27'
+    width: 1360
+    height: 762
+    sectors: [transport]
+  - file: johannesburg-skyline.jpg
+    alt: Johannesburg city centre at golden hour
+    shows: the Johannesburg skyline, South Africa
+    credit: Photo by Simon Hurry on Unsplash
+    licence: Unsplash License
+    source_url: https://unsplash.com/photos/johannesburg-skyline-at-golden-hour-_h-L45TSmGM
+    checked: '2026-12-27'
+    width: 1360
+    height: 823
+    sectors: [business, invest, realestate]

@@ -14,7 +14,7 @@
  --bg:#ffffff;--soft:#f4f6f7;--card:#ffffff;--ink:#30343a;--ink2:#464c54;--mute:#596069;--line:#dadde0;--rule:#30343a;
  --red:#f51022;--redd:#c90d1c;--redt:#f51022;--grey:#767676;--deep:#30343a;
  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
- --gold:#fff1f2;--goldt:#30343a;--goldbg:#fff1f2;  /* opportunity tags: Manus soft red, no gold */
+ --gold:#fff1f2;--goldt:#30343a;--goldbg:#fff1f2;  /* opportunity tags: soft red, no gold */
  /* Type scale: fluid between phone and desktop, roughly a 1.25 ratio */
  --t-xs:.8125rem;            /* 13px: labels, meta */
  --t-sm:.9375rem;            /* 15px: card text, notes */

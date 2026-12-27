@@ -21,6 +21,11 @@ CUT_OFF = re.compile(
     r"|\b(?:source|supplied|provided) text\b|\b(?:source|published|the) excerpt\b|\btruncated\b", re.IGNORECASE)
 
 
+def tells_cut_off(brief: Brief) -> bool:
+    """Run again at approval, so drafts written before this check existed are caught too."""
+    return bool(CUT_OFF.search(" ".join(filter(None, [brief.headline, brief.summary, brief.reported_fact, brief.claim, brief.analysis]))))
+
+
 def _numbers(text: str) -> set[str]:
     return {n.replace(",", "") for n in NUMBER.findall(text)}
 
@@ -36,7 +41,7 @@ def run_checks(brief: Brief, source_text: str, today: date | None = None) -> lis
     else:
         results.append({"result": "pass", "text": "Every figure in the brief appears in the source"})
 
-    if CUT_OFF.search(f"{brief_text} {brief.analysis or ''}"):
+    if tells_cut_off(brief):
         results.append({"result": "fail", "text": "Tells readers the source text was cut off; reword or reject"})
 
     if brief.deadline:
