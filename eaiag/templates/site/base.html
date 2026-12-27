@@ -7,6 +7,9 @@
 <meta name="description" content="{% block description %}World business news, and what it means for Africa. Free, short and linked to the original source.{% endblock %}">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 35V16C5 9.373 10.373 4 17 4H35V13.5H19.2C16.05 13.5 14.5 15.05 14.5 18.2V35H5Z' fill='%23F51022'/%3E%3Cpath d='M25.5 29V18.5M25.5 18.5L21 23M25.5 18.5L30 23' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#F51022">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="EAIAG">
 <link rel="preload" href="/static/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/site.css">
 <link rel="stylesheet" href="/static/v2.css">
@@ -36,7 +39,7 @@
 </header>
 <dialog class="mobile-nav-dialog" id="menu" aria-label="Navigation"><div class="mobile-nav-drawer">
  <div class="mobile-nav-top">{{ logo() }}<button type="button" class="drawer-close-inline" data-close aria-label="Close navigation menu">{{ icon('x', 20) }}</button></div>
- <nav class="mobile-nav-links" aria-label="Mobile">{% for href, label in menu + [('/#advertise', 'Advertise')] %}<a href="{{ href }}">{{ label }}{{ icon('arrow-up-right', 16) }}</a>{% endfor %}</nav>
+ <nav class="mobile-nav-links" aria-label="Mobile">{% for href, label in menu + [('/#advertise', 'Advertise'), ('/app.html', 'Get the free app')] %}<a href="{{ href }}">{{ label }}{{ icon('arrow-up-right', 16) }}</a>{% endfor %}</nav>
 </div></dialog>
 <dialog class="search-dialog" id="search" aria-label="Search EAIAG"><div class="search-panel">
  <div class="search-panel-top"><span>{{ icon('search', 17) }} Search EAIAG</span><button type="button" data-close aria-label="Close search">{{ icon('x', 20) }}</button></div>
@@ -51,7 +54,7 @@
  <div class="footer-brand">{{ logo() }}<p>World business news, and what it means for African economies and sectors. We share stories other publishers have released and link you to each one. AI drafts the summaries and an editor approves every story.</p></div>
  <div class="footer-links">
   <div><span>Read</span><a href="/world.html">World</a><a href="/africa.html">Africa</a><a href="/opportunities.html">Deal Window</a><a href="/sectors.html">Sectors</a><a href="/countries.html">Countries</a><a href="/events.html">Events</a><a href="/editions.html">Editions</a></div>
-  <div><span>Take part</span><a href="{{ public_url ~ '/subscribe' if public_url else '/newsletter.html' }}">Free newsletter</a>{% if public_url %}<a href="{{ public_url }}/ask">Ask EAIAG</a><a href="{{ public_url }}/contribute">Write for EAIAG</a>{% endif %}<a href="/dealroom.html">Deal room</a><a href="/diaspora.html">Diaspora</a><a href="/#advertise">Advertise</a>{% for code, (name, d) in langs.items() %}<a href="/{{ code }}/" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>{% endfor %}</div>
+  <div><span>Take part</span><a href="/app.html">Get the free app</a><a href="{{ public_url ~ '/subscribe' if public_url else '/newsletter.html' }}">Free newsletter</a>{% if public_url %}<a href="{{ public_url }}/ask">Ask EAIAG</a><a href="{{ public_url }}/contribute">Write for EAIAG</a>{% endif %}<a href="/dealroom.html">Deal room</a><a href="/diaspora.html">Diaspora</a><a href="/#advertise">Advertise</a>{% for code, (name, d) in langs.items() %}<a href="/{{ code }}/" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>{% endfor %}</div>
   <div><span>Complaints and corrections</span><a href="mailto:engage@eaiag.com">engage@eaiag.com</a><a href="/standards.html">Our standards</a><a href="/privacy.html">Privacy</a></div>
  </div>
  <div class="footer-signup"><span>Free newsletter, Tuesdays and Fridays</span>

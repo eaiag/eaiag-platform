@@ -170,6 +170,18 @@ def _script(brief: Brief) -> str:
     return " ".join(p.strip() if p.strip().endswith((".", "?", "!")) else f"{p.strip()}." for p in parts if p and p.strip())
 
 
+# The installable app is the website itself (owner, 27 Dec 2026). See docs/app.md.
+MANIFEST = {
+    "id": "/", "name": "EAIAG: Africa's Business Intelligence Network", "short_name": "EAIAG",
+    "description": "World business news, and what it means for Africa.", "lang": "en",
+    "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#f51022",
+    "categories": ["news", "business"],
+    "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+              {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+              {"src": "/static/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+}
+
+
 def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Photo], today: date) -> dict:
     used: set[str] = set()
 
@@ -299,10 +311,16 @@ def build_site(session: Session, site_dir: Path, site_url: str, now: datetime | 
     write("privacy.html", "privacy.html")
     if not public_url:
         write("newsletter.html", "newsletter.html", countries=sorted(taxonomy.COUNTRIES))
+    import segno
+    write("app.html", "app.html", app_qr=segno.make(f"{site_url.rstrip('/')}/app", error="m").svg_inline(
+        scale=5, border=2, dark="#30343a", svgclass=None, lineclass=None))
+    write("offline.html", "offline.html")
+    (site_dir / "manifest.webmanifest").write_text(json.dumps(MANIFEST, indent=1), encoding="utf-8", newline="")
     write("_redirects", "_redirects")  # Cloudflare Pages short links
     rss_items = [(b, format_datetime(_aware(b.approved_at) or now)) for b in briefs[:30]]
     write("feed.xml", "feed.xml", items=rss_items, now_rfc=format_datetime(now))
     static = Path(__file__).parent / "static"
     shutil.copytree(static, site_dir / "static", dirs_exist_ok=True)
+    (site_dir / "static" / "sw.js").replace(site_dir / "sw.js")  # it can only look after pages below its own address
     log.info("Built %d briefs and %d editions into %s", len(briefs), len(editions), site_dir)
     return len(briefs)

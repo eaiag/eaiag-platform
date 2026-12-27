@@ -3,6 +3,31 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   document.documentElement.classList.add("js");
 
+  // The app: works without a connection, and can be put on the home screen from /app
+  if ("serviceWorker" in navigator && window.isSecureContext) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  const install = $("[data-install]");
+  if (install) {
+    const own = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    let ask = null;
+    const done = () => { install.hidden = true; $("[data-installed]").hidden = false; };
+    if (own) done();
+    else if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp/i.test(navigator.userAgent)) $("[data-in-app]").hidden = false;
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; install.hidden = false; });
+    addEventListener("appinstalled", done);
+    install.addEventListener("click", async () => { if (ask) { ask.prompt(); await ask.userChoice; ask = null; install.hidden = true; } });
+  }
+  const offline = $("[data-offline-list]");
+  if (offline && "caches" in window) (async () => {
+    const stories = await caches.match("/stories.json"), pages = await caches.open("eaiag-pages-v1");
+    if (!stories) return;
+    for (const s of await stories.json()) {
+      if (!await pages.match(`${location.origin}/brief/${Number(s.id)}`)) continue;
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = `/brief/${Number(s.id)}`; a.textContent = s.headline; li.append(a); offline.append(li);
+    }
+    if (offline.children.length) $("[data-offline-text]").textContent = "This page is not saved on your phone, but these stories are:";
+  })();
+
   // Menu and search windows
   $$("[data-open]").forEach(b => b.addEventListener("click", () => $("#" + b.dataset.open).showModal()));
   $$("dialog").forEach(d => d.addEventListener("click", e => {
