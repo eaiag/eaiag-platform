@@ -23,14 +23,15 @@ class ShortError(ValueError):
     pass
 
 
-def render_day(session: Session, day: date, out_dir: Path, site_url: str, aspects: list[str] | None = None) -> list[Short]:
+def render_day(session: Session, day: date, out_dir: Path, site_url: str, aspects: list[str] | None = None,
+               narrator=None) -> list[Short]:
     """Render the day's shorts. A slot already rendered is skipped, so the job is safe to rerun."""
     done = {s.key for s in session.scalars(select(Short).where(Short.key.like(f"{day.isoformat()}-%")))}
     made = []
     for plan in plan_day(session, day):
         if plan.key in done:
             continue
-        render_plan(plan, out_dir, site_url, aspects)
+        render_plan(plan, out_dir, site_url, aspects, narrator=narrator)
         short = Short(key=plan.key, segment=plan.slot.segment, fmt=plan.slot.fmt,
                       brief_ids=[b.id for b in plan.briefs], folder=str(out_dir / plan.key))
         session.add(short)

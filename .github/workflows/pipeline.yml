@@ -23,6 +23,8 @@ env:
   EAIAG_DATABASE_URL: sqlite:///data/eaiag.db
   EAIAG_SITE_DIR: site
   EAIAG_SHORTS_DIR: shorts
+  EAIAG_SHORTS_VOICE: bf_emma,bm_george   # free computer voices, taking turns; empty for silent videos
+  EAIAG_VOICE_DIR: voice
   EAIAG_SITE_URL: ${{ vars.EAIAG_SITE_URL || 'https://eaiag.com' }}
   EAIAG_PUBLIC_URL: ""        # no server: forms that need one stay off the site
   EAIAG_SIGNUP_URL: ${{ vars.EAIAG_SIGNUP_URL }}   # Brevo embedded form address
@@ -74,11 +76,18 @@ jobs:
       - name: Publish the edition (owner-approved drafts only, and only once the owner turns publishing on)
         if: steps.step.outputs.name == 'publish' && vars.EAIAG_PUBLISHING == 'on'
         run: eaiag publish || echo "No edition published"
+      - name: Keep the voice files between runs
+        if: steps.step.outputs.name == 'shorts'
+        uses: actions/cache@v4
+        with:
+          path: voice
+          key: kokoro-v1.0-fp16
       - name: Render Shorts
         if: steps.step.outputs.name == 'shorts'
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -e ".[shorts]"   # Pillow draws the frames
+          pip install -e ".[shorts,voice]"   # Pillow draws the frames, Kokoro speaks
+          eaiag shorts voice                 # downloads the voice once and checks it
           eaiag shorts render
       - uses: actions/upload-artifact@v4
         if: steps.step.outputs.name == 'shorts'

@@ -88,7 +88,7 @@ EAIAG.com is a free, simple, AI-run website that shares world business news and 
 - No pop-ups and no video that starts by itself. The December hero map, headline tape, data board and sector loops are no longer shown; their files stay in `eaiag/static/` until the owner decides about them.
 - Complaints address on every page: engage@eaiag.com.
 - Cloudflare Pages serves `/x.html` at `/x`. Never add a redirect from `/x` to `/x.html`: it loops for ever.
-- EAIAG Shorts (owner, Dec 2026: lots of videos, daily posting): seven shorts a day cut only from published briefs, rendered free on our own server (Pillow and ffmpeg, `eaiag/shorts/`, see `docs/shorts.md`), in 9:16, 1:1 and 16:9 with captions, carousels and per-channel captions. An editor approves each one. Posting stays off until the owner sets `EAIAG_SHORTS_POSTING=on`.
+- EAIAG Shorts (owner, Dec 2026: lots of videos, daily posting): seven shorts a day cut only from published briefs, rendered free on our own server (Pillow and ffmpeg, `eaiag/shorts/`, see `docs/shorts.md`), in 9:16, 1:1 and 16:9 with captions, carousels and per-channel captions. An editor approves each one. Posting stays off until the owner sets `EAIAG_SHORTS_POSTING=on`. Look (owner, 27 Dec 2026): the ChatGPT videos' layout (picture on top, bold headline, large figure, source line, @eaiag1) in the website's colours and fonts; no gold. Keep this generator, not Remotion.
 - Works well on phones and slow connections.
 
 **Stack (fits the US$30 a month budget)**
