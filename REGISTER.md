@@ -7,12 +7,12 @@ public until the owner merges it and turns publishing on.
 
 | Request | State | Proof |
 |---|---|---|
-| "Preserve the rotating hero stories" | Built | Browser test: the lead changes every 9 seconds, stops on a chosen number, holds under the pointer, stays still with reduced motion. `test_front_page_has_four_leads_then_the_rest_once_each` |
-| Approved colours, fonts and headline sizes | Built, one adjustment | `test_approved_colours_and_readable_text`. Small red text and buttons use `#c90d1c`, because `#f51022` on white is hard to read at small sizes |
-| "colourful photography" | Not started: needs licensed pictures | The register and checks are built (`eaiag/photos.py`). The Manus pictures have no source links and at least two are unpaid "Unsplash+" previews |
-| "editorial layout" | Built | Screens checked at 1440, 390 and 320 pixels: nothing runs off the page |
-| "audio briefings" | Not started | Needs approved recordings. The Manus version reads sample scripts aloud |
-| "commercial intelligence features" | Partly built | Open opportunities table, from approved stories with a deadline still ahead. Market prices need a source whose terms allow this use |
+| "You are using the wrong old colour choice, design, layout etc. I gave you new files made by Manus why didnt you use those?" (27 Dec) | Built | The first attempt simplified the design and was rejected. The pages now use Manus's own stylesheet and structure: `test_front_page_follows_the_manus_layout`, `test_exact_manus_colours_and_fonts`, and a side-by-side look at both pages |
+| "Preserve the rotating hero stories" | Built | Browser test: changes every 7 seconds, arrows, numbers, pause, swipe; starts still for reduced motion |
+| "colourful photography" | Waiting for picture sources | Built and shown to the owner with the five clean Manus pictures. Four of the nine carry "Unsplash+" watermarks; none has a source link. `eaiag/photos.py` refuses unlicensed pictures |
+| "editorial layout" | Built | Checked at 1440, 390 and 320 pixels: nothing runs off the page |
+| "audio briefings" | Built | The reader's device reads published stories: `test_audio_reads_only_the_published_words`. Recorded audio not started |
+| "commercial intelligence features" | Partly built | Deal Window with filters, from published stories. Market prices need a source whose terms allow this use |
 | Summary, "Reported fact", "Official claim" and "Our analysis" stay | Built | `test_story_page_keeps_four_parts_and_has_its_own_address` |
 | "keeps all 17 additions inactive pending approval" | Built | `test_new_sources_are_registered_but_off` |
 | World Bank project links | Built | `test_worldbank_projects_and_notices_link_to_their_own_pages` |

@@ -11,6 +11,8 @@
 #     height: 900
 #     sectors: [transport, business]
 #
-# The nine Manus V2 pictures are not here: none came with a source link, and at least two carry the
-# "Unsplash+" watermark of an unpaid preview.
+# Manus V2 pictures (checked 27 December 2026):
+#   Watermarked "Unsplash+" previews, never to be used: city-aerial, city-wide, logistics-terminal, research-lab.
+#   No watermark found, waiting for a source link: port-aerial, nairobi-expressway, johannesburg-skyline,
+#   kenya-agribusiness, africa-solar-energy.
 photos: []

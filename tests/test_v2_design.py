@@ -42,39 +42,78 @@ def _build(session, tmp_path):
     return lambda p: (tmp_path / p).read_text(encoding="utf-8")
 
 
-def test_front_page_has_four_leads_then_the_rest_once_each(session, tmp_path):
-    stories = _stories(session, 6)
+def _part(html, start, end="</section>"):
+    html = html[html.index(start):]
+    return html[:html.index(end)]
+
+
+def test_front_page_follows_the_manus_layout(session, tmp_path):
+    stories = _stories(session, 7, stage="announced")
+    stories[1].sectors = ["tech"]
+    session.flush()
     home = _build(session, tmp_path)("index.html")
-    assert home.count('class="lead-story ') == 4 and 'class="lead-stage n4"' in home
-    feed, latest = home.split("<h2>Latest</h2>")
-    assert [f"/brief/{b.id}.html" in latest for b in stories] == [False] * 4 + [True] * 2
-    assert "<script" not in home and "<video" not in home       # the rotation is CSS only
-    assert 'id="lead-auto" checked' in home and home.count('type="radio"') == 5
+    order = [home.index(x) for x in ('data-hero', 'id="briefings"', 'id="latest"', 'id="ai"', 'id="deals"', 'id="desks"', 'id="advertise"', "site-footer")]
+    assert order == sorted(order)
+    hero = _part(home, "data-hero")
+    assert hero.count('class="hero-slide"') == 4 and hero.count("hidden") >= 3 and "Pause story rotation" in hero
+    assert all(f"SAMPLE story {n}" in hero for n in range(5)) and "Also today" in hero
+
+
+def test_without_the_script_every_story_is_still_a_link(session, tmp_path):
+    stories = _stories(session, 6)
+    page = _build(session, tmp_path)
+    home = page("index.html")
+    assert all(f'href="/brief/{b.id}.html"' in home for b in stories) and "<noscript><nav" in home
+    assert "html:not(.js)" in page("static/v2.css")     # controls that need the script are hidden without it
 
 
 def test_one_story_needs_no_rotation(session, tmp_path):
     _stories(session, 1)
     home = _build(session, tmp_path)("index.html")
-    assert 'type="radio"' not in home and "Top stories" not in home and "SAMPLE story 0" in home
+    assert "data-pause" not in home and "Top stories" not in home and "SAMPLE story 0" in home
 
 
 def test_empty_front_page_says_so(session, tmp_path):
-    assert "The first stories have not been published yet." in _build(session, tmp_path)("index.html")
+    home = _build(session, tmp_path)("index.html")
+    assert "The first stories have not been published yet." in home and 'id="briefings"' not in home
+
+
+def test_no_sample_or_unavailable_panels(session, tmp_path):
+    """Manus panels that had only sample or missing data stay off until there is real, permitted content."""
+    _stories(session, 6)
+    home = _build(session, tmp_path)("index.html").lower()
+    for word in ("demo", "unavailable", "yahoo", "lorem", "meridian corridor", 'id="markets"', 'id="watch"'):
+        assert word not in home, word
+
+
+def test_audio_reads_only_the_published_words(session, tmp_path):
+    _stories(session, 5)
+    audio = _part(_build(session, tmp_path)("index.html"), 'id="briefings"')
+    assert audio.count("data-track=") == 3
+    assert 'data-script="SAMPLE story 0. Summary 0. What it could mean for Africa. Could help."' in audio
+
+
+def test_search_holds_published_stories_only(session, tmp_path):
+    published = _stories(session, 3)
+    session.add(Brief(item_id=published[0].item_id, headline="SECRET draft", summary="x", checks=[], status="pending"))
+    session.flush()
+    rows = json.loads(_build(session, tmp_path)("stories.json"))
+    assert [r["id"] for r in rows] and {r["headline"] for r in rows} == {f"SAMPLE story {n}" for n in range(3)}
 
 
 def test_sponsor_is_labelled_on_the_front_page(session, tmp_path):
     _stories(session, 5)
     session.add(Ad(code="a1", advertiser="SAMPLE Bank", title="SAMPLE offer", url="https://bank.example", slot="home", status="live"))
     session.flush()
-    home = _build(session, tmp_path)("index.html")
-    assert "Sponsored · SAMPLE Bank" in home and home.index("Top stories") < home.index("SAMPLE offer") < home.index("<h2>Latest</h2>")
+    ad = _part(_build(session, tmp_path)("index.html"), 'class="ad-section"')
+    assert "Sponsored · SAMPLE Bank" in ad and "SAMPLE offer" in ad and 'rel="sponsored noopener"' in ad
 
 
-def test_open_opportunities_nearest_first_and_never_closed_ones(session, tmp_path):
+def test_deal_window_nearest_first_and_never_closed_ones(session, tmp_path):
     late, soon, closed = _stories(session, 3, stage="tender_open")
     late.deadline, soon.deadline, closed.deadline = date(2027, 3, 1), date(2027, 1, 5), date(2026, 12, 1)
     session.flush()
-    table = _build(session, tmp_path)("index.html").split('class="opp-table"')[1]
+    table = _part(_build(session, tmp_path)("index.html"), 'class="deal-table"')
     assert table.index("05 January 2027") < table.index("01 March 2027") and "01 December 2026" not in table
 
 
@@ -86,7 +125,7 @@ def test_story_page_keeps_four_parts_and_has_its_own_address(session, tmp_path):
     assert f'<link rel="canonical" href="https://eaiag.example/brief/{first.id}">' in page
     assert '<meta property="og:title" content="SAMPLE story 0 | EAIAG">' in page and 'content="article"' in page
     assert "https://wa.me/?text=SAMPLE%20story%200" in page
-    related = page.split('class="related"')[1]
+    related = page.split('class="story-list related"')[1]
     assert f"/brief/{second.id}.html" in related and f"/brief/{first.id}.html" not in related
 
 
@@ -94,28 +133,19 @@ def test_pages_load_nothing_from_other_sites(session, tmp_path):
     _stories(session, 5)
     page = _build(session, tmp_path)
     for html in (page("index.html"), page("world.html")):
-        assert not re.findall(r'<(?:link rel="(?:stylesheet|preload)"|img|script)[^>]*(?:href|src)="https?:', html)
+        assert not re.findall(r'<(?:link rel="(?:stylesheet|preload)"|img|script|iframe)[^>]*(?:href|src)="https?:', html)
     css = page("static/site.css")
     fonts = re.findall(r"url\(/static/(fonts/[^)]+)\)", css)
-    assert len(fonts) == 5 and all((tmp_path / "static" / f).is_file() for f in fonts)
+    assert len(fonts) == 7 and all((tmp_path / "static" / f).is_file() for f in fonts)
 
 
-def _contrast(a, b):
-    def lum(h):
-        v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-        v = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v]
-        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
-    hi, lo = sorted((lum(a), lum(b)), reverse=True)
-    return (hi + .05) / (lo + .05)
-
-
-def test_approved_colours_and_readable_text():
-    css = (ROOT / "eaiag/static/site.css").read_text(encoding="utf-8")
-    colour = dict(re.findall(r"--(\w+):(#[0-9a-f]{6})", css))
-    assert (colour["bg"], colour["soft"], colour["ink"], colour["ink2"], colour["red"]) == ("#ffffff", "#f4f6f7", "#30343a", "#464c54", "#f51022")
-    for text in ("ink", "ink2", "mute", "redt", "goldt"):
-        assert min(_contrast(colour[text], colour["bg"]), _contrast(colour[text], colour["soft"])) >= 4.5, text
-    assert _contrast("#ffffff", colour["redt"]) >= 4.5
+def test_exact_manus_colours_and_fonts():
+    for name in ("v2.css", "site.css"):
+        css = (ROOT / "eaiag/static" / name).read_text(encoding="utf-8").lower().replace(" ", "")
+        for value in ("#f51022", "#30343a", "#464c54", "#f4f6f7", "#ffffff", "sourceserif4"):
+            assert value in css, (name, value)
+        for old in ("#db0011", "#1d1d1b", "#f2a900", "#8a5a00", "intertight"):
+            assert old not in css, (name, old)
 
 
 # ---- Photos

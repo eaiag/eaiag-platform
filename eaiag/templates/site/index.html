@@ -1,36 +1,70 @@
-{% extends "base.html" %}{% from "_card.html" import card, tag, africa_line, foot, photo, place %}{% from "_ad.html" import slot %}
+{% extends "base.html" %}{% from "_v2.html" import section_label, source, africa, when, sector, img, story, place %}{% from "_icons.html" import icon %}
 {% block title %}EAIAG: world business news, and what it means for Africa{% endblock %}
+{% block main_class %} class="v2"{% endblock %}
 {% block main %}
-<div class="front">
-<section class="wrap" aria-label="Lead stories">
- <h1 class="front-title">World business news, and what it means for Africa</h1>
- {% if leads %}<div class="leads" id="feed">
-  <div class="lead-main">
-   {% if leads|length > 1 %}<input class="lead-radio" type="radio" name="lead" id="lead-auto" checked aria-label="Change the lead story automatically">{% for b, p in leads %}<input class="lead-radio" type="radio" name="lead" id="lead-{{ loop.index }}" aria-label="Show lead story {{ loop.index }} and stop: {{ b.headline }}">{% endfor %}{% endif %}
-   <div class="lead-stage n{{ leads|length }}" style="--n:{{ leads|length }}">
-    {% for b, p in leads %}<article class="lead-story s{{ loop.index }}{{ ' has-photo' if p }}" style="--i:{{ loop.index0 }}">
-     <div class="lead-copy">{{ tag(b) }}<h2><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h2>{% if not p and b.analysis %}<p class="lead-sum">{{ b.summary }}</p>{% endif %}{{ africa_line(b) }}{{ foot(b) }}</div>
-     {{ photo(p, eager=loop.first) }}
-    </article>{% endfor %}
-   </div>
-   {% if leads|length > 1 %}<div class="lead-pick" aria-hidden="true"><label for="lead-auto">Auto</label>{% for b, p in leads %}<label for="lead-{{ loop.index }}">{{ loop.index }}</label>{% endfor %}<span class="lead-hint">Choose a number to stop on that story</span></div>{% endif %}
-  </div>
-  {% if leads|length > 1 %}<div class="top-list"><h2>Top stories</h2>
-   {% for b, p in leads[1:] %}<article>{{ tag(b) }}<h3><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h3>{{ foot(b) }}</article>{% endfor %}
+<h1 class="sr-only">World business news, and what it means for Africa</h1>
+{% if not leads %}<section class="hero-wrap"><p>The first stories have not been published yet.</p></section>{% else %}
+<section class="hero-wrap" aria-label="Featured stories" data-hero>
+ {% set photos = leads|selectattr(1)|list %}<div class="hero-grid{{ ' no-photo' if not photos }}">
+  {% if photos %}<div class="hero-photo-wrap">
+   {% for b, p in leads %}<div class="hero-photo" data-slide="{{ loop.index0 }}"{{ ' hidden' if not loop.first }}>{% if p %}{{ img(p, eager=loop.first, class='hero-photo-img') }}<div class="hero-photo-scrim" aria-hidden="true"></div><div class="photo-credit">Library photo: {{ p.shows }}. {{ p.credit }}</div>{% else %}<div class="hero-photo-none"></div>{% endif %}<div class="hero-caption"><span>{{ place(b) }}</span><span>{{ when(b) }}</span></div></div>{% endfor %}
+   {% if leads|length > 1 %}<button type="button" class="hero-arrow left" data-step="-1" aria-label="Previous featured story">{{ icon('chevron-left', 20) }}</button><button type="button" class="hero-arrow right" data-step="1" aria-label="Next featured story">{{ icon('chevron-right', 20) }}</button>{% endif %}
   </div>{% endif %}
- </div>{% else %}<p>The first stories have not been published yet.</p>{% endif %}
- {{ slot(ads.get('home')) }}
+  <div class="hero-copy">
+   {% for b, p in leads %}<div class="hero-slide" data-slide="{{ loop.index0 }}"{{ ' hidden' if not loop.first }}>
+    <div class="hero-kicker red"><span class="label-tick"></span>{{ sector(b) }}<span class="label-chip">{{ labels[b.label][0] }}</span></div>
+    <h2 class="hero-h"><a class="hero-headline-btn" href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h2>
+    <p class="for-africa">{{ africa(b) }}</p>
+    <div class="hero-meta-row">{{ source(b) }}<a class="text-link hero-read-link" href="/brief/{{ b.id }}.html">Read the story {{ icon('arrow-up-right', 15) }}</a></div>
+   </div>{% endfor %}
+   {% if leads|length > 1 %}<div class="hero-controls"><div class="progress-dots">{% for b, p in leads %}<button type="button" class="{{ 'active' if loop.first }}" data-go="{{ loop.index0 }}" aria-label="Show story {{ loop.index }}: {{ b.headline }}"><span>0{{ loop.index }}</span><i><b></b></i></button>{% endfor %}</div>
+    <div class="hero-actions"><button type="button" data-pause aria-label="Pause story rotation"><span data-when="playing">{{ icon('pause', 14) }}</span><span data-when="paused" hidden>{{ icon('play', 14) }}</span><span data-pause-text>Pause</span></button></div></div>{% endif %}
+  </div>
+  {% if leads|length > 1 %}<aside class="next-stories" aria-label="Top stories"><div class="next-stories-head"><span>Top stories</span><span class="mono-counter" data-counter>01 / 0{{ leads|length }}</span></div>
+   {% for b, p in leads %}<a class="next-story" data-next="{{ loop.index0 }}" href="/brief/{{ b.id }}.html"{{ ' hidden' if loop.first }}><span class="next-number">0{{ loop.index }}</span><span><b>{{ sector(b) }}</b><strong>{{ b.headline }}</strong><small>{{ place(b) }} · {{ when(b) }}</small></span>{{ icon('arrow-up-right', 16) }}</a>{% endfor %}
+   {% if more %}<a class="editors-pick" href="/brief/{{ more[0].id }}.html"><span>Also today · {{ sector(more[0]) }}</span><strong>{{ more[0].headline }}</strong></a>{% endif %}
+  </aside>{% endif %}
+ </div>
 </section>
-{% if more %}<section class="wrap band-in"><div class="section-head"><h2>Latest</h2></div>
- <div class="grid">{% for b in more %}{{ card(b) }}{% endfor %}</div>
-</section>{% endif %}
-{% if leads %}<div class="wrap"><p class="onward"><a href="/world.html">All world stories</a><a href="/africa.html">All Africa stories</a><a href="/sectors.html">Choose a sector</a></p></div>{% endif %}
-{% if opportunities %}<section class="opps" aria-labelledby="opps-title"><div class="wrap">
- <div class="section-head"><h2 id="opps-title">Open opportunities</h2><p class="note">Nearest closing date first. Confirm on the official notice before applying.</p></div>
- <table class="opp-table"><thead><tr><th scope="col">Opportunity</th><th scope="col">Where</th><th scope="col">Closes</th></tr></thead><tbody>
- {% for b in opportunities %}<tr><td><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a></td><td>{{ place(b) }}</td><td><time datetime="{{ b.deadline.isoformat() }}">{{ b.deadline|day }}</time></td></tr>{% endfor %}
- </tbody></table>
- <p class="onward"><a href="/opportunities.html">All opportunities</a></p>
-</div></section>{% else %}<div class="band-in"></div>{% endif %}
+
+<section class="audio-briefing-section" id="briefings" aria-label="Daily audio briefings" data-audio><div class="audio-briefing-inner">
+ <div class="audio-header-row">{{ section_label('Daily audio briefings') }}<span class="audio-edition-meta">{{ icon('headphones', 14) }}{{ built_at|shortday }} · Read aloud by your device’s own voice</span></div>
+ <div class="audio-main-grid"><div class="audio-player-card">
+  <div class="audio-now-playing"><div class="audio-controls-cluster"><button type="button" class="audio-play-btn" data-play aria-label="Play the briefing"><span data-when="paused">{{ icon('play', 18) }}</span><span data-when="playing" hidden>{{ icon('pause', 18) }}</span></button></div>
+   {% for x in briefings %}<div class="audio-copy" data-track="{{ loop.index0 }}" data-script="{{ x.script }}" data-seconds="{{ x.seconds }}"{{ ' hidden' if not loop.first }}><div class="audio-kicker-row"><span class="audio-desk-tag">{{ sector(x.brief) }}</span><span class="audio-desk-divider">·</span><span class="audio-desk-name">{{ place(x.brief) }}</span></div><h3><a href="/brief/{{ x.brief.id }}.html">{{ x.brief.headline }}</a></h3><p class="audio-sum">{{ x.brief.summary }}</p></div>{% endfor %}
+  </div>
+  <div class="audio-scrubber-row"><span class="audio-time" data-elapsed>00:00</span><progress class="audio-progress" max="100" value="0" aria-label="Briefing progress"></progress><span class="audio-time" data-total>{{ briefings[0].seconds|clock }}</span><div class="audio-utility-btns"><button type="button" class="audio-pill-btn" data-speed aria-label="Reading speed">1×</button></div></div>
+  <p class="audio-none" data-audio-none hidden>This browser has no reading voice. You can still read each story in full.</p>
+ </div>
+ <div class="audio-queue">{% for x in briefings %}<button type="button" class="audio-queue-item{{ ' active' if loop.first }}" data-select="{{ loop.index0 }}"><span class="audio-queue-num">0{{ loop.index }}</span><span class="audio-queue-body"><small>{{ sector(x.brief) }}</small><strong>{{ x.brief.headline }}</strong></span><span class="audio-queue-dur">{{ x.seconds|clock }}</span></button>{% endfor %}</div></div>
+</div></section>
+
+<section class="ticker-section" id="latest" aria-label="Latest business news"><div class="ticker-inner"><div class="ticker-head"><div class="section-label"><span class="live-dot"></span><span>Latest business news</span></div><span class="ticker-sub">{{ built_at|longday }}</span></div>
+ <div class="ticker-items">{% for b in latest %}<a href="/brief/{{ b.id }}.html"><div class="ticker-item-meta"><span class="ticker-time">{{ when(b) }}</span><b>{{ sector(b) }}</b></div><strong>{{ b.headline }}</strong></a>{% endfor %}</div>
+</div></section>
+
+<div class="editorial-field">
+ {% set n = namespace(i=0) %}
+ {% if tech %}{% set n.i = n.i + 1 %}<section class="feature-desk{{ ' wide' if not research }}" id="ai"><div class="desk-header">{{ section_label('AI & Technology', '0' ~ n.i) }}<a class="desk-header-action" href="/sector/tech.html">All technology {{ icon('arrow-up-right', 14) }}</a></div>
+  {% set b, p = tech[0] %}<div class="feature-split{{ ' no-photo' if not p }}">{% if p %}<a class="feature-image-button" href="/brief/{{ b.id }}.html" tabindex="-1" aria-hidden="true">{{ img(p, class='feature-image-img') }}</a>{% endif %}<div class="feature-copy"><span class="eyebrow">{{ place(b) }}</span><h2><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h2><p class="for-africa">{{ africa(b) }}</p>{{ source(b) }}<a class="text-link" href="/brief/{{ b.id }}.html">Read the story {{ icon('arrow-up-right', 15) }}</a></div></div>
+  {% if tech|length > 1 %}<div class="mini-list">{% for b, p in tech[1:4] %}<a href="/brief/{{ b.id }}.html"><span>{{ place(b) }}</span><strong>{{ b.headline }}</strong><small>{{ when(b) }}</small></a>{% endfor %}</div>{% endif %}</section>{% endif %}
+ {% if research %}{% set n.i = n.i + 1 %}{% set b, p = research[0] %}<aside class="vertical-story{{ ' wide' if not tech }}" id="research"><div class="vertical-top">{{ section_label('Research & Development', '0' ~ n.i) }}{{ icon('sparkles', 17) }}</div>{% if p %}<div class="vertical-photo-wrap">{{ img(p, class='vertical-photo-img') }}</div>{% endif %}<span class="eyebrow">{{ sector(b) }}</span><h2>{{ b.headline }}</h2><p class="for-africa">{{ africa(b) }}</p>{{ source(b) }}<a class="square-button" href="/brief/{{ b.id }}.html">Read the story {{ icon('arrow-up-right', 15) }}</a>
+  {% if research|length > 1 %}<div class="vertical-sublist">{% for b, p in research[1:3] %}<a href="/brief/{{ b.id }}.html"><span>{{ sector(b) }} · {{ when(b) }}</span><strong>{{ b.headline }}</strong></a>{% endfor %}</div>{% endif %}</aside>{% endif %}
+
+ {% if deals %}{% set n.i = n.i + 1 %}<section class="deal-window" id="deals" data-deals><div class="deal-window-inner"><div class="deal-head"><div>{{ section_label('Investment Opportunities · Deal Window', '0' ~ n.i) }}<h2>Follow the capital, not the noise</h2></div><div class="deal-blurb">Projects, financing and open tenders from the stories EAIAG has published. Always confirm on the official notice.</div></div>
+  <div class="filter-row"><div class="filter-label">{{ icon('sliders-horizontal', 15) }}<span>Filter</span></div><div class="filter-controls">{% for key, label, options in deal_filters %}<select data-filter="{{ key }}" aria-label="Filter by {{ key }}"><option value="">{{ label }}</option>{% for v, t in options %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select>{% endfor %}<button type="button" class="filter-reset" data-reset>{{ icon('rotate-ccw', 13) }} Reset</button><span class="filter-result" data-result>{{ deals|length }} listed</span></div></div>
+  <div class="deal-table"><div class="deal-table-head"><span>Project and source</span><span>Country</span><span>Sector</span><span>Stage</span><span>Closes</span><span>Open</span></div>
+  {% for b in deals %}<a class="deal-row" href="/brief/{{ b.id }}.html" data-country="{{ b.countries|join('|') }}" data-sector="{{ b.sectors|join('|') }}" data-stage="{{ b.stage }}"><span><strong>{{ b.headline }}</strong><small>{{ b.sources[0].publisher if b.sources else '' }} · {{ when(b) }}</small></span><span class="deal-meta-cell">{{ place(b) }}</span><span class="deal-meta-cell">{{ sector(b) }}</span><span class="deal-meta-cell">{{ stage_labels.get(b.stage, '') }}</span><b class="deal-amount{{ ' none' if not b.deadline }}">{{ b.deadline|day if b.deadline else 'Not stated' }}</b>{{ icon('arrow-up-right', 16) }}</a>{% endfor %}
+  <div class="deal-empty" data-empty hidden><span>Nothing matches those filters</span><p>Reset the filters to see every listing.</p></div></div>
+  <div class="deal-foot"><span>Not investment advice</span><a class="text-link" href="/opportunities.html">All opportunities {{ icon('arrow-up-right', 15) }}</a></div></div></section>{% endif %}
+
+ {% set n.i = n.i + 1 %}<section class="sectors-section" id="desks" data-desks-root><div class="trade-header">{{ section_label('Sectors & Global Desks', '0' ~ n.i) }}<span class="desk-subnote"><a href="/sectors.html">All {{ sectors|length }} sectors</a></span></div>
+  <div class="sector-tabs"><button type="button" class="active" data-desk="" aria-pressed="true">All desks</button>{% for key, label in desks %}<button type="button" data-desk="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}</div>
+  <div class="sector-editorial-grid">{% for b, p, d in desk_stories %}{{ story(b, p, lead=loop.first, desks=d) }}{% endfor %}</div></section>
+
+ {% set ad = ads.get('home') %}{% if ad %}<section class="ad-section" aria-label="Sponsored"><div class="ad-rule"><span>Sponsored · {{ ad.advertiser }}</span><i></i></div><div class="ad-content no-mark"><div><h2>{{ ad.title }}</h2>{% if ad.text %}<p>{{ ad.text }}</p>{% endif %}<p class="ad-note">Sponsors do not choose, edit or rank EAIAG's stories.</p></div><a class="ad-button" href="{{ ad_link(ad) }}" rel="sponsored noopener">Visit {{ ad.advertiser }} {{ icon('arrow-up-right', 15) }}</a></div></section>{% endif %}
+ <section class="advertise-section" id="advertise"><div class="advertise-copy">{{ section_label('Partner with EAIAG') }}<h2>Put your company where Africa’s next move is being read</h2><p>Labelled sponsor places on the front page, a sector page, the Deal Window or the newsletter, from US$50. A person reviews every advert before it appears.</p></div>
+  <div class="enquiry-preview"><span>Advertising</span><b>Tell us your company, the sector you want to reach and your dates.</b><a class="square-button" href="mailto:engage@eaiag.com?subject=Advertising%20on%20EAIAG">{{ icon('mail', 15) }} Email the commercial desk</a></div></section>
 </div>
+{% endif %}
 {% endblock %}

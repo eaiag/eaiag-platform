@@ -1,0 +1,16 @@
+{% from "_icons.html" import icon %}
+{% macro place(b) %}{{ 'World' if b.region == 'Global Markets' else (b.countries[:3]|join(', ') or b.region) }}{% endmacro %}
+{% macro section_label(text, count='') %}<div class="section-label"><span class="label-tick"></span><span>{{ text }}</span>{% if count %}<span class="section-count">{{ count }}</span>{% endif %}</div>{% endmacro %}
+{% macro source(b) %}{% if b.byline %}<div class="source-line"><span>By</span><b>{{ b.byline }}</b></div>{% elif b.sources %}<div class="source-line"><span>Source</span>{% if b.sources[0].url and b.sources[0].url|safe_url != '#' %}<a href="{{ b.sources[0].url|safe_url }}" rel="noopener">{{ b.sources[0].publisher or b.sources[0].title }}{{ icon('external-link', 12) }}</a>{% else %}<b>{{ b.sources[0].publisher or b.sources[0].title }}</b>{% endif %}</div>{% endif %}{% endmacro %}
+{% macro africa(b) %}{% if b.analysis %}<b>For Africa:</b> {{ b.analysis|plain_analysis }}{% else %}{{ b.summary }}{% endif %}{% endmacro %}
+{% macro when(b) %}{% if b.item and b.item.published_at %}{{ b.item.published_at|shortday }}{% elif b.approved_at %}{{ b.approved_at|shortday }}{% endif %}{% endmacro %}
+{% macro sector(b) %}{{ sector_label(b.sectors[0]) if b.sectors else 'Business news' }}{% endmacro %}
+{% macro img(p, eager=False, class='') %}<img src="/static/photos/{{ p.file }}" alt="{{ p.alt }}" width="{{ p.width }}" height="{{ p.height }}" decoding="async"{% if class %} class="{{ class }}"{% endif %}{% if not eager %} loading="lazy"{% endif %}>{% endmacro %}
+{% macro story(b, p=none, lead=False, desks='') %}<article class="sector-story{{ ' lead' if lead and p }}"{% if desks %} data-desks="{{ desks }}"{% endif %}>
+ {% if p %}<a class="sector-photo-btn" href="/brief/{{ b.id }}.html" tabindex="-1" aria-hidden="true">{{ img(p) }}</a>{% endif %}
+ <div class="sector-story-copy"><span class="eyebrow">{{ sector(b) }} · {{ place(b) }}</span>
+  <h3><a class="sector-headline-btn" href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h3>
+  <p class="for-africa">{{ africa(b) }}</p>
+  <div class="sector-story-foot">{{ source(b) }}<small>{{ when(b) }} · {{ labels[b.label][0] }}{% if b.deadline %} · Closes {{ b.deadline|day }}{% endif %}</small></div>
+ </div></article>{% endmacro %}
+{% macro logo() %}<a class="brand" href="/" aria-label="EAIAG home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 35V16c0-5.52 4.48-10 10-10h14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M19 13 31 6l-1.6 13.5-4.25-4.15-7.8 8.75-4.4-4.25 8.6-9.85Z" fill="white"/></svg></span><span class="brand-word">EAIAG</span></a>{% endmacro %}
