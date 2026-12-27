@@ -44,3 +44,9 @@ public until the owner merges it and turns publishing on.
 | "does the app attach to the website" | Yes, it is the website | `docs/app.md` |
 | "most africans dont use scanners for QR codes", then "All three options be available" | Built | Install button, WhatsApp link, and the QR code last: `test_app_page_offers_all_three_ways` |
 | Notifications, choosing interests, Discover | Not started | After launch |
+
+## Working with ChatGPT, branch `claude/working-together` (27 December 2026)
+
+| Request | State | Proof |
+|---|---|---|
+| Split of work between Claude and ChatGPT, and shared records so the owner is not the messenger | Written, waiting for the owner's word | `WORKING_TOGETHER.md`: one file in place of the eight proposed |
