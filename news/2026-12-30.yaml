@@ -1,30 +1,4 @@
 stories:
-  - headline: "Kenya lists 350 projects worth $55.4 billion across 40 counties"
-    summary: "The Kenya Investment Authority has published a December catalogue spanning food processing, manufacturing, clean energy and digital services. Its 350 proposals cover 40 counties and carry a combined estimated value of $55.4 billion."
-    facts: "The list includes private ventures, public projects and partnerships between government and business."
-    who_says_what: ""
-    analysis: "For a regional supplier, the first question is who controls procurement. A listing gives a sales team a starting point but does not establish that a buyer has secured funding or invited bids."
-    notes: "December catalogue from Invest Kenya. 350 projects in 40 counties, estimated $55.4 billion total. Public, private and partnership structures. Agro-processing, manufacturing, clean energy and ICT."
-    sectors: [invest, manufacturing]
-    countries: [Kenya]
-    source:
-      publisher: "Beacon254"
-      title: "Invest Kenya Unveils KSh 7.2 Trillion Pipeline of 350 Projects Across 40 Counties Entering 2027"
-      url: "https://beacon254.co.ke/invest-kenya-unveils-ksh-7-2-trillion-350-project-pipeline-40-counties-2026"
-      published: 2026-12-27
-  - headline: "Busoga farmers challenge buying terms at Uganda’s cassava starch factory"
-    summary: "Cassava growers in eastern Uganda say they can earn more selling locally than supplying Dei BioPharma’s Kamuli factory. The plant needs 500 tonnes of cassava a day to operate at full capacity."
-    facts: "Growers from Kamuli, Mayuge and Kaliro raised concerns about the factory offer."
-    who_says_what: "Estate manager Richard Magoola attributed shortages partly to low awareness. He said the machines use nearly as much energy at reduced output."
-    analysis: "Collection points could change the calculation for both sides. They could lower delivery costs for growers while giving the processor a steadier flow of roots to spread its energy bill across."
-    notes: "Busoga, Uganda. Kamuli starch plant operated by Dei BioPharma needs 500 tonnes daily at capacity. Farmers in Kamuli, Mayuge and Kaliro cite better local returns. Magoola cites awareness and similar energy use at lower output."
-    sectors: [farming, manufacturing]
-    countries: [Uganda]
-    source:
-      publisher: "Daily Monitor"
-      title: "Busoga cassava farmers reject Dei BioPharma’s low factory buying price"
-      url: "https://www.thecitizen.co.tz/uganda/news/national/busoga-cassava-farmers-reject-dei-biopharma-s-low-factory-buying-price-11262420"
-      published: 2026-12-27
   - headline: "Nigeria keeps January start date for domestic payment data rules"
     summary: "Nigeria’s central bank has kept 1 January 2027 as the start date for its payment data policy, Business a.m. reported. Banks face a deadline to prepare their local infrastructure."
     facts: "The central bank and two national technology and payments bodies assessed data centres and cloud providers in Lagos."
@@ -38,33 +12,6 @@ stories:
       title: "CBN maintains January deadline for payment data localisation as banks face readiness test"
       url: "https://businessamlive.com/cbn-maintains-january-deadline-for-payment-data-localisation-as-banks-face-readiness-test/"
       published: 2026-12-27
-  - headline: "MTN Nigeria secures final approval to acquire Mafab spectrum"
-    summary: "Nigeria’s communications regulator has cleared MTN Nigeria to acquire frequencies from Mafab Communications. The deal gives the operator additional capacity as the regulator presses licence holders to use idle spectrum."
-    facts: "The transfer includes 100 MHz in the 3.5 GHz band across all 36 states and the Federal Capital Territory."
-    who_says_what: "Regulator chief Aminu Maida said Nigeria had run out of unallocated fourth-generation spectrum."
-    analysis: "A spectrum licence alone cannot tell a retailer whether its payment terminals will stay connected. The next useful evidence is where MTN upgrades sites and how service performs at peak times."
-    notes: "Techpoint reports final NCC clearance for MTN Nigeria to acquire Mafab frequencies under idle spectrum drive. Nationwide 100 MHz at 3.5 GHz covers 36 states plus Federal Capital Territory. Maida said no unallocated fourth-generation spectrum remained."
-    sectors: [tech, business]
-    countries: [Nigeria]
-    source:
-      publisher: "Techpoint Africa"
-      title: "MTN wins first final approval in NCC spectrum clean-up as Nigeria exhausts 4G airwaves"
-      url: "https://techpoint.africa/news/mtn-mafab-spectrum-approval/"
-      published: 2026-12-28
-  - headline: "Niger prepares its section of the proposed Trans-Saharan gas pipeline"
-    summary: "Nigeria, Niger and Algeria are developing a proposed $13 billion gas corridor to connect Nigerian production to Algeria’s export network. Work has begun in Algeria while Niger prepares its stretch of the route."
-    facts: "The proposed 4,128 km line would carry up to 30 billion cubic metres annually. Sonatrach launched work at Aoulef in June."
-    who_says_what: ""
-    analysis: "A contractor assessing the route needs a separate timetable for each section. Civil works in Algeria give little indication of when a freight company in Niger could expect its first order."
-    notes: "Businessfront reports $13 billion proposal linking Nigeria via Niger to Algeria. Design length 4,128 km and annual capacity up to 30 billion cubic metres. Sonatrach started Algerian works at Aoulef in June. Niger in preparation."
-    sectors: [oil, transport, energy]
-    countries: [Nigeria, Niger, Algeria]
-    stage: announced
-    source:
-      publisher: "Businessfront"
-      title: "NNPC and Sonatrach advance construction of $13 billion Trans-Saharan Gas Pipeline with Niger"
-      url: "https://businessfront.com/energy/news/nnpc-sonatrach-trans-saharan-gas-pipeline/"
-      published: 2026-12-28
   - headline: "Ghana’s banks report a smaller share of loans in trouble"
     summary: "The Bank of Ghana said non-performing loans accounted for 13.1% of lending at the end of October, down from 19.5% a year earlier, according to its December investor bulletin."
     facts: "Loans grew 36.7% over the year while deposits rose 22.5%."
@@ -91,19 +38,6 @@ stories:
       title: "China 2027 Tariff Adjustments and What They Mean for Importers"
       url: "https://www.china-briefing.com/news/china-adjusts-2027-tariff-schedule-to-support-tech-healthcare-and-industrial-modernisation/"
       published: 2026-12-28
-  - headline: "Afreximbank reports $1.02 billion in creative industry deals in Lagos"
-    summary: "Afreximbank has released the value of deals signed or facilitated at its November CANEX gathering in Lagos. The $1.02 billion total includes both credit facilities and equity agreements."
-    facts: "The Development Bank of Nigeria accounted for a $75 million facility and the Nigerian Export-Import Bank for another $30 million."
-    who_says_what: "Afreximbank said attendance stood at more than 12,000 delegates."
-    analysis: "For a small studio, the useful distinction is between money arranged with a bank and a loan available to a producer. Eligibility, collateral and application dates still need confirmation from each lender."
-    notes: "Afreximbank release on November CANEX Lagos event. Over 12,000 delegates. $1.02 billion deals signed or facilitated. Equity agreements and debt including $75 million Development Bank of Nigeria and $30 million Nigerian Export-Import Bank."
-    sectors: [arts, business, culture]
-    countries: [Nigeria]
-    source:
-      publisher: "Afreximbank via APO Group"
-      title: "Creative Africa Nexus Weekend (CANEX WKND) 2026 deals reach US$1.02 billion, affirming the trade and investment potential of Africa’s creative economy"
-      url: "https://africa.com/apo/canex-wknd-2026-deals-reach-us102-billion-affirming-the-trade-and-investment-potential-of-africas-creative-economy"
-      published: 2026-12-28
   - headline: "Kenya Railways targets December finish for Nairobi stadium line"
     summary: "Kenya Railways managing director Philip Mainga said he expected the rail link between central Nairobi and Talanta Stadium to be complete by 30 December, ahead of a January football fixture."
     facts: "Nyayo station has a separate completion target of March 2027. The route also serves Kibera."
@@ -117,32 +51,6 @@ stories:
       title: "Kenya Railways expects Chinese-built Talanta rail line ready by 30 December"
       url: "https://ficanews.com/a/kenya-railways-expects-chinese-built-talanta-rail-line-ready-by-30-december"
       published: 2026-12-28
-  - headline: "Olam Agri warns trade divisions could raise food costs"
-    summary: "Food bills could rise in some countries even if global harvests and consumption stay steady, Olam Agri chief Sunny Verghese told the Financial Times. Political divisions can steer buyers away from cheaper suppliers."
-    facts: "Chinese customs figures cited in the report put Brazil’s share of Chinese soybean imports above 75% in the first nine months of 2026, up from 67% in the same period of 2022."
-    who_says_what: "Verghese said Chinese customers increasingly sought quotes for Brazilian rather than American soybeans."
-    analysis: "For an African feed mill, the cheapest soybean offer on paper can lose its advantage after freight and delivery delays. Comparing delivered costs across origins would show where a switch makes sense."
-    notes: "Verghese of Olam Agri told FT that divided trading blocs may lift food costs despite stable output and demand. Chinese buyers seeking more Brazilian quotes. Chinese customs data for first nine months of 2026 above 75% from Brazil versus 67% in 2022."
-    sectors: [farming, business]
-    countries: []
-    source:
-      publisher: "UkrAgroConsult"
-      title: "Global trade split into rival blocs could push up food prices, Olam Agri warns"
-      url: "https://ukragroconsult.com/en/news/global-trade-split-into-rival-blocs-could-push-up-food-prices-olam-agri-warns/"
-      published: 2026-12-28
-  - headline: "Trump says he will let US chip restrictions become law"
-    summary: "US President Donald Trump says he will allow restrictions on advanced chip exports to China to become law without his signature. He had previously pledged to sign the bill."
-    facts: "Both chambers of Congress passed the legislation unanimously."
-    who_says_what: "Trump said the restrictions could damage relations with China. Beijing said it would respond if the rules went ahead."
-    analysis: "The China focus matters for African data centres. Before changing a procurement plan, ask the hardware vendor whether the specific chip, destination or distribution route triggers an additional check."
-    notes: "CNN reports Trump reversing pledge to sign China advanced chip export restrictions. He says no signature or veto, allowing passage. Congress unanimous in both chambers. Trump cited possible China relations damage. Beijing warned of countermeasures."
-    sectors: [tech, business]
-    countries: []
-    source:
-      publisher: "CNN via KESQ"
-      title: "Trump says he won’t sign chip export bill, but will allow it to take effect"
-      url: "https://kesq.com/news/national-politics/cnn-us-politics/2026/12/28/trump-says-he-wont-sign-chip-export-bill-but-will-allow-it-to-take-effect/"
-      published: 2026-12-28
   - headline: "Eskom reports lower diesel spending as more generators stay available"
     summary: "South Africa’s Eskom said it spent 66.42% less on diesel in the financial year to date than in the same period last year, as its generating fleet became more reliable."
     facts: "The utility reported that 67.90% of generating capacity was available on average over the period, its best result in six years."
@@ -155,19 +63,6 @@ stories:
       publisher: "Eskom"
       title: "Eskom sustains stable energy security during the festive-season as EAF reaches six-year high of 67.90%, diesel expenditure falls 66.42% and customers affected by load reduction decline 94%"
       url: "https://www.eskom.co.za/eskom-sustains-stable-energy-security-during-the-festive-season-as-eaf-reaches-six-year-high-of-67-90-diesel-expenditure-falls-66-42-and-customers-affected-by-load-reduction-decline-94/"
-      published: 2026-12-24
-  - headline: "Kenya highlights cotton supply gap as garment factories depend on imports"
-    summary: "Kenya imports more than 90% of its cotton requirements, according to its investment agency. A December industry review highlights gaps between domestic farms and factories producing garments for export."
-    facts: "The agency counts more than 45 apparel manufacturers in the Athi River export processing zone alone."
-    who_says_what: "Invest Kenya said its target for annual textile and apparel exports was more than $2 billion by 2035."
-    analysis: "A cotton grower and a garment factory cannot trade directly if nobody can turn fibre into the required cloth. Regional mills could start by asking factories which fabric specifications they currently source abroad."
-    notes: "Invest Kenya December industry review. Cotton imports exceed 90% of needs, garment makers rely on imported fabrics. Athi River export processing zone has over 45 apparel manufacturers. Textile and apparel export ambition above $2 billion by 2035."
-    sectors: [manufacturing, farming]
-    countries: [Kenya]
-    source:
-      publisher: "Invest Kenya"
-      title: "Scaling Kenya’s Textile and Apparel Exports"
-      url: "https://www.investkenya.go.ke/scaling-kenyas-textile-and-apparel-exports/"
       published: 2026-12-24
   - headline: "Japan shipped more hybrid cars to Morocco in November"
     summary: "Japanese exports of new non-plug-in hybrid cars to Morocco rose from 350 in October to 593 in November, according to Japanese finance ministry figures reported by Bladi.net."
