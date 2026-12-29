@@ -86,3 +86,19 @@ def test_job_cannot_approve_or_publish_and_runs_the_code_from_main():
 def test_guide_lists_every_sector():
     guide = (ROOT / "docs/news-desk.md").read_text(encoding="utf-8")
     assert all(k in guide for k in taxonomy.SECTORS)
+
+
+def test_one_file_of_forty_goes_out_whole_and_in_order(session, tmp_path):
+    from eaiag.publish import publish_edition
+    names = [f"Exporters watch port {chr(65 + n // 20)}{chr(97 + n % 20)}" for n in range(40)]
+    stories = [_story(headline=h, source={"url": f"https://example.org/{n}"}) for n, h in enumerate(names)]
+    loaded = _load(session, tmp_path, *stories).loaded
+    assert len(loaded) == 40
+    for i, _, _ in loaded:
+        approve(session, session.get(Brief, i), "owner", now=NOW)
+    result = publish_edition(session, tmp_path / "site", "https://eaiag.example", now=NOW)
+    assert len(result.published) == 40
+    page = (tmp_path / "site/index.html").read_text(encoding="utf-8")
+    assert all(f"/brief/{i}.html" in page for i, _, _ in loaded)
+    leads = page[page.index("data-hero"):page.index('id="briefings"')]
+    assert [leads.index(h) for h in names[:4]] == sorted(leads.index(h) for h in names[:4])

@@ -111,7 +111,7 @@ for sector, terms in {
     SECTORS[sector][1].extend(terms.split("|"))
 
 STAGES = ["announced", "financing", "tender_open", "closed"]
-STAGE_LABELS = {"announced": "Announced", "financing": "Financing confirmed", "tender_open": "Tender open", "closed": "Closed or awarded", "": "News"}
+STAGE_LABELS = {"announced": "Announced", "financing": "Financing", "tender_open": "Tender open", "closed": "Closed or awarded", "": "News"}
 
 LABELS = {
     "reported": ("Reported", "Summarised from a published source, attributed and linked. EAIAG has checked the summary against the source but has not confirmed the facts with the author."),

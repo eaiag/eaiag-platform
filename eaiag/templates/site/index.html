@@ -60,10 +60,11 @@
 
  {% set n.i = n.i + 1 %}<section class="sectors-section" id="desks" data-desks-root><div class="trade-header">{{ section_label('Sectors & Global Desks', '0' ~ n.i) }}<span class="desk-subnote"><a href="/sectors.html">All {{ sectors|length }} sectors</a></span></div>
   <div class="sector-tabs"><button type="button" class="active" data-desk="" aria-pressed="true">All desks</button>{% for key, label in desks %}<button type="button" data-desk="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}</div>
-  <div class="sector-editorial-grid">{% for b, p, d in desk_stories %}{{ story(b, p, lead=loop.first, desks=d) }}{% endfor %}</div></section>
+  <div class="sector-editorial-grid">{% for b, p, d in desk_stories %}{{ story(b, p, lead=loop.first, desks=d) }}{% endfor %}</div>
+  {% if desk_more %}<div class="mini-list more-list">{% for b, d in desk_more %}<a href="/brief/{{ b.id }}.html" data-desks="{{ d }}"><span>{{ sector(b) }} · {{ place(b) }}</span><strong>{{ b.headline }}</strong><small>{{ when(b) }}</small></a>{% endfor %}</div>{% endif %}</section>
 
  {% set ad = ads.get('home') %}{% if ad %}<section class="ad-section" aria-label="Sponsored"><div class="ad-rule"><span>Sponsored · {{ ad.advertiser }}</span><i></i></div><div class="ad-content no-mark"><div><h2>{{ ad.title }}</h2>{% if ad.text %}<p>{{ ad.text }}</p>{% endif %}<p class="ad-note">Sponsors do not choose, edit or rank EAIAG's stories.</p></div><a class="ad-button" href="{{ ad_link(ad) }}" rel="sponsored noopener">Visit {{ ad.advertiser }} {{ icon('arrow-up-right', 15) }}</a></div></section>{% endif %}
- <section class="advertise-section" id="advertise"><div class="advertise-copy">{{ section_label('Partner with EAIAG') }}<h2>Put your company where Africa’s next move is being read</h2><p>Labelled sponsor places on the front page, a sector page, the Deal Window or the newsletter, from US$50. A person reviews every advert before it appears.</p></div>
+ <section class="advertise-section" id="advertise"><div class="advertise-copy">{{ section_label('Partner with EAIAG') }}<h2>Put your company where Africa’s next move is being read</h2><p>Labelled sponsor places on the front page, a sector page, the Deal Window or the newsletter. A person reviews every advert before it appears.</p></div>
   <div class="enquiry-preview"><span>Advertising</span><b>Tell us your company, the sector you want to reach and your dates.</b><a class="square-button" href="mailto:engage@eaiag.com?subject=Advertising%20on%20EAIAG">{{ icon('mail', 15) }} Email the commercial desk</a></div></section>
 </div>
 {% endif %}

@@ -295,3 +295,47 @@ def test_editor_order_leads_and_headlines_are_not_repeated_in_latest(session, tm
     assert [hero.index(b.headline) for b in order[:4]] == sorted(hero.index(b.headline) for b in order[:4])
     latest = page[page.index('id="latest"'):page.index('class="editorial-field"')]
     assert not any(b.headline in latest for b in order[:4]) and all(b.headline in latest for b in order[4:])
+
+
+def test_a_big_edition_shows_every_story_once_in_the_news_sections(session, tmp_path):
+    briefs = _stories(session, 40)
+    for n, b in enumerate(briefs, 1):
+        b.position = n
+    page = _build(session, tmp_path)("index.html")
+    hero = page[page.index("data-hero"):page.index('id="briefings"')]
+    news = page[page.index('id="latest"'):page.index('id="advertise"')]
+    if 'id="deals"' in news:  # the Deal Window is an index of opportunities, not a news section
+        news = news[:news.index('id="deals"')] + news[news.index('id="desks"'):]
+    for b in briefs:
+        link = f'href="/brief/{b.id}.html"'
+        assert (link in hero) != (link in news), b.headline
+        assert news.count(f">{b.headline}<") <= 1
+
+
+def test_launch_pictures_match_their_stories():
+    library = photos.load()
+    pick = lambda *a, **k: photos.pick(library, *a, **k).file
+    assert pick(["business", "invest"], text="European Union closes recovery fund") == "eu-flags-strasbourg.jpg"
+    assert pick(["business"], text="Dollar approaches its strongest year") == "dollar-notes.jpg"
+    assert pick(["farming"], text="Uganda's cassava starch factory", countries=["Uganda"]) == "cassava-roots.jpg"
+    assert pick(["energy"], text="Eskom reports", countries=["South Africa"]) == "power-lines-south-africa.jpg"
+
+
+def test_one_edition_shows_one_date_and_the_story_page_keeps_the_source_date(session, tmp_path):
+    """Owner, 29 Dec 2026: "All articles have different dates on them"."""
+    from datetime import timedelta
+    briefs = _stories(session, 8)
+    for n, b in enumerate(briefs):
+        b.item.published_at = b.approved_at - timedelta(days=n % 6)
+    page = _build(session, tmp_path)
+    shown = set(re.findall(r"<small>(?:[^<]*· )?(\d{1,2} [A-Z][a-z]{2})\b", page("index.html"))) | set(re.findall(r'ticker-time">([^<]+)<', page("index.html")))
+    assert len(shown) == 1
+    assert f"Published by the source on {briefs[5].item.published_at:%d %B %Y}" in page(f"brief/{briefs[5].id}.html")
+
+
+def test_no_advertising_price_on_the_front_page(session, tmp_path):
+    """Owner, 29 Dec 2026: "Also remove the $50 publishing fee"."""
+    _stories(session, 5)
+    page = _build(session, tmp_path)("index.html")
+    advert = page[page.index('id="advertise"'):]
+    assert "Email the commercial desk" in advert and "US$" not in advert

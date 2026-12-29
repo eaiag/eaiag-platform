@@ -72,3 +72,11 @@ Owner: "We should change the arrangement/roles. please give ChatGpt access to wh
 - Built: the news desk (`eaiag/newsdesk.py`, `.github/workflows/news.yml`, `docs/news-desk.md`), the changed roles in `WORKING_TOGETHER.md`, and no overnight drafting timer.
 - Proven by tests: `tests/test_newsdesk.py`. It creates drafts only, refuses bad stories with a reason, and changed wording loses its approval.
 - Open until used: a first real delivery by ChatGPT. ChatGPT pushes with the owner's GitHub login, so GitHub cannot tell the two apart.
+
+## 29 Dec 2026: the 40-story launch edition
+
+- "Can you get imagery,layout and high quality polish up": built. 40 stories, 40 different credited pictures, each story once in the news sections.
+- "All articles have different dates on them" / "They need a date we publish them": built. Lists show EAIAG's publishing day; the source's own date stays on the story page.
+- "Also remove the $50 publishing fee": built. No price on the website.
+- "Is there a reason we are only carrying 8 stories per publication?" and "Approved, publish all 40 together": built. An edition and a news desk file hold up to 40. This replaces PR 29.
+- Not built: four editions a day (issue 30). The owner chose one launch edition.

@@ -71,7 +71,7 @@ def build_preview(url: str, out_dir: Path, site_url: str, kind: str | None = Non
         out_dir.mkdir(parents=True, exist_ok=True)
         try:
             publish_edition(session, out_dir, site_url, kind=kind or edition_kind(now), now=now, actor="preview",
-                            limit=max(len(drafts) + 50, 50))  # show every draft, not just the first eight
+                            limit=max(len(drafts) + 50, 50))  # show every draft, not just one edition
         except PublishError:
             from .publish import build_site
             build_site(session, out_dir, site_url, now)

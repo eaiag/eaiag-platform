@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
 from . import freshness, photos, taxonomy
 from .db import audit
@@ -35,12 +35,14 @@ EDITION_KINDS = {
     "day": "World business news for Africa",
 }
 NEWSLETTER_KINDS = ("tue", "fri")
-TARGET_BRIEFS = (5, 8)
-HOME_STORIES = 20
+TARGET_BRIEFS = (5, 40)  # everything the owner approves goes out, up to 40 (owner, 29 Dec 2026)
+HOME_STORIES = 60     # every story of a big edition has a place on the front page
 LEAD_STORIES = 4      # the changing lead and the top stories beside it
 LATEST_STORIES = 5
 BRIEFINGS = 3
 HOME_DEALS = 8
+DESK_PICTURES = 14    # full rows of picture stories (the first is double width); the rest follow as headlines
+BIG_DAY = 16          # from this many stories, no story appears in two news sections
 RELATED_STORIES = 3
 # The desks on the front page (Manus V2 design) and the EAIAG sectors each one covers.
 DESKS = {
@@ -88,13 +90,13 @@ def _plain(text: str | None) -> str:
 def _environment() -> Environment:
     env = Environment(loader=PackageLoader("eaiag", "templates/site"), autoescape=select_autoescape(["html", "xml"]))
     env.globals.update(sector_label=taxonomy.sector_label, labels=taxonomy.LABELS, stage_labels=taxonomy.STAGE_LABELS,
-                       sectors=taxonomy.SECTORS, stages=taxonomy.STAGES)
+                       sectors=taxonomy.SECTORS, stages=taxonomy.STAGES, edition_day=edition_day)
     env.filters["eat"] = lambda dt: _aware(dt).astimezone(EAT).strftime("%d %B %Y, %H:%M EAT") if dt else ""
     env.filters["day"] = lambda d: d.strftime("%d %B %Y") if d else ""
     # Links to other sites: only http(s), whatever reached the database (defence in depth).
     env.filters["safe_url"] = lambda u: u if isinstance(u, str) and u.strip().lower().startswith(("https://", "http://")) else "#"
     env.filters["longday"] = lambda dt: f"{dt.astimezone(EAT):%A}, {dt.astimezone(EAT).day} {dt.astimezone(EAT):%B %Y}" if dt else ""
-    env.filters["shortday"] = lambda dt: f"{dt.day} {dt:%b}" if dt else ""
+    env.filters["shortday"] = lambda dt: f"{dt.astimezone(EAT).day} {dt.astimezone(EAT):%b}" if dt else ""
     env.filters["clock"] = lambda sec: f"{sec // 60:02d}:{sec % 60:02d}"
     # "Mining and minerals" inside a line becomes "mining and minerals", but "AI" stays "AI".
     env.filters["lower_first"] = lambda t: t[:1].lower() + t[1:] if t and not t[:2].isupper() else t
@@ -201,6 +203,12 @@ def _related(brief: Brief, front: list[Brief]) -> list[Brief]:
     return sorted([b for b in front if b.id != brief.id and any(score(b))], key=score, reverse=True)[:RELATED_STORIES]
 
 
+def edition_day(b: Brief) -> datetime | None:
+    """The day EAIAG carried the story, so one edition shows one date. The source's own date is on the story page."""
+    edition = object_session(b).get(Edition, b.edition_id) if b.edition_id and object_session(b) else None
+    return _aware(edition.published_at if edition else b.approved_at)
+
+
 def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Photo], today: date,
                 own: dict[int, photos.Photo | None]) -> dict:
     shown_by: dict[str, int] = {}
@@ -232,8 +240,16 @@ def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Ph
 
     is_research = [b for b in front if b.item and b.item.source and b.item.source.family == "research"]
     tech = [b for b in front if "tech" in b.sectors and b not in is_research]
-    in_desk = {b.id for b in tech[:4] + is_research[:3]}
-    desk_list = [b for b in more if b.id not in in_desk] or more or front
+    if len(front) >= BIG_DAY:  # enough stories for every section, so each one appears once
+        placed = {b.id for b in leads + more[:1]}  # more[0] is "Also today" beside the lead stories
+        is_research = [b for b in is_research if b.id not in placed]
+        tech = [b for b in tech if b.id not in placed]
+        placed |= {b.id for b in tech[:4] + is_research[:3]}
+        latest = [b for b in latest if b.id not in placed][:LATEST_STORIES]
+        placed |= {b.id for b in latest}
+    else:
+        placed = {b.id for b in tech[:4] + is_research[:3]}
+    desk_list = [b for b in more if b.id not in placed] or more or front
     shown = {k for b in desk_list for k in desks_of(b)}
     filled = lambda get: sorted({v for b in deals for v in get(b)})
     return {
@@ -244,7 +260,8 @@ def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Ph
                          ("sector", "All sectors", [(k, taxonomy.sector_label(k)) for k in filled(lambda b: b.sectors)]),
                          ("stage", "All stages", [(k, taxonomy.STAGE_LABELS.get(k, k)) for k in filled(lambda b: [b.stage] if b.stage else [])])],
         "desks": [(k, label) for k, (label, _) in DESKS.items() if k in shown],
-        "desk_stories": [(b, p, " ".join(desks_of(b)) or "other") for b, p in with_photo(desk_list)],
+        "desk_stories": [(b, p, " ".join(desks_of(b)) or "other") for b, p in with_photo(desk_list[:DESK_PICTURES])],
+        "desk_more": [(b, " ".join(desks_of(b)) or "other") for b in desk_list[DESK_PICTURES:]],
     }
 
 
@@ -252,7 +269,7 @@ def _write_search(site_dir: Path, front: list[Brief]) -> None:
     """Published stories for the search window. Built from the same list as the pages, so nothing unapproved is in it."""
     rows = [{"id": b.id, "headline": b.headline, "summary": b.summary, "sector": taxonomy.sector_label(b.sectors[0]) if b.sectors else "",
              "where": "World" if b.region == taxonomy.GLOBAL else ", ".join(b.countries) or b.region,
-             "date": f"{b.item.published_at:%d %B %Y}" if b.item and b.item.published_at else ""} for b in front[:500]]
+             "date": f"{day.astimezone(EAT):%d %B %Y}" if (day := edition_day(b)) else ""} for b in front[:500]]
     (site_dir / "stories.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8", newline="")
 
 

@@ -22,7 +22,7 @@ EAIAG.com is a free, simple, AI-run website that shares world business news and 
 - Never tell readers that a source text was cut off or truncated. A check blocks such drafts.
 
 **Schedule**
-- Approved stories go live every morning at 07:00 EAT, up to eight a day, newest first. The Tuesday and Friday editions also feed the newsletter.
+- Approved stories go live every morning at 07:00 EAT, every story the owner approved, up to 40 a day (raised from eight on 29 Dec 2026). The Tuesday and Friday editions also feed the newsletter.
 - Tuesday edition at 07:00 EAT covers business and markets.
 - Friday edition at 07:00 EAT covers investments, procurement and deadlines.
 - Collection runs continuously. Drafting runs overnight. The owner reviews before the next morning.
@@ -76,7 +76,8 @@ EAIAG.com is a free, simple, AI-run website that shares world business news and 
 
 **Business model**
 - News, basic company listings and opportunity discovery stay free.
-- Revenue comes from labelled sponsorships starting at US$50 (single edition, monthly placement, sector partnership), enhanced company profiles, and advertisers' trackable links and dynamic QR codes.
+- No advertising price is shown on the website (owner, 29 Dec 2026: "remove the $50 publishing fee"). Companies ask by email.
+- Revenue comes from labelled sponsorships (single edition, monthly placement, sector partnership), enhanced company profiles, and advertisers' trackable links and dynamic QR codes.
 - Suggested later plans: Team at about US$25 per user a month, and Research and data on request.
 
 **Look and feel**
