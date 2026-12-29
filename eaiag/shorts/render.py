@@ -348,7 +348,7 @@ class Painter:
         d.rectangle([self.pad, by, self.pad + bw, by + bh], fill=RED)
         d.text((self.pad + 18 * u, by + bh / 2), "EAIAG", font=bf, fill=WHITE, anchor="lm")
         on_ground = ground == WHITE and (self.wide or photo is None)
-        d.text((self.pad + bw + 24 * u, by + bh / 2), plan.slot.segment, font=sf, fill=INK if on_ground else WHITE, anchor="lm")
+        d.text((self.pad + bw + 24 * u, by + bh / 2), "Briefs", font=sf, fill=INK if on_ground else WHITE, anchor="lm")
         # Progress, one tick per scene.
         gap, ty = int(8 * u), y1 + int(136 * u)
         tick = (x1 - x0 - gap * (total - 1)) / total
@@ -359,6 +359,9 @@ class Painter:
             if i == index and (progress is None or progress > 0):
                 d.rectangle([left, ty, left + tick * (1.0 if progress is None else progress), ty + int(6 * u)], fill=RED)
         return img
+
+
+SERIES = "EAIAG Briefs"  # what readers see on every video and post (owner, 29 Dec 2026); segments name the daily slots only
 
 
 def scene_photos(plan: ShortPlan) -> list[photos.Photo | None]:
@@ -411,7 +414,7 @@ def post_text(plan: ShortPlan, channel: str, site_url: str, voiced: bool = False
     if channel == "x":  # 280 characters: headline, link and label only
         short = lead.headline if len(lead.headline) <= 150 else lead.headline[:147] + "…"
         return f"{short}\n{link}\nReported. Full story on EAIAG.\n{' '.join(tags[:3])}"
-    parts = [f"{plan.slot.segment}: {body}", f"Read more: {link}",
+    parts = [f"{SERIES}: {body}", f"Read more: {link}",
              f"Free newsletter, Tuesdays and Fridays: {site_url.rstrip('/')}/newsletter"]
     parts += [label, " ".join(tags)]
     return "\n\n".join(parts)

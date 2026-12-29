@@ -1,4 +1,6 @@
-# EAIAG Shorts
+# EAIAG Briefs (the videos)
+
+Readers see one name on every video and post: **EAIAG Briefs** (owner, 29 Dec 2026). The segment names below only label the daily slots; the code and commands still say "shorts".
 
 Seven short videos a day, every day, cut from briefs that editors have already approved and published. Everything runs on EAIAG's own server with free tools: Pillow draws the frames and ffmpeg encodes them. No paid video service, no stock footage, no AI credits.
 

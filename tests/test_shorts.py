@@ -206,3 +206,12 @@ def test_videos_use_the_same_picture_matching_as_the_website(session):
                Brief(headline="MTN Nigeria secures final approval to acquire Mafab spectrum", sectors=["tech"], countries=["Nigeria"], summary="x")]
     plan = ShortPlan(DAY, DAILY_SLOTS[0], stories)
     assert [p and p.file for p in scene_photos(plan)][1] == "telecom-tower.jpg"
+
+
+def test_videos_are_called_eaiag_briefs(session):
+    """Owner, 29 Dec 2026: 'Call the videos "EAIAG Briefs"'."""
+    _briefs(session)
+    for plan in plan_day(session, DAY):
+        for channel in ("youtube", "tiktok", "instagram", "facebook", "linkedin", "x", "whatsapp"):
+            text = post_text(plan, channel, "https://eaiag.com")
+            assert text.startswith("EAIAG Briefs: ") and len(text if channel == "x" else "") <= 280
