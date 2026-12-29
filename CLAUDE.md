@@ -22,7 +22,7 @@ EAIAG.com is a free, simple, AI-run website that shares world business news and 
 - Never tell readers that a source text was cut off or truncated. A check blocks such drafts.
 
 **Schedule**
-- Approved stories go live every morning at 07:00 EAT, up to eight a day, newest first. The Tuesday and Friday editions also feed the newsletter.
+- Approved stories go live every morning at 07:00 EAT, every story the owner approved, up to twenty a day (raised from eight on 29 Dec 2026). The Tuesday and Friday editions also feed the newsletter.
 - Tuesday edition at 07:00 EAT covers business and markets.
 - Friday edition at 07:00 EAT covers investments, procurement and deadlines.
 - Collection runs continuously. Drafting runs overnight. The owner reviews before the next morning.

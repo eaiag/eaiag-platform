@@ -47,4 +47,4 @@ Put text that contains a colon inside double quotes.
 - Clients and advertisers get no favourable coverage. Say so in the story if one is involved.
 - Pictures are chosen by the website from the licensed library. Ask Claude to add one.
 
-At most eight stories go out each morning. The rest stay approved for the next day, while they are fresh.
+Aim for 12 to 16 good stories. Every approved story goes out the next morning, up to twenty. A shorter edition of strong stories beats a longer weak one.

@@ -86,3 +86,13 @@ def test_job_cannot_approve_or_publish_and_runs_the_code_from_main():
 def test_guide_lists_every_sector():
     guide = (ROOT / "docs/news-desk.md").read_text(encoding="utf-8")
     assert all(k in guide for k in taxonomy.SECTORS)
+
+
+def test_edition_carries_every_approved_story_up_to_twenty(session, tmp_path):
+    from eaiag.publish import publish_edition
+    stories = [_story(headline=f"Story number {n}", source={"url": f"https://example.org/{n}"}) for n in range(16)]
+    for i, _, _ in _load(session, tmp_path, *stories).loaded:
+        approve(session, session.get(Brief, i), "owner", now=NOW)
+    result = publish_edition(session, tmp_path / "site", "https://eaiag.example", now=NOW)
+    page = (tmp_path / "site/index.html").read_text(encoding="utf-8")
+    assert len(result.published) == 16 and all(f"/brief/{i}.html" in page for i in result.published)

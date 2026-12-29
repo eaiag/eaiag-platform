@@ -11,7 +11,7 @@ server to rent or look after. The owner reviews everything before it goes out.
 | Whenever ChatGPT delivers an edition | Load `news/YYYY-MM-DD.yaml` from the `news` branch as drafts, with the usual checks (see `docs/news-desk.md`) |
 | Any time before the edition | **The owner looks at the review preview, then presses Approve drafts** |
 | Every run | Reject waiting drafts whose source is more than seven days old (open tenders are kept) |
-| 07:00 every morning | Publish up to eight stories the owner approved, newest first |
+| 07:00 every morning | Publish every story the owner approved, up to twenty |
 | 07:30 every day | Render the day's Shorts from published stories (downloadable from the run for 30 days) |
 
 Workflows: `.github/workflows/pipeline.yml` and `.github/workflows/approve.yml`.

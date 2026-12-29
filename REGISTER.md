@@ -72,3 +72,7 @@ Owner: "We should change the arrangement/roles. please give ChatGpt access to wh
 - Built: the news desk (`eaiag/newsdesk.py`, `.github/workflows/news.yml`, `docs/news-desk.md`), the changed roles in `WORKING_TOGETHER.md`, and no overnight drafting timer.
 - Proven by tests: `tests/test_newsdesk.py`. It creates drafts only, refuses bad stories with a reason, and changed wording loses its approval.
 - Open until used: a first real delivery by ChatGPT. ChatGPT pushes with the owner's GitHub login, so GitHub cannot tell the two apart.
+
+## 29 Dec 2026: more than eight stories a day
+
+Owner: "Is there a reason we are only carrying 8 stories per publication?" The limit came from the first build, when Claude drafted each story at a cost. An edition now carries every approved story, up to twenty. Proven by `test_edition_carries_every_approved_story_up_to_twenty`.
