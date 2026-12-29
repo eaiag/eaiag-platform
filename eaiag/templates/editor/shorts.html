@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block title %}Shorts{% endblock %}
 {% block main %}
-<h1>EAIAG Shorts</h1>
+<h1>EAIAG Briefs (videos)</h1>
 <p class="note">Seven a day, cut only from published briefs. Watch each one before approving: the text on screen must match the brief. Posting is <strong>{{ 'on' if posting else 'off' }}</strong>{% if not posting %}; approved shorts wait until the owner switches posting on{% endif %}.</p>
 {% if msg %}<p class="note"><strong>{{ msg }}</strong></p>{% endif %}
 <div style="overflow-x:auto"><table><thead><tr><th>Slot (EAT)</th><th>Short</th><th>Preview</th><th>Status</th></tr></thead><tbody>

@@ -9,13 +9,43 @@
   if (install) {
     const own = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     let ask = null;
-    const done = () => { install.hidden = true; $("[data-installed]").hidden = false; };
+    const help = $("[data-install-help]"), ua = navigator.userAgent;
+    const done = () => { install.hidden = true; help.hidden = true; $("[data-installed]").hidden = false; };
+    const iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     if (own) done();
-    else if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp/i.test(navigator.userAgent)) $("[data-in-app]").hidden = false;
-    addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; install.hidden = false; });
+    else if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp/i.test(ua)) $("[data-in-app]").hidden = false;
+    else install.hidden = false;
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; });
     addEventListener("appinstalled", done);
-    install.addEventListener("click", async () => { if (ask) { ask.prompt(); await ask.userChoice; ask = null; install.hidden = true; } });
+    // Only some browsers let a page open the install window. On the others the button says what to press.
+    install.addEventListener("click", async () => {
+      if (ask) { const p = ask; ask = null; p.prompt(); await p.userChoice; return; }
+      help.textContent = iphone ? "On iPhone, press your browser’s Share button (the square with an arrow pointing up), then choose Add to Home Screen."
+        : /Android/.test(ua) ? "Press your browser’s menu (⋮ or ≡), then choose Install app or Add to Home screen."
+        : "On a computer, point your phone camera at the code below, or open eaiag.com/app on your phone. In Chrome or Edge you can also use the install icon in the address bar.";
+      help.hidden = false;
+      const steps = $(iphone ? "#iphone" : /Android/.test(ua) ? "#android" : ".app-qr");
+      help.scrollIntoView({ block: "center" }); if (steps) steps.classList.add("look-here");
+    });
   }
+
+  // Sharing: the phone's own share window where there is one, otherwise the link is copied
+  const say = (el, words) => { const was = el.dataset.label || (el.dataset.label = el.textContent); el.textContent = words; clearTimeout(el.back); el.back = setTimeout(() => { el.textContent = was; }, 2500); };
+  const copy = async (el, url) => {
+    try { await navigator.clipboard.writeText(url); say(el, "Link copied"); }
+    catch { prompt("Copy this link:", url); }
+  };
+  $$("[data-copy]").forEach(b => { b.hidden = false; b.addEventListener("click", () => copy(b, b.dataset.copy)); });
+  $$("[data-share]").forEach(b => {
+    if (b.tagName === "BUTTON" && !navigator.share) return;
+    b.hidden = false;
+    b.addEventListener("click", async e => {
+      e.preventDefault();
+      const url = b.dataset.url || location.origin + location.pathname, title = b.dataset.title || document.title;
+      if (!navigator.share) return copy(b, url);
+      try { await navigator.share({ title, url }); } catch (x) { if (x.name !== "AbortError") copy(b, url); }
+    });
+  });
   const offline = $("[data-offline-list]");
   if (offline && "caches" in window) (async () => {
     const stories = await caches.match("/stories.json"), pages = await caches.open("eaiag-pages-v1");

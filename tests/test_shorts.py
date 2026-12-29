@@ -188,3 +188,30 @@ def test_the_two_voices_take_turns_through_the_day(session, tmp_path):
         narrator.narrate(plan, tmp_path / "v.wav")
         used.append(narrator.voice)
     assert used == ["bf_emma", "bm_george"] * 3 + ["bf_emma"]
+
+
+def test_the_lead_story_leads_the_videos(session):
+    """The editor's order, newest edition first: on 29 Dec 2026 the videos took the last stories instead."""
+    for n in range(1, 6):
+        session.add(Brief(headline=f"Lead story {n}", summary="The board met today.", sectors=["business"], status="published",
+                          position=n, edition_id=1, approved_at=NOW, sources=[{"publisher": "Example", "url": "https://example.org/a"}]))
+    session.flush()
+    assert [b.position for b in plan_day(session, DAY)[0].briefs] == [1, 2, 3]
+
+
+def test_videos_use_the_same_picture_matching_as_the_website(session):
+    from eaiag.shorts.plan import DAILY_SLOTS, ShortPlan
+    from eaiag.shorts.render import scene_photos
+    stories = [Brief(headline="Kenya lists 350 projects", sectors=["investment"], countries=["Kenya"], summary="x"),
+               Brief(headline="MTN Nigeria secures final approval to acquire Mafab spectrum", sectors=["tech"], countries=["Nigeria"], summary="x")]
+    plan = ShortPlan(DAY, DAILY_SLOTS[0], stories)
+    assert [p and p.file for p in scene_photos(plan)][1] == "telecom-tower.jpg"
+
+
+def test_videos_are_called_eaiag_briefs(session):
+    """Owner, 29 Dec 2026: 'Call the videos "EAIAG Briefs"'."""
+    _briefs(session)
+    for plan in plan_day(session, DAY):
+        for channel in ("youtube", "tiktok", "instagram", "facebook", "linkedin", "x", "whatsapp"):
+            text = post_text(plan, channel, "https://eaiag.com")
+            assert text.startswith("EAIAG Briefs: ") and len(text if channel == "x" else "") <= 280
