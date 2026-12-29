@@ -1,4 +1,23 @@
 stories:
+  - headline: Ugandan mobile wallets can now pay merchants across East Africa
+    summary: MTN Mobile Money Uganda has opened payments to participating merchants in Kenya, Tanzania and Rwanda. Travellers can pay for purchases directly from their Ugandan mobile wallets.
+    facts: TerraPay connects the service to M-Pesa in Kenya and Tanzania and MTN in Rwanda.
+    who_says_what: ''
+    analysis: A Kampala trader buying stock in Nairobi can compare the full wallet charge with the cost of exchanging cash before paying.
+    notes: MTN Uganda merchant launch. TerraPay links M-Pesa Kenya and Tanzania and MTN Rwanda. Participating shops only.
+    sectors:
+    - tech
+    - business
+    countries:
+    - Uganda
+    - Kenya
+    - Rwanda
+    - Tanzania
+    source:
+      publisher: The Observer
+      title: Cross-border mobile money payment option launched for East African businesses
+      url: https://observer.ug/technology/cross-border-mobile-money-payment-option-launched-for-east-african-businesses/
+      published: 2026-12-24
   - headline: "Nigeria keeps January start date for domestic payment data rules"
     summary: "Nigeria’s central bank has kept 1 January 2027 as the start date for its payment data policy, Business a.m. reported. Banks face a deadline to prepare their local infrastructure."
     facts: "The central bank and two national technology and payments bodies assessed data centres and cloud providers in Lagos."
@@ -11,6 +30,22 @@ stories:
       publisher: "Business a.m."
       title: "CBN maintains January deadline for payment data localisation as banks face readiness test"
       url: "https://businessamlive.com/cbn-maintains-january-deadline-for-payment-data-localisation-as-banks-face-readiness-test/"
+      published: 2026-12-27
+  - headline: Egypt plans 14 investment zones with private operators taking five
+    summary: Egypt’s investment minister Mohamed Farid said the government plans 14 investment zones across several governorates. He estimated that the developments could eventually support about 523,000 jobs.
+    facts: Public agencies would manage nine zones. Farid attributed around 476,000 potential jobs to the five privately managed sites.
+    who_says_what: ''
+    analysis: Suppliers can approach the proposed operators about building schedules. The job estimates depend heavily on the private sites attracting tenants.
+    notes: Farid plan 14 zones, nine public and five private. About 523,000 potential jobs including 476,000 private. Estimates.
+    sectors:
+    - invest
+    - manufacturing
+    countries:
+    - Egypt
+    source:
+      publisher: Daily News Egypt
+      title: Fourteen new investment zones expected to create 523,000 jobs
+      url: https://dailynewsegypt.com/2026/12/24/fourteen-new-investment-zones-expected-to-create-523000-jobs/
       published: 2026-12-27
   - headline: "Ghana’s banks report a smaller share of loans in trouble"
     summary: "The Bank of Ghana said non-performing loans accounted for 13.1% of lending at the end of October, down from 19.5% a year earlier, according to its December investor bulletin."
@@ -25,31 +60,20 @@ stories:
       title: "Banks stronger as bad loans fall to 13.1%"
       url: "https://www.myjoyonline.com/banks-stronger-as-bad-loans-fall-to-13-1-bog-investor-bulletin-report/"
       published: 2026-12-28
-  - headline: "China sets lower provisional import duties on 936 products"
-    summary: "China’s 2027 tariff schedule gives 936 products provisional import rates below its standard most-favoured-nation duties from 1 January, according to a review by China Briefing."
-    facts: "Selected minerals and medical products qualify. Some other goods lose earlier reductions."
-    who_says_what: ""
-    analysis: "An African exporter quoting a Chinese buyer should compare the product code against any preferential rate already available for its country of origin."
-    notes: "2027 schedule effective 1 January. 936 lines below MFN. Selected minerals and medical goods included. Some prior relief withdrawn."
-    sectors: [business, minerals]
-    countries: []
+  - headline: Diamond slump deepens October decline in South African mining
+    summary: South African mines produced 7.3% less in October 2026 than a year earlier, Bizcommunity reported. Diamond production recorded the steepest decline, falling 74.5% over the same period.
+    facts: Copper output fell 29.7% and gold production dropped 13.0%.
+    who_says_what: ''
+    analysis: A contractor serving diamond mines faces a different order book from one maintaining gold plants. National output alone can obscure that difference.
+    notes: October 2026 annual mining decline 7.3%, diamonds 74.5%, copper 29.7%, gold 13.0%.
+    sectors:
+    - minerals
+    countries:
+    - South Africa
     source:
-      publisher: "China Briefing"
-      title: "China 2027 Tariff Adjustments and What They Mean for Importers"
-      url: "https://www.china-briefing.com/news/china-adjusts-2027-tariff-schedule-to-support-tech-healthcare-and-industrial-modernisation/"
-      published: 2026-12-28
-  - headline: "Kenya Railways targets December finish for Nairobi stadium line"
-    summary: "Kenya Railways managing director Philip Mainga said he expected the rail link between central Nairobi and Talanta Stadium to be complete by 30 December, ahead of a January football fixture."
-    facts: "Nyayo station has a separate completion target of March 2027. The route also serves Kibera."
-    who_says_what: ""
-    analysis: "Event organisers can plan shuttle connections around the available stops. A construction target alone gives them no guarantee of a match-day timetable."
-    notes: "Mainga target 30 December. January match. Kibera on line. Nyayo expected March 2027."
-    sectors: [transport, sports]
-    countries: [Kenya]
-    source:
-      publisher: "Fica News"
-      title: "Kenya Railways expects Chinese-built Talanta rail line ready by 30 December"
-      url: "https://ficanews.com/a/kenya-railways-expects-chinese-built-talanta-rail-line-ready-by-30-december"
+      publisher: Bizcommunity
+      title: South African mining’s struggles continue as production drops 7.3%
+      url: https://www.bizcommunity.com/article/south-african-minings-struggles-continue-as-production-drops-73-637281a
       published: 2026-12-28
   - headline: "Eskom reports lower diesel spending as more generators stay available"
     summary: "South Africa’s Eskom said it spent 66.42% less on diesel in the financial year to date than in the same period last year, as its generating fleet became more reliable."
@@ -64,6 +88,109 @@ stories:
       title: "Eskom sustains stable energy security during the festive-season as EAF reaches six-year high of 67.90%, diesel expenditure falls 66.42% and customers affected by load reduction decline 94%"
       url: "https://www.eskom.co.za/eskom-sustains-stable-energy-security-during-the-festive-season-as-eaf-reaches-six-year-high-of-67-90-diesel-expenditure-falls-66-42-and-customers-affected-by-load-reduction-decline-94/"
       published: 2026-12-24
+  - headline: "China sets lower provisional import duties on 936 products"
+    summary: "China’s 2027 tariff schedule gives 936 products provisional import rates below its standard most-favoured-nation duties from 1 January, according to a review by China Briefing."
+    facts: "Selected minerals and medical products qualify. Some other goods lose earlier reductions."
+    who_says_what: ""
+    analysis: "An African exporter quoting a Chinese buyer should compare the product code against any preferential rate already available for its country of origin."
+    notes: "2027 schedule effective 1 January. 936 lines below MFN. Selected minerals and medical goods included. Some prior relief withdrawn."
+    sectors: [business, minerals]
+    countries: []
+    source:
+      publisher: "China Briefing"
+      title: "China 2027 Tariff Adjustments and What They Mean for Importers"
+      url: "https://www.china-briefing.com/news/china-adjusts-2027-tariff-schedule-to-support-tech-healthcare-and-industrial-modernisation/"
+      published: 2026-12-28
+  - headline: Zimbabwe councils approach deadline for owners of unapproved buildings
+    summary: Owners of unapproved homes and commercial premises in Zimbabwe face a 31 December deadline to regularise their buildings with local councils, according to a report by NewsDay.
+    facts: Harare mayor Jacob Mafume said urban and rural councils extended the deadline after residents’ associations appealed.
+    who_says_what: ''
+    analysis: For a business preparing to lease premises, the relevant council can confirm whether the building has approval and whether an application is outstanding.
+    notes: NewsDay reports 31 December council deadline for unapproved residential and business premises. Mafume described extension after residents appealed.
+    sectors:
+    - realestate
+    countries:
+    - Zimbabwe
+    source:
+      publisher: NewsDay
+      title: Three days left for property owners to regularise unapproved structures
+      url: https://newsday.co.zw/article/three-days-left-for-property-owners-to-regularise-unapproved-structures
+      published: 2026-12-28
+  - headline: Tanzania’s national parks collect Sh323.53 billion in five months
+    summary: Tanzania National Parks reported tourism receipts of Sh323.53 billion between July and November 2026. The authority recorded 884,383 visitors to the parks over those five months.
+    facts: The breakdown included 197,790 visitors from East African countries.
+    who_says_what: ''
+    analysis: Tour operators selling to regional residents can use park visits as a measure of demand, then check overnight stays before expanding accommodation.
+    notes: TANAPA July to November 2026 five months Sh323.53 billion, 884,383 visitors, 197,790 East African.
+    sectors:
+    - tourism
+    countries:
+    - Tanzania
+    source:
+      publisher: The Citizen
+      title: National parks collect Sh323.53 billion in five months as tourist numbers soar
+      url: https://www.thecitizen.co.tz/tanzania/news/national/national-parks-collect-sh323-53-billion-in-five-months-as-tourist-numbers-soar-11260232
+      published: 2026-12-24
+  - headline: "Kenya Railways targets December finish for Nairobi stadium line"
+    summary: "Kenya Railways managing director Philip Mainga said he expected the rail link between central Nairobi and Talanta Stadium to be complete by 30 December, ahead of a January football fixture."
+    facts: "Nyayo station has a separate completion target of March 2027. The route also serves Kibera."
+    who_says_what: ""
+    analysis: "Event organisers can plan shuttle connections around the available stops. A construction target alone gives them no guarantee of a match-day timetable."
+    notes: "Mainga target 30 December. January match. Kibera on line. Nyayo expected March 2027."
+    sectors: [transport, sports]
+    countries: [Kenya]
+    source:
+      publisher: "Fica News"
+      title: "Kenya Railways expects Chinese-built Talanta rail line ready by 30 December"
+      url: "https://ficanews.com/a/kenya-railways-expects-chinese-built-talanta-rail-line-ready-by-30-december"
+      published: 2026-12-28
+  - headline: Museveni links possible increase in parish loans to repayments
+    summary: Ugandan President Yoweri Museveni said the government could consider increasing Parish Development Model loans from Shs1 million to Shs4 million if borrowers repay their existing loans reliably.
+    facts: Museveni said each parish had received Shs400 million so far.
+    who_says_what: ''
+    analysis: Farmers planning their next planting season still need budgets that work with the funding already available. The higher amount remains a proposal.
+    notes: Museveni in Kiruhura. Current Shs1 million, possible Shs4 million conditional on repayment. Shs400 million per parish according to president.
+    sectors:
+    - business
+    - farming
+    countries:
+    - Uganda
+    source:
+      publisher: Daily Monitor
+      title: Museveni hints at Shs4m PDM loans for good payers
+      url: https://www.businessdailyafrica.com/uganda/news/national/museveni-hints-at-shs4m-pdm-loans-for-good-payers-11262548
+      published: 2026-12-28
+  - headline: Tanzanian trade debate turns to who processes export crops
+    summary: Analysts interviewed by The Citizen urged Tanzania to negotiate for local processing and technology transfer alongside access to foreign markets as the country develops new trading relationships.
+    facts: Russia’s economic development minister previously expressed interest in buying Tanzanian coffee, tobacco, avocados and nuts.
+    who_says_what: ''
+    analysis: Coffee exporters can ask buyers to quote separately for green and roasted beans. The difference helps assess whether a local roasting line could cover its costs.
+    notes: The Citizen analysis of trade ties. Experts favour processing and skills transfer. Earlier Russian interest in coffee, tobacco, avocados and nuts.
+    sectors:
+    - farming
+    - manufacturing
+    countries:
+    - Tanzania
+    source:
+      publisher: The Citizen
+      title: Tanzania challenged to capture more value addition from trade
+      url: https://www.thecitizen.co.tz/tanzania/business/tanzania-challenged-to-capture-more-value-addition-from-trade-11262536
+      published: 2026-12-28
+  - headline: Enugu Air targets flights to the United States and Guangzhou
+    summary: Enugu State Governor Peter Mbah said the state airline aims to extend its network to the United States and Guangzhou in China by the end of the first quarter of 2027.
+    facts: Enugu Air recently resumed its Lagos to London Gatwick service after a disruption.
+    who_says_what: ''
+    analysis: Importers sourcing goods in southern China will need confirmed schedules and cargo allowances before changing freight arrangements.
+    notes: Mbah first quarter 2027 US and Guangzhou target. Lagos to Gatwick resumed. No confirmed new timetable.
+    sectors:
+    - transport
+    countries:
+    - Nigeria
+    source:
+      publisher: Nairametrics
+      title: Gov. Peter Mbah says Enugu Air targets US, China routes by Q1 2027
+      url: https://nairametrics.com/2026/12/24/gov-peter-mbah-says-enugu-air-targets-us-china-routes-by-q1-2027/
+      published: 2026-12-24
   - headline: "Japan shipped more hybrid cars to Morocco in November"
     summary: "Japanese exports of new non-plug-in hybrid cars to Morocco rose from 350 in October to 593 in November, according to Japanese finance ministry figures reported by Bladi.net."
     facts: "Japan recorded no shipments in this category to Morocco in September."
@@ -76,6 +203,22 @@ stories:
       publisher: "Bladi.net"
       title: "Morocco becomes Japan’s top African market for non-plug-in hybrid cars"
       url: "https://en.bladi.net/morocco-becomes-japan-top-african-market-non-plug%2C125829.html"
+      published: 2026-12-27
+  - headline: Egypt and Bahrain seek to double trade as ministers meet
+    summary: Egyptian Prime Minister Mostafa Madbouly said Egypt and Bahrain want to double trade between the two countries after exchanging goods and services worth about $315 million in 2025.
+    facts: Madbouly highlighted renewable energy and electric vehicle manufacturing as areas where Egypt wants Bahraini investment.
+    who_says_what: ''
+    analysis: Component suppliers can use the sector list to identify prospective partners. A trade target gives no indication of when factories will place orders.
+    notes: Madbouly in Manama. Bilateral trade around $315 million in 2025. Aim to double. Renewables and electric vehicles.
+    sectors:
+    - business
+    - invest
+    countries:
+    - Egypt
+    source:
+      publisher: Daily News Egypt
+      title: Egypt, Bahrain seek to double bilateral trade, expand investment partnerships
+      url: https://dailynewsegypt.com/2026/12/27/egypt-bahrain-seek-to-double-bilateral-trade-expand-investment-partnerships/
       published: 2026-12-27
   - headline: "Ontario lithium study puts contingency costs in the spotlight"
     summary: "Rock Tech Lithium has completed a feasibility study for its proposed Red Rock converter in Ontario. Including a reserve for unexpected costs, the company estimates construction will require CAD 626 million."
@@ -91,6 +234,114 @@ stories:
       title: "Rock Tech Lithium finalized Ontario's First Lithium Converter DFS: CAD 596 Million Confirmed to Build, Under US$1,900 per Tonne to Run (excluding Feedstock)"
       url: "https://www.prnewswire.com/news-releases/rock-tech-lithium-finalized-ontarios-first-lithium-converter-dfs-cad-596-million-confirmed-to-build-under-us1-900-per-tonne-to-run-excluding-feedstock-302975217.html"
       published: 2026-12-28
+  - headline: Openserve revenue growth accelerates after years of fixed-line decline
+    summary: Telkom’s South African fixed-line division Openserve reported revenue growth of 4.2% in the six months to September 2026, after a long decline in traditional telephone and copper broadband services.
+    facts: Revenue rose 2.3% in the financial year to March 2026, its first annual gain in nine financial years.
+    who_says_what: ''
+    analysis: Internet providers weighing expansion can compare the number of homes connected with those the network passes to judge demand in a particular district.
+    notes: Openserve half year September 2026 up 4.2%. Year to March 2026 up 2.3%, first annual growth in nine years. Copper and traditional phone decline.
+    sectors:
+    - tech
+    countries:
+    - South Africa
+    source:
+      publisher: MyBroadband
+      title: Telkom’s golden goose is back – MyBroadband
+      url: https://mybroadband.co.za/news/fibre/677833-telkoms-golden-goose-is-back.html
+      published: 2026-12-26
+  - headline: SK hynix begins mass production of new high-bandwidth memory chips
+    summary: South Korea’s SK hynix said it had begun producing its HBM4E memory chip at scale as it competes with Samsung Electronics in the market for faster memory.
+    facts: The company said its eight-layer design stores 32 gigabytes and improves power efficiency by at least 20% over the previous generation.
+    who_says_what: ''
+    analysis: African data centre buyers should compare complete servers under the same workload. An individual memory component can account for only part of the electricity bill.
+    notes: SK hynix HBM4E mass production. Samsung competitor. Company specifications eight layers 32 gigabytes at least 20% better power efficiency.
+    sectors:
+    - tech
+    - manufacturing
+    countries: []
+    source:
+      publisher: The Korea Herald
+      title: SK hynix begins mass production of HBM4E
+      url: https://m.koreaherald.com/article/10980844
+      published: 2026-12-27
+  - headline: Rwandan teenager builds working model excavator with ordinary syringes
+    summary: In Kigali, 19-year-old Olivier Ndayisaba has built miniature machinery from wood, plastic and metal. KT Press described how he uses ordinary syringes to control a model excavator.
+    facts: Air pushed through the controls extends and lifts the machine’s arms.
+    who_says_what: ''
+    analysis: Training centres with limited equipment budgets could use similar models to teach how a control movement translates into motion on a work site.
+    notes: KT Press profile. Kigali, Olivier Ndayisaba 19, wood plastic metal, syringe board and air move model excavator arms.
+    sectors:
+    - education
+    - tech
+    countries:
+    - Rwanda
+    source:
+      publisher: KT Press
+      title: 'Rwanda 2026: A Year of Nurturing the Minds Behind Tomorrow’s Digital Economy'
+      url: https://www.ktpress.rw/2026/12/rwanda-2026-a-year-of-nurturing-the-minds-behind-tomorrows-digital-economy/
+      published: 2026-12-28
+  - headline: South African mobile operators seek growth by selling network access
+    summary: South Africa’s largest mobile operators are putting more emphasis on selling access to other providers as revenue from their own retail customers stagnates, according to MyBroadband.
+    facts: MTN and Cell C carry traffic for customers who buy service from virtual mobile operators.
+    who_says_what: ''
+    analysis: A retailer launching a mobile brand can rent coverage. Its ability to compete will depend on wholesale rates and the cost of supporting subscribers.
+    notes: MyBroadband reports stagnant retail income, wholesale focus and virtual operators on MTN and Cell C.
+    sectors:
+    - tech
+    - business
+    countries:
+    - South Africa
+    source:
+      publisher: MyBroadband
+      title: Vodacom and MTN becoming like fibre companies in South Africa – MyBroadband
+      url: https://mybroadband.co.za/news/cellular/674320-vodacom-and-mtn-becoming-like-fibre-companies-in-south-africa.html
+      published: 2026-12-27
+  - headline: Nigerian scientist leads early computer study of malaria vaccine candidate
+    summary: A US research team led by Nigerian scientist Collins Mamudu has designed a potential malaria vaccine using computer models, Punch reported. The proposed candidate still needs experimental testing.
+    facts: The team published its study in Biology on 7 December 2026.
+    who_says_what: ''
+    analysis: Research funders assessing the work need to distinguish the cost of testing an idea from the much larger commitment involved in producing a vaccine.
+    notes: Punch covers Mamudu’s US team. Biology 7 December 2026. Computational proposal only. Experimental validation outstanding.
+    sectors:
+    - health
+    - tech
+    countries:
+    - Nigeria
+    source:
+      publisher: Punch
+      title: Nigerian scientist leads research in new malaria vaccine
+      url: https://punchng.com/nigerian-scientist-leads-research-in-new-malaria-vaccine/
+      published: 2026-12-29
+  - headline: Mombasa hospital ship visit brings Kenyan and Chinese clinicians together
+    summary: Kenyan and Chinese doctors reviewed patient cases together at Kenya Navy Hospital in Mombasa during a visit by the Chinese naval hospital ship Auspicious Ark, Xinhua reported.
+    facts: The programme combined free medical care with professional exchanges over a seven-day visit.
+    who_says_what: ''
+    analysis: A useful measure for hospital managers is how many clinical teams continue exchanging expertise once a visiting ship leaves port.
+    notes: Mombasa Kenya Navy Hospital joint assessment. Auspicious Ark seven-day visit included free care and staff exchanges.
+    sectors:
+    - health
+    - education
+    countries:
+    - Kenya
+    source:
+      publisher: Xinhua
+      title: Navy hospital ship visit advances China-Kenya health cooperation
+      url: https://english.news.cn/africa/20261225/8d7f679af0384efbb5adb566fc83eeaa/c.html
+      published: 2026-12-25
+  - headline: China gains ground among young Africans considering a move abroad
+    summary: Among young Africans interested in moving overseas, 16% chose China as their preferred destination in the African Youth Survey, up from 13% two years earlier, Xinhua reported.
+    facts: Western Europe attracted 17%. The survey covered nearly 5,000 people aged 18 to 24 across 16 African countries.
+    who_says_what: ''
+    analysis: Universities recruiting across Africa can compare preferences with applications and enrolments to see where interest turns into actual demand.
+    notes: African Youth Survey nearly 5,000 aged 18 to 24 in 16 countries. Potential movers China 16% versus 13% two years earlier. Western Europe 17%.
+    sectors:
+    - education
+    countries: []
+    source:
+      publisher: Xinhua
+      title: 'Xinhua Headlines: China increasingly attractive to young Africans seeking study, career opportunities'
+      url: https://english.news.cn/20261227/2eb547c4618142c19b25115a374d5b56/c.html
+      published: 2026-12-27
   - headline: "Zimbabwe club president calls for larger football sponsorship deal"
     summary: "Scottland president Scott Sakupwanya said Zimbabwe’s top football league should attract between US$15 million and US$20 million a year in sponsorship as clubs increase spending."
     facts: "Sakupwanya put his own club’s spending this season at around US$4 million."
@@ -104,6 +355,48 @@ stories:
       title: "Scott pushes for US$20m PSL sponsorship a year"
       url: "https://www.heraldonline.co.zw/scott-pushes-for-us20m-psl-sponsorship-a-year/"
       published: 2026-12-27
+  - headline: Saudi Arabia signs development agreement for new Abha airport
+    summary: Saudi Arabia has signed a 30-year agreement to develop Abha International Airport, with plans to accommodate more than 13 million passengers annually once all phases are complete, Arab News reported.
+    facts: The project targets capacity for more than 7 million passengers a year by 2030.
+    who_says_what: ''
+    analysis: African carriers assessing routes into southern Saudi Arabia will need to compare passenger demand with the dates that new airport capacity becomes available.
+    notes: Arab News reports 30-year deal. Target above 7 million annually by 2030 and above 13 million eventually.
+    sectors:
+    - transport
+    - tourism
+    countries: []
+    source:
+      publisher: Arab News
+      title: New Abha airport project targets capacity of over 13m passengers
+      url: https://www.arabnews.com/business/new-abha-airport-project-targets-capacity-of-over-13m-passengers-3017680
+      published: 2026-12-24
+  - headline: Saudi hotel spending rises even as transaction numbers fall
+    summary: Saudi hotel spending through point-of-sale terminals rose 12.5% in the week ending 19 December, Arab News reported. The number of hotel transactions fell 3.7% over the same period.
+    facts: The terminals recorded 762,000 hotel transactions during the week.
+    who_says_what: ''
+    analysis: Hotel operators comparing tourism markets should separate the size of each payment from the number of guests. A single transaction can cover several nights.
+    notes: Saudi weekly hotel point-of-sale spending up 12.5% to 19 December. Transactions down 3.7% to 762,000.
+    sectors:
+    - tourism
+    countries: []
+    source:
+      publisher: Arab News
+      title: Saudi hotel spending jumps 12.5% as winter tourism gains momentum
+      url: https://www.arabnews.com/finance/saudi-hotel-spending-jumps-125-as-winter-tourism-gains-momentum-3017511
+      published: 2026-12-25
+  - headline: "European buyers sign fewer megawatts under long-term power contracts"
+    summary: "European electricity buyers signed power purchase agreements covering 715 megawatts in November, down 46% from October, according to Our New Energy’s monthly review of the market."
+    facts: "Spain accounted for 242 megawatts and Romania for 230. Corporate buyers took 74% of the total volume."
+    who_says_what: ""
+    analysis: "African power developers pitching to multinational companies can ask which subsidiaries have authority to sign a long-term supply contract and who guarantees payment."
+    notes: "Our New Energy November PPAs 715 MW, down 46% month on month. Spain 242 MW, Romania 230 MW. Corporate share 74%."
+    sectors: [energy, business]
+    countries: []
+    source:
+      publisher: "Energía Estratégica"
+      title: "Europe signed 715 MW in PPAs in November, 46% less than in October: Which energy companies and offtakers closed deals?"
+      url: "https://www.energiaestrategica.com/en/notes/europa-firma-715-mw-en-ppas-en-noviembre-un-46-menos-que-en-octubre-que-energeticas-y-offtakers-cerraron-acuerdos"
+      published: 2026-12-28
   - headline: "Dollar approaches its strongest annual performance since 2022 as demand holds"
     summary: "The US dollar was on course for its strongest year since 2022 against major currencies, Reuters reported on Tuesday. The currency remained close to its highest level in 21 months."
     facts: "The yen had fallen on Monday to its weakest level since July."
@@ -130,19 +423,34 @@ stories:
       title: "$80 Oil Could Be the New Normal in 2027"
       url: "https://www.investing.com/analysis/80-oil-could-be-the-new-normal-in-2027-200694335"
       published: 2026-12-28
-  - headline: "European buyers sign fewer megawatts under long-term power contracts"
-    summary: "European electricity buyers signed power purchase agreements covering 715 megawatts in November, down 46% from October, according to Our New Energy’s monthly review of the market."
-    facts: "Spain accounted for 242 megawatts and Romania for 230. Corporate buyers took 74% of the total volume."
-    who_says_what: ""
-    analysis: "African power developers pitching to multinational companies can ask which subsidiaries have authority to sign a long-term supply contract and who guarantees payment."
-    notes: "Our New Energy November PPAs 715 MW, down 46% month on month. Spain 242 MW, Romania 230 MW. Corporate share 74%."
-    sectors: [energy, business]
+  - headline: Aircraft parts and chip machinery lift Japanese factory output
+    summary: Japan’s industrial production rose 0.2% in November from October, the economy ministry reported. Higher output of aircraft parts and machinery for making semiconductors helped lift the overall figure.
+    facts: Production was 4.8% higher than a year earlier.
+    who_says_what: ''
+    analysis: African distributors importing Japanese equipment can check delivery estimates by product line. The national increase reflects demand in a narrow set of industries.
+    notes: Japan ministry November industrial output up 0.2% month on month and 4.8% annually. Aircraft parts and semiconductor machinery contributed.
+    sectors:
+    - manufacturing
     countries: []
     source:
-      publisher: "Energía Estratégica"
-      title: "Europe signed 715 MW in PPAs in November, 46% less than in October: Which energy companies and offtakers closed deals?"
-      url: "https://www.energiaestrategica.com/en/notes/europa-firma-715-mw-en-ppas-en-noviembre-un-46-menos-que-en-octubre-que-energeticas-y-offtakers-cerraron-acuerdos"
+      publisher: Bloomberg via The Edge Malaysia
+      title: Japan’s factory output ekes out gains as AI uncertainty gathers
+      url: https://theedgemalaysia.com/node/831089
       published: 2026-12-28
+  - headline: UK Boxing Day footfall falls as high streets lose shoppers
+    summary: UK retail destinations recorded 9.4% fewer visits on Boxing Day than a year earlier, according to MRI Software. High streets saw a sharper decline of 13%.
+    facts: By midday the overall count was only 0.2% below the previous year.
+    who_says_what: ''
+    analysis: African clothing suppliers selling into Britain need retailers’ sales and stock figures alongside footfall. Visits alone reveal little about the value of orders placed online.
+    notes: MRI Software visits down 9.4% on Boxing Day, high streets down 13%, midday gap 0.2%.
+    sectors:
+    - business
+    countries: []
+    source:
+      publisher: The Guardian
+      title: Boxing Day shopper numbers down almost 10% in UK compared with 2025
+      url: https://www.theguardian.com/business/2026/dec/27/fewer-shoppers-uk-high-streets-boxing-day-budgets-weather
+      published: 2026-12-27
   - headline: "European Union closes recovery fund with final payments to three countries"
     summary: "The European Union paid more than €33 billion to Italy, Romania and Slovakia in the final round of its pandemic recovery facility. The transfers bring total payments to about €567.6 billion."
     facts: "Italy received €28.4 billion in the last round, bringing its cumulative receipts to €194.4 billion."
@@ -156,4 +464,3 @@ stories:
       title: "NRRP: EU disburses final instalment of €28.4 billion for Italy"
       url: "https://www.eunews.it/en/2026/12/28/the-nrrp-programme-comes-to-an-end-italy-receives-the-final-e28-4-billion-instalment/"
       published: 2026-12-28
-
