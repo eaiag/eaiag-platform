@@ -8,7 +8,7 @@ server to rent or look after. The owner reviews everything before it goes out.
 | When (East Africa Time) | What happens |
 |---|---|
 | Every 3 hours | Collect new items from the active sources and refresh the review preview |
-| 22:00 every night | Draft the best items with Claude, inside the US$10 monthly AI cap |
+| Whenever ChatGPT delivers an edition | Load `news/YYYY-MM-DD.yaml` from the `news` branch as drafts, with the usual checks (see `docs/news-desk.md`) |
 | Any time before the edition | **The owner looks at the review preview, then presses Approve drafts** |
 | Every run | Reject waiting drafts whose source is more than seven days old (open tenders are kept) |
 | 07:00 every morning | Publish up to eight stories the owner approved, newest first |

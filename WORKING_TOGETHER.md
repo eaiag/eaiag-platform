@@ -10,7 +10,8 @@ Decisions live in `CLAUDE.md`, every request and its proof in `REGISTER.md`, and
 |---|---|---|
 | Website, app, GitHub, security, automation | Leads | Reviews |
 | Website design (frozen) | Keeps it as approved | Reports problems, does not redesign |
-| News collection and drafting | Leads | Suggests sources |
+| News: finding, writing and ordering stories | Checks stories against their sources, keeps the platform working | Leads, through `docs/news-desk.md` |
+| Collecting headlines as leads | Runs the machinery | Suggests sources |
 | Daily news Shorts | Leads | Checks quality |
 | Launch, promotional, educational and discovery videos | Puts them on the website | Leads |
 | Client advertisements | Builds the tracked links and sponsor places | Leads |
@@ -22,9 +23,9 @@ Decisions live in `CLAUDE.md`, every request and its proof in `REGISTER.md`, and
 1. Nothing is published, posted, scheduled or sent without the owner's word.
 2. No link to eaiag.com goes out until eaiag.com opens our website.
 3. No paid service without the owner's word. Free tools come first.
-4. Only Claude changes the code. ChatGPT reports problems as GitHub issues or through the owner.
+4. Only Claude changes the code. ChatGPT writes news files on the `news` branch and nowhere else, and reports problems as GitHub issues or through the owner. ChatGPT never runs the approval or publishing workflows.
 5. No duplicate accounts, and nobody disconnects an existing one. The handle is @eaiag1, never @eaiagnews.
-6. No new background jobs without the owner's word. The nightly collection and drafting he already approved carry on.
+6. No new background jobs without the owner's word. The collection he already approved carries on. Overnight drafting stopped on 29 December 2026, when ChatGPT took over the news.
 7. News Shorts come only from stories published on EAIAG. There are no market prices or "market updates" until there is a permitted data source.
 8. Every fact in a discovery or educational video has a source written in the task list before the video is made. AI pictures that look real carry the label "AI illustration". No "LIVE" on recorded video. Music needs a known licence.
 9. Advertisements and paid documentaries are labelled "Company or sponsored". Whoever sells them does not choose, edit or rank news. Investment promotions and financial advice need specialist sign-off.

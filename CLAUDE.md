@@ -28,6 +28,11 @@ EAIAG.com is a free, simple, AI-run website that shares world business news and 
 - Collection runs continuously. Drafting runs overnight. The owner reviews before the next morning.
 - Urgent corrections go out as soon as they are confirmed.
 
+**Who writes the news** (owner, 29 Dec 2026: "please give ChatGpt access to where the News is produced so it does that role")
+- ChatGPT finds, writes and orders the stories. It delivers `news/YYYY-MM-DD.yaml` on the `news` branch; `.github/workflows/news.yml` and `eaiag/newsdesk.py` turn it into drafts. See `docs/news-desk.md`. This replaces overnight drafting with the Claude API, which no longer runs on a timer.
+- The order in the file is the order on the front page, and overrides "world news leads".
+- The news desk cannot approve or publish. The owner still approves everything.
+
 **Human in the loop**
 - Nothing publishes without an editor's approval.
 - Land rights, carbon claims, allegations and investment promotions need specialist sign-off before approval.

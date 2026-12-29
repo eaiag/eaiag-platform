@@ -201,7 +201,7 @@ def test_front_page_leads_with_world_news_and_story_has_source_button(session, t
     assert "<video" not in home and home.count("<script") == 1 and '<script src="/static/site.js" defer></script>' in home
     story = page(f"brief/{world.id}.html")
     assert "Read the full story at Example News" in story and 'href="https://t.example/world story"' in story
-    assert story.index("Read the full story") < story.index("Reported fact") < story.index("Official claim") < story.index("Our analysis")
+    assert story.index("Read the full story") < story.index("Reported fact") < story.index("Who says what") < story.index("Our analysis")
     assert "mailto:engage@eaiag.com" in story
     assert "world story" in page("world.html") and "africa story" not in page("world.html")
     assert "africa story" in page("africa.html") and "world story" not in page("africa.html")

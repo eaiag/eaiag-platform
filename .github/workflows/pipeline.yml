@@ -4,7 +4,8 @@ name: pipeline
 on:
   schedule:
     - cron: "0 */3 * * *"   # collect every 3 hours and refresh the review preview
-    - cron: "0 19 * * *"    # 22:00 EAT: draft overnight with Claude (inside the US$10 monthly cap)
+    # No overnight drafting: ChatGPT writes the news and delivers it through news.yml (owner, 29 Dec 2026).
+    # "draft" can still be started by hand.
     - cron: "0 4 * * *"     # 07:00 EAT every morning: publish the owner-approved stories
     - cron: "30 4 * * *"    # 07:30 EAT: render the day's Shorts from published stories
   workflow_dispatch:
@@ -49,7 +50,6 @@ jobs:
           CHOSEN: ${{ inputs.step }}
         run: |
           case "$SCHEDULE" in
-            "0 19 * * *")  s=draft ;;
             "0 4 * * *")   s=publish ;;
             "30 4 * * *")  s=shorts ;;
             "")            case "$CHOSEN" in collect|draft|publish|shorts) s="$CHOSEN" ;; *) s=collect ;; esac ;;

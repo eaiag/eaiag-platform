@@ -1,0 +1,18 @@
+# SAMPLE ONLY. Invented names and figures, to show the format. Do not publish.
+stories:
+  - headline: "Sample Port Authority opens bids for a cold store"
+    summary: "The Sample Port Authority has invited bids to build a cold store for fruit exporters. The building would hold 5,000 tonnes."
+    facts: "Bids close on 31 January 2027. The authority expects the store to open in 2028."
+    who_says_what: "The authority said the store would cut losses for growers."
+    analysis: "Builders and refrigeration suppliers should read the official notice before spending money on a bid."
+    notes: "Notice dated 28 December 2026. Cold store, 5,000 tonnes. Bids due 31 January 2027, 17:00 EAT. Opening expected 2028. Authority says it will cut losses."
+    sectors: [transport, farming]
+    countries: [Kenya]
+    stage: tender_open
+    deadline: 2027-01-31
+    deadline_note: "17:00 EAT"
+    source:
+      publisher: "Sample Port Authority"
+      title: "Invitation to bid: cold store"
+      url: "https://example.org/notices/cold-store"
+      published: 2026-12-28

@@ -12,12 +12,12 @@
  <p class="drawer-dek">{{ brief.summary }}</p>
  <div class="drawer-byline">{% if brief.byline %}<span>By {{ brief.byline }}</span>{% endif %}{% if brief.item and brief.item.published_at %}<span>Published by the source on {{ brief.item.published_at|day }}</span>{% endif %}<span>{{ labels[brief.label][0] }}</span></div>
  {% set main = brief.sources[0] if brief.sources else none %}{% if main and main.url and main.url|safe_url != '#' %}<a class="source-btn" href="{{ main.url|safe_url }}" rel="noopener">Read the full story at {{ main.publisher or 'the source' }} {{ icon('external-link', 16) }}</a>{% endif %}
- {% if photo %}<figure class="story-photo">{{ img(photo, eager=True, class='drawer-hero-img') }}<figcaption>Library photo: {{ photo.shows }}. {{ photo.credit }}</figcaption></figure>{% endif %}
+ {% if photo %}<figure class="story-photo">{{ img(photo, eager=True, class='drawer-hero-img') }}<figcaption>{{ photo.caption }}</figcaption></figure>{% endif %}
  {% if translations %}<p class="small">Also in: {% for code, tr in translations.items() %}<a href="/{{ code }}/brief/{{ brief.id }}.html" hreflang="{{ code }}" lang="{{ code }}">{{ langs[code][0] }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
  {% if brief.disclosure %}<p class="small"><strong>Disclosure:</strong> {{ brief.disclosure }}</p>{% endif %}
  {% if brief.deadline or brief.stage %}<div class="story-deal"><span>Investment opportunity{% if stage_labels.get(brief.stage) %} · {{ stage_labels[brief.stage] }}{% endif %}</span>{% if brief.deadline %}<strong>Closes {{ brief.deadline|day }}</strong><p>{{ brief.deadline_note }} Always confirm on the official notice before applying.</p>{% endif %}</div>{% endif %}
  <section class="story-part"><h2>Reported fact</h2><p>{{ brief.reported_fact }}</p></section>
- <section class="story-part"><h2>Official claim</h2><p>{{ brief.claim or 'None stated.' }}</p></section>
+ <section class="story-part"><h2>Who says what</h2><p>{{ brief.claim or 'None stated.' }}</p></section>
  <section class="story-part analysis"><h2>Our analysis</h2><p>{{ brief.analysis|plain_analysis }}</p></section>
  <p class="small"><strong>{{ labels[brief.label][0] }}.</strong> {{ labels[brief.label][1] }}</p>
  {{ slot(ads.get('home')) }}

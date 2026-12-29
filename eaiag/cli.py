@@ -102,6 +102,25 @@ def cmd_build(args, settings) -> int:
     return 0
 
 
+def cmd_news(args, settings) -> int:
+    """Load the news desk's edition file as drafts. Returns 1 when any story was refused, after saving the rest."""
+    from pathlib import Path
+    from .newsdesk import latest_file, load_file, report
+
+    path = Path(args.file) if args.file else latest_file(Path(args.folder))
+    if path is None:
+        print("No edition file found. Name it news/YYYY-MM-DD.yaml.")
+        return 1
+    try:
+        with session_scope(settings.database_url) as s:
+            result = load_file(s, path)
+    except (OSError, ValueError) as exc:
+        print(f"Nothing loaded: {exc}")
+        return 1
+    print(report(result, path.name))
+    return 1 if result.refused or any("cannot be approved" in " ".join(p) for _, _, p in result.loaded) else 0
+
+
 def cmd_review(args, settings) -> int:
     from pathlib import Path
 
@@ -268,6 +287,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--kind", choices=["tue", "fri", "day"], help="override the edition day")
     sub.add_parser("build", help="rebuild the static site, for example after a correction")
     sub.add_parser("budget", help="show this month's AI spending")
+    p = sub.add_parser("news", help="load the news desk's edition file (news/YYYY-MM-DD.yaml) as drafts; never approves or publishes")
+    p.add_argument("--file", help="one edition file")
+    p.add_argument("--folder", default="news", help="folder to take the newest edition file from")
+
     p = sub.add_parser("review", help="owner review without a server: build a preview, approve waiting drafts, or reject the ones that are too old")
     p.add_argument("action", choices=["preview", "approve", "expire"])
     p.add_argument("--out", default="review", help="preview folder (preview action)")

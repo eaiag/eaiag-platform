@@ -1,0 +1,65 @@
+# The news desk (owner, 29 Dec 2026): ChatGPT puts news/YYYY-MM-DD.yaml on the `news` branch, and this job turns
+# it into drafts for the owner. It cannot approve or publish. The code always comes from `main`; only the
+# edition file is taken from the `news` branch, and it is read as data.
+name: news desk
+on:
+  push:
+    branches: [news]
+    paths: ["news/*.yaml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eaiag-data          # one job at a time touches the database
+  cancel-in-progress: false
+env:
+  EAIAG_DATABASE_URL: sqlite:///data/eaiag.db
+  EAIAG_SITE_URL: ${{ vars.EAIAG_SITE_URL || 'https://eaiag.com' }}
+  EAIAG_PUBLIC_URL: ""
+  EAIAG_SIGNUP_URL: ${{ vars.EAIAG_SIGNUP_URL }}
+  PYTHONUTF8: "1"
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: news
+          path: desk
+          sparse-checkout: news
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e .
+      - run: deploy/github/sync.sh pull-data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # only the steps that read or write the data and site branches
+      - run: eaiag upgrade
+      - name: Load the newest edition file as drafts
+        id: load
+        run: |
+          set +e
+          eaiag news --folder desk/news > report.md 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: eaiag review preview --out review
+      - run: deploy/github/sync.sh push-data "news desk ${{ github.run_id }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: deploy/github/sync.sh push-dir review review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Leave the result where the news desk can read it (news/REPORT.md)
+        run: deploy/github/sync.sh push-report report.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Show red when a story needs fixing
+        if: steps.load.outputs.code != '0'
+        run: exit 1

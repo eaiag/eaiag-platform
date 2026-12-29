@@ -2,6 +2,7 @@
 # Keep EAIAG's state in this repository instead of on a server.
 #   sync.sh pull-data            fetch eaiag.db from the `data` branch (if it exists)
 #   sync.sh push-data "message"  commit eaiag.db to the `data` branch, keeping history as a backup
+#   sync.sh push-report FILE     put the news desk's result in news/REPORT.md on the `news` branch
 #   sync.sh push-dir DIR BRANCH  replace BRANCH with the contents of DIR (site and review previews)
 # Runs inside GitHub Actions; needs `contents: write` permission.
 set -euo pipefail
@@ -36,6 +37,13 @@ case "$1" in
     git -C "$tmp" add eaiag.db
     git -C "$tmp" diff --cached --quiet || git -C "$tmp" commit -qm "${2:-Update data}"
     git -C "$tmp" push -q "$REMOTE" HEAD:data
+    ;;
+  push-report)
+    tmp="$(mktemp -d)"
+    git clone -q --depth 1 --branch news "$REMOTE" "$tmp"
+    mkdir -p "$tmp/news" && cp "$2" "$tmp/news/REPORT.md"
+    git -C "$tmp" add news/REPORT.md
+    git -C "$tmp" diff --cached --quiet || { git -C "$tmp" commit -qm "Result of loading the news"; git -C "$tmp" push -q "$REMOTE" HEAD:news; }
     ;;
   push-dir)
     dir="$2"; branch="$3"; tmp="$(mktemp -d)"
