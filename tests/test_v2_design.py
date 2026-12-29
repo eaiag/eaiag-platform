@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 from conftest import NOW
-from eaiag import freshness, photos
+from eaiag import freshness, photos, taxonomy
 from eaiag.apis import worldbank
 from eaiag.models import Ad, Brief, Item, Source
 from eaiag.publish import build_site
@@ -168,6 +168,27 @@ def _library(tmp_path, *entries, files=("port.jpg",)):
 
 def test_the_real_photo_register_is_valid():
     photos.load()
+
+
+def test_every_sector_has_a_picture():
+    """Stories without a picture left an empty grey box on the front page (owner, 29 Dec 2026)."""
+    library = photos.load()
+    assert [s for s in taxonomy.SECTORS if photos.pick(library, [s]) is None] == []
+
+
+def test_a_refinery_story_does_not_get_solar_panels():
+    library = photos.load()
+    assert "refinery" in photos.pick(library, ["minerals", "energy", "farming"], text="Consortium plans a refinery").file
+    assert "solar" in photos.pick(library, ["energy"], text="New solar plant opens").file
+
+
+def test_a_lead_without_a_picture_shows_its_sector_and_never_an_empty_box(session, tmp_path, monkeypatch):
+    library = photos.load(*_library(tmp_path, ENTRY))       # one picture for three leads
+    monkeypatch.setattr(photos, "load", lambda: library)
+    _stories(session, 3)
+    html = _build(session, tmp_path / "site")("index.html")
+    boxes = re.findall(r'<div class="hero-photo-none">(.*?)</div>', html)
+    assert len(boxes) == 2 and all(re.fullmatch(r"<span>[^<]+</span>", b) for b in boxes)
 
 
 @pytest.mark.parametrize("change", [{"licence": "Unsplash+"}, {"licence": "CC BY-NC 4.0"}, {"source_url": ""}, {"credit": ""},

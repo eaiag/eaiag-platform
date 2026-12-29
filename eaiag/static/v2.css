@@ -396,16 +396,17 @@
 .hero-slide {display:contents}
 .hero-copy h2.hero-h {margin:16px 0 18px;color:var(--ink);font:700 46px/1.1 var(--serif);letter-spacing:-.02em}
 .hero-headline-btn, .sector-headline-btn {display:inline}
-.hero-photo-none {width:100%;height:100%;min-height:320px;background:var(--surface)}
+.hero-photo-none {width:100%;height:100%;min-height:inherit;display:flex;align-items:center;padding:24px 72px;background:#30343a;color:#fff;font:600 clamp(28px,4vw,46px)/1.1 var(--serif)}
 .hero-grid.no-photo {grid-template-columns:minmax(0,1.9fr) minmax(280px,.8fr)}
 .hero-grid.no-photo .hero-copy {padding-left:0;border-left:0}
 .hero-grid.no-photo h2.hero-h {max-width:18ch}
 .for-africa b {color:var(--ink);font-weight:600}
 .hero-photo-wrap .photo-credit {max-width:calc(100% - 24px)}
-.ticker-items a, .mini-list a, .vertical-sublist a, .next-story, .editors-pick {display:block;text-align:left}
+.ticker-items a, .mini-list a, .next-story, .editors-pick {display:block;text-align:left}
 .next-story {display:grid}
 .feature-split.no-photo {grid-template-columns:minmax(0,1fr)}
 .feature-desk.wide, .vertical-story.wide {grid-column:1/-1;padding-inline:0;border-left:0}
+.vertical-sublist a + a {margin-top:14px}
 .sector-photo-btn {overflow:hidden}
 .deal-row {text-align:left}
 .ad-content.no-mark {grid-template-columns:minmax(0,1fr) auto}
