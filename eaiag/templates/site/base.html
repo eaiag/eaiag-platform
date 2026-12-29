@@ -55,7 +55,7 @@
  <div class="footer-links">
   <div><span>Read</span><a href="/world.html">World</a><a href="/africa.html">Africa</a><a href="/opportunities.html">Deal Window</a><a href="/sectors.html">Sectors</a><a href="/countries.html">Countries</a><a href="/events.html">Events</a><a href="/editions.html">Editions</a></div>
   <div><span>Take part</span><a href="/app.html">Get the free app</a><a href="{{ public_url ~ '/subscribe' if public_url else '/newsletter.html' }}">Free newsletter</a>{% if public_url %}<a href="{{ public_url }}/ask">Ask EAIAG</a><a href="{{ public_url }}/contribute">Write for EAIAG</a>{% endif %}<a href="/dealroom.html">Deal room</a><a href="/diaspora.html">Diaspora</a><a href="/#advertise">Advertise</a>{% for code, (name, d) in langs.items() %}<a href="/{{ code }}/" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>{% endfor %}</div>
-  <div><span>Complaints and corrections</span><a href="mailto:engage@eaiag.com">engage@eaiag.com</a><a href="/standards.html">Our standards</a><a href="/privacy.html">Privacy</a></div>
+  <div><span>Complaints</span><a href="mailto:engage@eaiag.com">engage@eaiag.com</a><a href="/standards.html">Our standards</a><a href="/privacy.html">Privacy</a></div>
  </div>
  <div class="footer-signup"><span>Free newsletter, Tuesdays and Fridays</span>
   {% if public_url or signup_url %}<form class="signup mini" method="post" action="{{ public_url ~ '/subscribe' if public_url else signup_url }}"><label>Email<input type="email" name="{{ 'email' if public_url else 'EMAIL' }}" required maxlength="254" autocomplete="email"></label>

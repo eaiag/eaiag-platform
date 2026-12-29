@@ -26,7 +26,7 @@
  {{ share(brief, 'Share this story') }}
  <h2 class="story-h">Sources</h2><ul class="story-list">{% for s in brief.sources %}<li>{% if s.url %}<a href="{{ s.url|safe_url }}" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}<span>{{ s.publisher }}</span></li>{% endfor %}</ul>
  {% if brief.explore_links %}<h2 class="story-h">Explore further</h2><ul class="story-list">{% for l in brief.explore_links %}<li><a href="{{ l.url|safe_url }}" rel="noopener">{{ l.title }}</a><span>{{ l.kind }}</span></li>{% endfor %}</ul><p class="small">Added by the editor for context. Not sources for this brief.</p>{% endif %}
- {% if brief.corrections %}<h2 class="story-h">Corrections</h2><ul class="story-list">{% for c in brief.corrections %}<li>{{ c.date }}: {{ c.text }}</li>{% endfor %}</ul>{% endif %}
+ {% if brief.corrections %}<h2 class="story-h">Updates</h2><ul class="story-list">{% for c in brief.corrections %}<li>{{ c.date }}: {{ c.text }}</li>{% endfor %}</ul>{% endif %}
  {% if related %}<h2 class="story-h">More in {{ sector_label(brief.sectors[0])|lower_first }}</h2><ul class="story-list related">{% for r in related %}<li><a href="/brief/{{ r.id }}.html">{{ r.headline }}</a><span>{{ place(r) }} · {{ when(r) }}</span></li>{% endfor %}</ul>{% endif %}
  <p class="small">See an error? Write to <a href="mailto:engage@eaiag.com">engage@eaiag.com</a>. Approved by an EAIAG editor on {{ brief.approved_at|eat }}. {{ 'Written by the contributor.' if brief.contributor_id else 'AI-assisted draft.' }}</p>
 </article>
