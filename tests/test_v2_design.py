@@ -319,3 +319,15 @@ def test_launch_pictures_match_their_stories():
     assert pick(["business"], text="Dollar approaches its strongest year") == "dollar-notes.jpg"
     assert pick(["farming"], text="Uganda's cassava starch factory", countries=["Uganda"]) == "cassava-roots.jpg"
     assert pick(["energy"], text="Eskom reports", countries=["South Africa"]) == "power-lines-south-africa.jpg"
+
+
+def test_one_edition_shows_one_date_and_the_story_page_keeps_the_source_date(session, tmp_path):
+    """Owner, 29 Dec 2026: "All articles have different dates on them"."""
+    from datetime import timedelta
+    briefs = _stories(session, 8)
+    for n, b in enumerate(briefs):
+        b.item.published_at = b.approved_at - timedelta(days=n % 6)
+    page = _build(session, tmp_path)
+    shown = set(re.findall(r"<small>(?:[^<]*· )?(\d{1,2} [A-Z][a-z]{2})\b", page("index.html"))) | set(re.findall(r'ticker-time">([^<]+)<', page("index.html")))
+    assert len(shown) == 1
+    assert f"Published by the source on {briefs[5].item.published_at:%d %B %Y}" in page(f"brief/{briefs[5].id}.html")
