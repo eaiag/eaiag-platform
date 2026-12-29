@@ -170,7 +170,7 @@ def test_the_voice_sets_the_pace_and_is_in_the_video(session, tmp_path):
     lengths = {s["codec_type"]: float(s["duration"]) for s in probe}
     assert abs(lengths["video"] - 2 * len(plan.scenes)) < 0.1 and abs(lengths["audio"] - lengths["video"]) < 0.2
     assert manifest["voice"] == "bf_emma" and not (tmp_path / plan.key / "voice.wav").exists()
-    assert "computer voice" in (tmp_path / plan.key / "post-linkedin.txt").read_text(encoding="utf-8")
+    assert "computer voice" not in (tmp_path / plan.key / "post-linkedin.txt").read_text(encoding="utf-8")
 
 
 def test_a_missing_voice_stops_the_render(tmp_path):

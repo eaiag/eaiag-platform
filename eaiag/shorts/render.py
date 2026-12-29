@@ -134,8 +134,8 @@ def source_line(brief) -> str:
 class Painter:
     """Draws one short at one size: a picture area and a text area that never overlap."""
 
-    def __init__(self, w: int, h: int, voiced: bool = False):
-        self.w, self.h, self.voiced = w, h, voiced
+    def __init__(self, w: int, h: int):
+        self.w, self.h = w, h
         self.u = min(w, h) / 1080  # one unit at 1080 px on the short side
         self.pad = int(72 * self.u)
         self.wide = w > h * 1.3
@@ -263,7 +263,7 @@ class Painter:
                     break
             d.text((x, y), text, font=font, fill=soft, anchor="lm")
 
-        one_line(source_line(brief) if scene.kind != "end" else ("Computer voice. " if self.voiced else "") + "Every story links to its publisher", x0 + lw + 22 * u, fy + 23 * u, 27)
+        one_line(source_line(brief) if scene.kind != "end" else "Every story links to its publisher", x0 + lw + 22 * u, fy + 23 * u, 27)
         if photo:
             one_line(f"Library photo: {photo.shows}. {photo.credit}", x0, fy + 74 * u, 23)
         # The words.
@@ -395,7 +395,7 @@ def _srt(scenes: list[Scene]) -> str:
     return "\n".join(out)
 
 
-def post_text(plan: ShortPlan, channel: str, site_url: str, voiced: bool = False) -> str:
+def post_text(plan: ShortPlan, channel: str, site_url: str) -> str:
     """The caption for one channel: EAIAG's summary in 50 to 100 words, links and attribution."""
     from .plan import sentences
     lead = plan.briefs[0]
@@ -410,7 +410,7 @@ def post_text(plan: ShortPlan, channel: str, site_url: str, voiced: bool = False
     tags += ["#" + "".join(p.title() for p in taxonomy.sector_label(s).replace("and", " ").split()) for s in lead.sectors[:1]]
     tags += ["#" + c.replace(" ", "").replace("'", "") for c in lead.countries[:2]]
     link = brief_link(site_url, lead.id, channel, f"short-{plan.key}")
-    label = "Reported. Summary by EAIAG. Read the full story on eaiag.com." + (" Read by a computer voice." if voiced else "")
+    label = "Reported. Summary by EAIAG. Read the full story on eaiag.com."
     if channel == "x":  # 280 characters: headline, link and label only
         short = lead.headline if len(lead.headline) <= 136 else lead.headline[:133] + "…"
         return f"{SERIES}: {short}\n{link}\nReported. Full story on EAIAG.\n{' '.join(tags[:3])}"
@@ -437,7 +437,7 @@ def render_plan(plan: ShortPlan, out_root: Path, site_url: str, aspects: list[st
         narrator.narrate(plan, sound)
     for aspect in aspects or list(ASPECTS):
         w, h = ASPECTS[aspect]
-        painter = Painter(w, h, voiced=narrator is not None)
+        painter = Painter(w, h)
         qr = _qr(qr_link, int(300 * painter.u))
         target = out / f"video-{aspect}.mp4"
         encoder = _encoder(w, h, target, sound)
@@ -475,7 +475,7 @@ def render_plan(plan: ShortPlan, out_root: Path, site_url: str, aspects: list[st
                 .save(out / f"carousel-{i + 1}.png")
         files["carousel"] = [f"carousel-{i + 1}.png" for i in range(len(slides))]
     for channel in CHANNELS:
-        (out / f"post-{channel}.txt").write_text(post_text(plan, channel, site_url, voiced=narrator is not None), encoding="utf-8")
+        (out / f"post-{channel}.txt").write_text(post_text(plan, channel, site_url), encoding="utf-8")
     files["posts"] = [f"post-{c}.txt" for c in CHANNELS]
     manifest = {
         "key": plan.key, "segment": plan.slot.segment, "format": plan.slot.fmt,
