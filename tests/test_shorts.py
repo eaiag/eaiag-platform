@@ -188,3 +188,12 @@ def test_the_two_voices_take_turns_through_the_day(session, tmp_path):
         narrator.narrate(plan, tmp_path / "v.wav")
         used.append(narrator.voice)
     assert used == ["bf_emma", "bm_george"] * 3 + ["bf_emma"]
+
+
+def test_the_lead_story_leads_the_videos(session):
+    """The editor's order, newest edition first: on 29 Dec 2026 the videos took the last stories instead."""
+    for n in range(1, 6):
+        session.add(Brief(headline=f"Lead story {n}", summary="The board met today.", sectors=["business"], status="published",
+                          position=n, edition_id=1, approved_at=NOW, sources=[{"publisher": "Example", "url": "https://example.org/a"}]))
+    session.flush()
+    assert [b.position for b in plan_day(session, DAY)[0].briefs] == [1, 2, 3]

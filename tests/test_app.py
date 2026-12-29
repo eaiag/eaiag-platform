@@ -39,4 +39,28 @@ def test_app_page_offers_all_three_ways(session, tmp_path):
     page = (_build(session, tmp_path) / "app.html").read_text(encoding="utf-8")
     assert "data-install" in page and "https://wa.me/?text=" in page and "eaiag.example/app" in page
     assert "Add to Home Screen" in page and "Android phones" in page
+    page = page[page.index("<main"):]  # the header has its own Share link
     assert page.index("data-install ") < page.index("https://wa.me/?text=") < page.index('class="app-qr"><svg')  # the QR code comes last
+
+
+def test_install_button_never_leaves_the_reader_with_nothing(session, tmp_path):
+    """Owner, 29 Dec 2026: "Download does not work". The page named a button that most browsers never showed."""
+    site = _build(session, tmp_path)
+    page, script = [(site / f).read_text(encoding="utf-8") for f in ("app.html", "static/site.js")]
+    assert "data-install-help" in page and 'id="android"' in page and 'id="iphone"' in page
+    assert "else install.hidden = false;" in script and "help.hidden = false;" in script
+
+
+def test_every_page_and_story_can_be_shared(session, tmp_path):
+    """Owner, 29 Dec 2026: "The website does not have a share option"."""
+    from tests.test_v2_design import _stories
+    from eaiag.publish import build_site
+    b = _stories(session, 1)[0]
+    build_site(session, tmp_path, "https://eaiag.example")
+    for name in ("index.html", "app.html", "world.html"):
+        assert "data-share" in (tmp_path / name).read_text(encoding="utf-8")
+    page = (tmp_path / f"brief/{b.id}.html").read_text(encoding="utf-8")
+    top, rest = page.split("Reported fact</h2>")
+    for part in (top[top.index("<main"):], rest):
+        for name in ("WhatsApp", "Facebook", ">X<", "LinkedIn", "Copy link"):
+            assert name in part

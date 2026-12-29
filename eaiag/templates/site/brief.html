@@ -1,4 +1,5 @@
 {% extends "base.html" %}{% from "_v2.html" import place, sector, img, when %}{% from "_icons.html" import icon %}{% from "_ad.html" import slot %}
+{% macro share(b, label) %}{% set link = site_url ~ '/brief/' ~ b.id %}<p class="share"><span>{{ label }}</span><button type="button" data-share data-title="{{ b.headline }}" data-url="{{ link }}" hidden>Send…</button><a href="https://wa.me/?text={{ (b.headline ~ ' ' ~ link)|urlencode }}" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u={{ link|urlencode }}" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?text={{ b.headline|urlencode }}&amp;url={{ link|urlencode }}" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ link|urlencode }}" rel="noopener">LinkedIn</a><button type="button" data-copy="{{ link }}" hidden>Copy link</button></p>{% endmacro %}
 {% block title %}{{ brief.headline }} | EAIAG{% endblock %}
 {% block description %}{{ brief.summary }}{% endblock %}
 {% block og_type %}article{% endblock %}
@@ -12,6 +13,7 @@
  <p class="drawer-dek">{{ brief.summary }}</p>
  <div class="drawer-byline">{% if brief.byline %}<span>By {{ brief.byline }}</span>{% endif %}{% if edition_day(brief) %}<span>EAIAG, {{ edition_day(brief)|longday }}</span>{% endif %}{% if brief.item and brief.item.published_at %}<span>Published by the source on {{ brief.item.published_at|day }}</span>{% endif %}<span>{{ labels[brief.label][0] }}</span></div>
  {% set main = brief.sources[0] if brief.sources else none %}{% if main and main.url and main.url|safe_url != '#' %}<a class="source-btn" href="{{ main.url|safe_url }}" rel="noopener">Read the full story at {{ main.publisher or 'the source' }} {{ icon('external-link', 16) }}</a>{% endif %}
+ {{ share(brief, 'Share') }}
  {% if photo %}<figure class="story-photo">{{ img(photo, eager=True, class='drawer-hero-img') }}<figcaption>{{ photo.caption }}</figcaption></figure>{% endif %}
  {% if translations %}<p class="small">Also in: {% for code, tr in translations.items() %}<a href="/{{ code }}/brief/{{ brief.id }}.html" hreflang="{{ code }}" lang="{{ code }}">{{ langs[code][0] }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
  {% if brief.disclosure %}<p class="small"><strong>Disclosure:</strong> {{ brief.disclosure }}</p>{% endif %}
@@ -21,7 +23,7 @@
  <section class="story-part analysis"><h2>Our analysis</h2><p>{{ brief.analysis|plain_analysis }}</p></section>
  <p class="small"><strong>{{ labels[brief.label][0] }}.</strong> {{ labels[brief.label][1] }}</p>
  {{ slot(ads.get('home')) }}
- {% set link = site_url ~ '/brief/' ~ brief.id %}<p class="share"><span>Share this story</span><a href="https://wa.me/?text={{ (brief.headline ~ ' ' ~ link)|urlencode }}" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text={{ brief.headline|urlencode }}&amp;url={{ link|urlencode }}" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ link|urlencode }}" rel="noopener">LinkedIn</a></p>
+ {{ share(brief, 'Share this story') }}
  <h2 class="story-h">Sources</h2><ul class="story-list">{% for s in brief.sources %}<li>{% if s.url %}<a href="{{ s.url|safe_url }}" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}<span>{{ s.publisher }}</span></li>{% endfor %}</ul>
  {% if brief.explore_links %}<h2 class="story-h">Explore further</h2><ul class="story-list">{% for l in brief.explore_links %}<li><a href="{{ l.url|safe_url }}" rel="noopener">{{ l.title }}</a><span>{{ l.kind }}</span></li>{% endfor %}</ul><p class="small">Added by the editor for context. Not sources for this brief.</p>{% endif %}
  {% if brief.corrections %}<h2 class="story-h">Corrections</h2><ul class="story-list">{% for c in brief.corrections %}<li>{{ c.date }}: {{ c.text }}</li>{% endfor %}</ul>{% endif %}

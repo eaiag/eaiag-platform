@@ -125,8 +125,9 @@ def build_scenes(plan: ShortPlan) -> list[Scene]:
 
 
 def _published(session: Session, since: datetime) -> list[Brief]:
+    """Newest edition first, in the editor's order, so the lead story leads the videos too."""
     return session.scalars(select(Brief).where(Brief.status == "published", Brief.approved_at >= since)
-                           .order_by(Brief.approved_at.desc())).all()
+                           .order_by(Brief.edition_id.desc().nulls_last(), Brief.position.asc().nulls_last(), Brief.approved_at.desc())).all()
 
 
 def _pick(slot: Slot, day: date, pool: list[Brief], used: set[int]) -> list[Brief]:

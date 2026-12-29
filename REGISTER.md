@@ -80,3 +80,9 @@ Owner: "We should change the arrangement/roles. please give ChatGpt access to wh
 - "Also remove the $50 publishing fee": built. No price on the website.
 - "Is there a reason we are only carrying 8 stories per publication?" and "Approved, publish all 40 together": built. An edition and a news desk file hold up to 40. This replaces PR 29.
 - Not built: four editions a day (issue 30). The owner chose one launch edition.
+
+## 29 Dec 2026, evening: after launch
+
+- "The website does not have a 'share' option": built, waiting for the owner's merge. Share in the header of every page; Send, WhatsApp, Facebook, X, LinkedIn and Copy link at the top and bottom of every story. Pressed in a browser as Android, iPhone, Windows and inside Facebook.
+- "Download does not work": built, waiting for the owner's merge. The install button was hidden unless the browser offered its own install window. It now always shows and opens that window or says exactly what to press.
+- "We did not post on Social Media channels": not posted. Nothing was scheduled. Found on the way: the videos took the last stories in the edition; they now follow the editor's order.
