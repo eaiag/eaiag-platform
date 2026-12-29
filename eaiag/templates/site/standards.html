@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Standards and corrections | EAIAG{% endblock %}
+{% block title %}Our standards | EAIAG{% endblock %}
 {% block main %}
 <section class="band"><div class="wrap article"><p class="kicker">How we work</p><h1>Our standards</h1>
 <p class="lede">EAIAG does not report news itself. It shares business news that other publishers have released, explains what it could mean for Africa, and links to the original. AI drafts each story, and an editor approves it before it is published.</p>
@@ -9,7 +9,7 @@
 <p>News is shared within seven days of its publication. Older tenders and calls stay only while they are open.</p>
 <h2 id="complaints">Complaints</h2>
 <p>If a story is wrong, unfair or uses something it should not, write to <a href="mailto:engage@eaiag.com">engage@eaiag.com</a> with the link to the page. We look at every takedown request within 24 hours.</p>
-<h2>Corrections</h2>
-{% for b in corrected %}{% for c in b.corrections %}<div class="ed-item"><span class="note">{{ c.date }}</span><div><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a><p class="note">{{ c.text }}</p></div></div>{% endfor %}{% else %}<p>No corrections so far.</p>{% endfor %}
+<h2>Updates to stories</h2>
+{% for b in corrected %}{% for c in b.corrections %}<div class="ed-item"><span class="note">{{ c.date }}</span><div><a href="/brief/{{ b.id }}.html">{{ b.headline }}</a><p class="note">{{ c.text }}</p></div></div>{% endfor %}{% else %}<p>No updates listed.</p>{% endfor %}
 </div></section>
 {% endblock %}
