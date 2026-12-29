@@ -64,3 +64,11 @@ Owner: "I think ChatGpt should produce the news: See the review".
 - Built: the editor's order of an edition (`briefs.position`); one picture per story and no picture shared by two stories of an edition; pictures of another country are never used; an own-made route map; Latest business news leaves out the lead stories; related stories put the same country first; "Official claim" now reads "Who says what".
 - Proven by tests: `test_pictures_respect_the_country_and_keep_to_their_story`, `test_editor_order_leads_and_headlines_are_not_repeated_in_latest`.
 - Not started: Outlook and other story formats, a sector breakdown for the Kenya projects, a Uganda story, 12 to 16 stories an edition.
+
+## 29 Dec 2026: ChatGPT writes the news
+
+Owner: "We should change the arrangement/roles. please give ChatGpt access to where the News is produced so it does that role".
+
+- Built: the news desk (`eaiag/newsdesk.py`, `.github/workflows/news.yml`, `docs/news-desk.md`), the changed roles in `WORKING_TOGETHER.md`, and no overnight drafting timer.
+- Proven by tests: `tests/test_newsdesk.py`. It creates drafts only, refuses bad stories with a reason, and changed wording loses its approval.
+- Open until used: a first real delivery by ChatGPT. ChatGPT pushes with the owner's GitHub login, so GitHub cannot tell the two apart.
