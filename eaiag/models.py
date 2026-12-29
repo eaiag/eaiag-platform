@@ -80,6 +80,7 @@ class Brief(Base):
     specialist_signed_by: Mapped[str] = mapped_column(String(100), default="")
     # pending -> approved | changes | rejected ; approved -> published
     status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
+    position: Mapped[int] = mapped_column(default=0)  # the editor's order in an edition: 1 leads, 0 means not set
     editor_note: Mapped[str] = mapped_column(Text, default="")
     approved_by: Mapped[str] = mapped_column(String(100), default="")
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

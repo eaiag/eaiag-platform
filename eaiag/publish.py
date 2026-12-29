@@ -182,20 +182,48 @@ MANIFEST = {
 }
 
 
-def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Photo], today: date) -> dict:
-    used: set[str] = set()
+def _photos_by_story(briefs: list[Brief], library: list[photos.Photo]) -> dict[int, photos.Photo | None]:
+    """One picture per story, never the same picture for two stories of an edition."""
+    chosen: dict[int, photos.Photo | None] = {}
+    used: dict[int, set[str]] = {}
+    for b in briefs:
+        taken = used.setdefault(b.edition_id or 0, set())
+        chosen[b.id] = p = photos.pick(library, b.sectors, taken, b.headline, b.countries or [])
+        if p:
+            taken.add(p.file)
+    return chosen
+
+
+def _related(brief: Brief, front: list[Brief]) -> list[Brief]:
+    """Stories about the same country first, then the same main sector."""
+    def score(b: Brief) -> tuple[int, int]:
+        return (len(set(b.countries or []) & set(brief.countries or [])), int(bool(brief.sectors) and brief.sectors[0] in (b.sectors or [])))
+    return sorted([b for b in front if b.id != brief.id and any(score(b))], key=score, reverse=True)[:RELATED_STORIES]
+
+
+def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Photo], today: date,
+                own: dict[int, photos.Photo | None]) -> dict:
+    shown_by: dict[str, int] = {}
+    on_page: set[str] = set()
 
     def with_photo(items: list[Brief]) -> list[tuple[Brief, photos.Photo | None]]:
         out = []
-        for b in items:  # one picture appears only once on the page
-            p = photos.pick(library, b.sectors, used, b.headline)
+        for b in items:  # a story keeps its picture; no picture serves two stories
+            p = own.get(b.id)
+            if p and p.file in on_page:  # each picture appears once on the page
+                p = None
+            if p and shown_by.setdefault(p.file, b.id) != b.id:  # an older edition's story used it: find another
+                p = photos.pick(library, b.sectors, set(shown_by), b.headline, b.countries or [])
+                if p:
+                    shown_by[p.file] = b.id
             if p:
-                used.add(p.file)
+                on_page.add(p.file)
             out.append((b, p))
         return out
 
     leads, more = front[:LEAD_STORIES], front[LEAD_STORIES:]
-    latest = sorted(front, key=lambda b: _aware((b.item.published_at if b.item else None) or b.approved_at), reverse=True)
+    # Fresh headlines first: the lead stories are already at the top of the page.
+    latest = sorted(more if len(more) >= 3 else front, key=lambda b: _aware((b.item.published_at if b.item else None) or b.approved_at), reverse=True)
     deals = [b for b in briefs if (b.deadline and b.deadline >= today) or (not b.deadline and b.stage in ("announced", "financing", "tender_open"))]
     deals = sorted(deals, key=lambda b: (b.deadline is None, b.deadline or date.max))[:HOME_DEALS]
 
@@ -204,7 +232,9 @@ def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Ph
 
     is_research = [b for b in front if b.item and b.item.source and b.item.source.family == "research"]
     tech = [b for b in front if "tech" in b.sectors and b not in is_research]
-    shown = {k for b in front for k in desks_of(b)}
+    in_desk = {b.id for b in tech[:4] + is_research[:3]}
+    desk_list = [b for b in more if b.id not in in_desk] or more or front
+    shown = {k for b in desk_list for k in desks_of(b)}
     filled = lambda get: sorted({v for b in deals for v in get(b)})
     return {
         "leads": with_photo(leads), "more": more, "latest": latest[:LATEST_STORIES],
@@ -214,7 +244,7 @@ def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Ph
                          ("sector", "All sectors", [(k, taxonomy.sector_label(k)) for k in filled(lambda b: b.sectors)]),
                          ("stage", "All stages", [(k, taxonomy.STAGE_LABELS.get(k, k)) for k in filled(lambda b: [b.stage] if b.stage else [])])],
         "desks": [(k, label) for k, (label, _) in DESKS.items() if k in shown],
-        "desk_stories": [(b, p, " ".join(desks_of(b)) or "other") for b, p in with_photo(more or front)],
+        "desk_stories": [(b, p, " ".join(desks_of(b)) or "other") for b, p in with_photo(desk_list)],
     }
 
 
@@ -255,18 +285,18 @@ def build_site(session: Session, site_dir: Path, site_url: str, now: datetime | 
         path.write_text(env.get_template(template).render(site_url=site_url, built_at=now, **context), encoding="utf-8", newline="")
 
     today = now.astimezone(EAT).date()
-    # Home: the latest morning first, and within it world news leads, newest first (owner, Dec 2026).
-    front = sorted(briefs, key=lambda b: (b.edition_id or 0, b.region == taxonomy.GLOBAL,
+    # Home: the latest morning first. Within it the editor's own order, then world news, newest first (owner, Dec 2026).
+    front = sorted(briefs, key=lambda b: (b.edition_id or 0, bool(b.position), -(b.position or 0), b.region == taxonomy.GLOBAL,
                                           _aware((b.item.published_at if b.item else None) or b.approved_at or now)), reverse=True)
     library = photos.load()
-    write("index.html", "index.html", **_front_page(front[:HOME_STORIES], briefs, library, today))
+    own = _photos_by_story(front, library)
+    write("index.html", "index.html", **_front_page(front[:HOME_STORIES], briefs, library, today, own))
     _write_search(site_dir, front)
     from . import translate
     translations = translate.approved_for(session, [b.id for b in briefs])
     for brief in briefs:
         write(f"brief/{brief.id}.html", "brief.html", brief=brief, translations=translations.get(brief.id, {}),
-              photo=photos.pick(library, brief.sectors, text=brief.headline),
-              related=[b for b in front if brief.sectors and brief.sectors[0] in b.sectors and b.id != brief.id][:RELATED_STORIES])
+              photo=own.get(brief.id), related=_related(brief, front))
     for lang in translate.LANGS:
         done = [(b, translations[b.id][lang]) for b in briefs if lang in translations.get(b.id, {})]
         for b, t in done:

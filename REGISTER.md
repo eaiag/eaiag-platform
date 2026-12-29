@@ -56,3 +56,11 @@ public until the owner merges it and turns publishing on.
 | Request | State | Proof |
 |---|---|---|
 | "Some imagery on the front page is not opening" | Built, waiting for the owner's word to merge | Cause: only two pictures were registered, so other leads showed an empty grey box. 18 Pexels pictures added with photographer and source page: `test_every_sector_has_a_picture`. A picture is matched to the headline too: `test_a_refinery_story_does_not_get_solar_panels`. A lead without a free picture shows its sector name: `test_a_lead_without_a_picture_shows_its_sector_and_never_an_empty_box` |
+
+## 29 Dec 2026: launch edition revised after the ChatGPT editorial review
+
+Owner: "I think ChatGpt should produce the news: See the review".
+
+- Built: the editor's order of an edition (`briefs.position`); one picture per story and no picture shared by two stories of an edition; pictures of another country are never used; an own-made route map; Latest business news leaves out the lead stories; related stories put the same country first; "Official claim" now reads "Who says what".
+- Proven by tests: `test_pictures_respect_the_country_and_keep_to_their_story`, `test_editor_order_leads_and_headlines_are_not_repeated_in_latest`.
+- Not started: Outlook and other story formats, a sector breakdown for the Kenya projects, a Uganda story, 12 to 16 stories an edition.

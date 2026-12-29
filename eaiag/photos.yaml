@@ -11,6 +11,7 @@
 #     height: 900
 #     sectors: [transport, business]
 #     words: [port, cargo]               # optional: preferred for stories whose headline uses one of these
+#     country: Germany                   # the place shown, if any: never used for a story about another country
 #
 # Manus V2 pictures (checked 27 December 2026; source pages opened and compared with the files):
 #   In use: nairobi-expressway, johannesburg-skyline.
@@ -18,6 +19,7 @@
 #   Source page not found: port-aerial, kenya-agribusiness, africa-solar-energy (this one looks computer-generated).
 photos:
   - file: nairobi-expressway.jpg
+    country: Kenya
     alt: The Nairobi Expressway passing office towers in Westlands, Nairobi
     shows: the Nairobi Expressway in Westlands, Kenya
     credit: Photo by Wambui on Unsplash
@@ -26,8 +28,9 @@ photos:
     checked: '2026-12-27'
     width: 1360
     height: 762
-    sectors: [transport]
+    sectors: [transport, invest, business]
   - file: johannesburg-skyline.jpg
+    country: South Africa
     alt: Johannesburg city centre at golden hour
     shows: the Johannesburg skyline, South Africa
     credit: Photo by Simon Hurry on Unsplash
@@ -40,6 +43,7 @@ photos:
 
 # Pexels pictures (checked 29 December 2026; photographer and description taken from each photo's own Pexels page).
   - file: refinery-night.jpg
+    country: Türkiye
     alt: "Refinery lit up beside the water at night, with a gas flare"
     shows: "a refinery at night in Kocaeli, Türkiye"
     credit: "Photo by Selim Şengül on Pexels"
@@ -83,6 +87,7 @@ photos:
     height: 908
     sectors: [tech]
   - file: rice-harvest-nigeria.jpg
+    country: Nigeria
     alt: "Farmers harvesting rice by hand"
     shows: "a rice harvest in Makurdi, Nigeria"
     credit: "Photo by ZEUS THE CREATOR on Pexels"
@@ -104,6 +109,7 @@ photos:
     sectors: [minerals]
     words: [mine, mining, mines]
   - file: drummers-nigeria.jpg
+    country: Nigeria
     alt: "Drummers in red and yellow robes at an outdoor festival"
     shows: "festival drummers in Dutse, Nigeria"
     credit: "Photo by Rabi'u Ibrahim on Pexels"
@@ -124,6 +130,7 @@ photos:
     height: 1020
     sectors: [arts, culture]
   - file: elephants-maasai-mara.jpg
+    country: Kenya
     alt: "A herd of elephants walking through dry grass"
     shows: "elephants in the Maasai Mara, Kenya"
     credit: "Photo by Fali Poncha on Pexels"
@@ -135,6 +142,7 @@ photos:
     sectors: [tourism, environment]
     words: [wildlife, safari, elephant, elephants]
   - file: container-ship-hamburg.jpg
+    country: Germany
     alt: "A loaded container ship under port cranes"
     shows: "a container ship in the port of Hamburg, Germany"
     credit: "Photo by Wolfgang Weiser on Pexels"
@@ -177,6 +185,7 @@ photos:
     height: 1063
     sectors: [education]
   - file: london-city-dusk.jpg
+    country: United Kingdom
     alt: "The towers of the City of London beside the Thames at dusk"
     shows: "the financial district of London"
     credit: "Photo by Efe Kuyu on Pexels"
@@ -196,7 +205,7 @@ photos:
     width: 1360
     height: 1020
     sectors: [invest, business]
-    words: [stocks, shares, bonds, markets, eurobond]
+    words: [stocks, shares, bonds, markets, eurobond, dollar, currency]
   - file: rainforest-mist.jpg
     alt: "Mist over a rainforest canopy"
     shows: "mist over a rainforest"
@@ -209,6 +218,7 @@ photos:
     sectors: [environment, carbon, land]
     words: [forest, forests, rainforest]
   - file: textile-factory.jpg
+    country: India
     alt: "Two workers at a table in a textile factory"
     shows: "a textile factory in India"
     credit: "Photo by EqualStock IN on Pexels"
@@ -219,6 +229,7 @@ photos:
     height: 907
     sectors: [manufacturing]
   - file: refinery-sunset.jpg
+    country: United States
     alt: "An oil refinery seen from above at sunset"
     shows: "an oil refinery in Rosemount, United States"
     credit: "Photo by Tom Fisk on Pexels"
@@ -229,3 +240,15 @@ photos:
     height: 1020
     sectors: [oil, energy]
     words: [refinery, oil, gas, petroleum, fuel, crude, lng]
+  - file: map-sahara-gas-route.jpg
+    alt: "Map of Africa with Nigeria, Niger and Algeria marked and a line running north through them"
+    shows: "Map: the proposed gas route from Nigeria through Niger to Algeria, simplified"
+    credit: "EAIAG, with borders from Natural Earth"
+    licence: "Owned by EAIAG"
+    source_url: "https://www.naturalearthdata.com/about/terms-of-use/"
+    checked: 2026-12-29
+    width: 1600
+    height: 1400
+    sectors: [oil, energy]
+    words: [sahara, saharan]
+    only_words: true

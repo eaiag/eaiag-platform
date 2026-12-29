@@ -122,7 +122,7 @@ def test_deal_window_nearest_first_and_never_closed_ones(session, tmp_path):
 def test_story_page_keeps_four_parts_and_has_its_own_address(session, tmp_path):
     first, second = _stories(session, 2)
     page = _build(session, tmp_path)(f"brief/{first.id}.html")
-    order = [page.index(x) for x in ("Summary 0</p>", "Read the full story at Example News", "Reported fact", "Official claim", "Our analysis")]
+    order = [page.index(x) for x in ("Summary 0</p>", "Read the full story at Example News", "Reported fact", "Who says what", "Our analysis")]
     assert order == sorted(order)
     assert f'<link rel="canonical" href="https://eaiag.example/brief/{first.id}">' in page
     assert '<meta property="og:title" content="SAMPLE story 0 | EAIAG">' in page and 'content="article"' in page
@@ -273,3 +273,25 @@ def test_old_draft_with_cut_off_wording_cannot_be_approved(session):
 ])
 def test_due_is_a_deadline_only_for_something_handed_in(text, expected):
     assert freshness.stated_deadline(text) == expected
+
+
+def test_pictures_respect_the_country_and_keep_to_their_story():
+    library = photos.load()
+    pick = lambda *a, **k: (photos.pick(library, *a, **k) or type("none", (), {"file": None})).file
+    assert pick(["invest"], text="Kenya seeks investors", countries=["Kenya"]) == "nairobi-expressway.jpg"
+    assert pick(["oil"], text="Sahara gas link", countries=["Nigeria", "Niger", "Algeria"]) == "map-sahara-gas-route.jpg"
+    assert pick(["oil"], text="New gas field", countries=["Algeria"]) is None  # no Turkish or American refinery, and no route map
+    assert pick(["farming", "business"], text="Why food could cost more") == "rice-harvest-nigeria.jpg"
+    assert pick(["realestate"], text="Offices in Lagos", countries=["Nigeria"]) is None  # not Johannesburg or London
+
+
+def test_editor_order_leads_and_headlines_are_not_repeated_in_latest(session, tmp_path):
+    briefs = _stories(session, 7)
+    order = [briefs[5], briefs[2], briefs[6], briefs[0], briefs[1], briefs[3], briefs[4]]
+    for n, b in enumerate(order, 1):
+        b.position = n
+    page = _build(session, tmp_path)("index.html")
+    hero = page[page.index("data-hero"):page.index('id="briefings"')]
+    assert [hero.index(b.headline) for b in order[:4]] == sorted(hero.index(b.headline) for b in order[:4])
+    latest = page[page.index('id="latest"'):page.index('class="editorial-field"')]
+    assert not any(b.headline in latest for b in order[:4]) and all(b.headline in latest for b in order[4:])

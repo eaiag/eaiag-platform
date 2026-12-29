@@ -42,6 +42,13 @@ class Photo:
     height: int
     sectors: tuple[str, ...] = field(default=())
     words: tuple[str, ...] = field(default=())  # optional: the picture suits stories that use these words
+    only_words: bool = False  # optional: use it only for stories that use one of its words (a map, for example)
+    country: str = ""  # optional: the place shown; never used for a story about another country
+
+    @property
+    def caption(self) -> str:
+        """What readers see under the picture. EAIAG's own maps and charts are not library photos."""
+        return f"{self.shows}. {self.credit}" if self.licence == "Owned by EAIAG" else f"Library photo: {self.shows}. {self.credit}"
 
 
 def load(register: Path = REGISTER, folder: Path = FOLDER) -> list[Photo]:
@@ -67,7 +74,8 @@ def load(register: Path = REGISTER, folder: Path = FOLDER) -> list[Photo]:
             raise PhotoError(f"Photo {name} is registered twice")
         library.append(Photo(**{f: entry[f] for f in REQUIRED if f not in ("checked", "sectors")},
                              checked=str(entry["checked"]), sectors=tuple(entry["sectors"]),
-                             words=tuple(str(w).lower() for w in entry.get("words") or ())))
+                             words=tuple(str(w).lower() for w in entry.get("words") or ()),
+                             country=str(entry.get("country") or ""), only_words=bool(entry.get("only_words"))))
     known = {p.file for p in library}
     stray = sorted(f.name for f in folder.glob("*") if f.suffix.lower() in SUFFIXES and f.name not in known) if folder.is_dir() else []
     if stray:
@@ -75,11 +83,18 @@ def load(register: Path = REGISTER, folder: Path = FOLDER) -> list[Photo]:
     return library
 
 
-def pick(library: list[Photo], sectors: list[str], used: set[str] = frozenset(), text: str = "") -> Photo | None:
-    """The best unused picture for the story's sectors, or None. Never a picture of an unrelated sector.
+def pick(library: list[Photo], sectors: list[str], used: set[str] = frozenset(), text: str = "",
+         countries: list[str] = ()) -> Photo | None:
+    """The best unused picture for the story, or None. Never a picture of an unrelated sector or the wrong country.
 
-    A picture whose `words` appear in the story comes first, so a refinery story does not get solar panels.
+    A picture of the story's own country comes first, then one whose `words` appear in the story (so a refinery
+    story does not get solar panels), then the closest sector, then one that shows no particular place.
     """
     said = set(re.findall(r"[a-z]+", text.lower()))
-    fits = [p for sector in sectors or [] for p in library if sector in p.sectors and p.file not in used]
-    return next((p for p in fits if said & set(p.words)), fits[0] if fits else None)
+    fits = [p for p in library if p.file not in used and set(p.sectors) & set(sectors or [])
+            and not (p.only_words and not said & set(p.words))
+            and not (p.country and countries and p.country not in countries)]
+    if not fits:
+        return None
+    return max(fits, key=lambda p: (bool(p.country and p.country in countries), bool(said & set(p.words)),
+                                    -min(sectors.index(s) for s in p.sectors if s in sectors), not p.country))
