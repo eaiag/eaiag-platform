@@ -331,3 +331,11 @@ def test_one_edition_shows_one_date_and_the_story_page_keeps_the_source_date(ses
     shown = set(re.findall(r"<small>(?:[^<]*· )?(\d{1,2} [A-Z][a-z]{2})\b", page("index.html"))) | set(re.findall(r'ticker-time">([^<]+)<', page("index.html")))
     assert len(shown) == 1
     assert f"Published by the source on {briefs[5].item.published_at:%d %B %Y}" in page(f"brief/{briefs[5].id}.html")
+
+
+def test_no_advertising_price_on_the_front_page(session, tmp_path):
+    """Owner, 29 Dec 2026: "Also remove the $50 publishing fee"."""
+    _stories(session, 5)
+    page = _build(session, tmp_path)("index.html")
+    advert = page[page.index('id="advertise"'):]
+    assert "Email the commercial desk" in advert and "US$" not in advert
