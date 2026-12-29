@@ -18,19 +18,6 @@ stories:
       title: Cross-border mobile money payment option launched for East African businesses
       url: https://observer.ug/technology/cross-border-mobile-money-payment-option-launched-for-east-african-businesses/
       published: 2026-12-24
-  - headline: "Nigeria keeps January start date for domestic payment data rules"
-    summary: "Nigeria’s central bank has kept 1 January 2027 as the start date for its payment data policy, Business a.m. reported. Banks face a deadline to prepare their local infrastructure."
-    facts: "The central bank and two national technology and payments bodies assessed data centres and cloud providers in Lagos."
-    who_says_what: ""
-    analysis: "A bank may store transaction records locally while its backup service runs overseas. Payment providers should map both locations before promising customers that data stays in Nigeria."
-    notes: "CBN start 1 January 2027. CBN, NITDA and NIBSS reviewed domestic storage and processing capacity in Lagos."
-    sectors: [tech, business]
-    countries: [Nigeria]
-    source:
-      publisher: "Business a.m."
-      title: "CBN maintains January deadline for payment data localisation as banks face readiness test"
-      url: "https://businessamlive.com/cbn-maintains-january-deadline-for-payment-data-localisation-as-banks-face-readiness-test/"
-      published: 2026-12-27
   - headline: Egypt plans 14 investment zones with private operators taking five
     summary: Egypt’s investment minister Mohamed Farid said the government plans 14 investment zones across several governorates. He estimated that the developments could eventually support about 523,000 jobs.
     facts: Public agencies would manage nine zones. Farid attributed around 476,000 potential jobs to the five privately managed sites.
@@ -47,19 +34,6 @@ stories:
       title: Fourteen new investment zones expected to create 523,000 jobs
       url: https://dailynewsegypt.com/2026/12/24/fourteen-new-investment-zones-expected-to-create-523000-jobs/
       published: 2026-12-27
-  - headline: "Ghana’s banks report a smaller share of loans in trouble"
-    summary: "The Bank of Ghana said non-performing loans accounted for 13.1% of lending at the end of October, down from 19.5% a year earlier, according to its December investor bulletin."
-    facts: "Loans grew 36.7% over the year while deposits rose 22.5%."
-    who_says_what: ""
-    analysis: "The ratio can fall as banks expand lending. Suppliers assessing a customer’s access to credit should also look at how much overdue debt banks have recovered."
-    notes: "Bank of Ghana December bulletin. October NPL share 13.1% versus 19.5% year earlier. Loans up 36.7%, deposits up 22.5%."
-    sectors: [business]
-    countries: [Ghana]
-    source:
-      publisher: "JoyNews"
-      title: "Banks stronger as bad loans fall to 13.1%"
-      url: "https://www.myjoyonline.com/banks-stronger-as-bad-loans-fall-to-13-1-bog-investor-bulletin-report/"
-      published: 2026-12-28
   - headline: Diamond slump deepens October decline in South African mining
     summary: South African mines produced 7.3% less in October 2026 than a year earlier, Bizcommunity reported. Diamond production recorded the steepest decline, falling 74.5% over the same period.
     facts: Copper output fell 29.7% and gold production dropped 13.0%.
@@ -74,32 +48,6 @@ stories:
       publisher: Bizcommunity
       title: South African mining’s struggles continue as production drops 7.3%
       url: https://www.bizcommunity.com/article/south-african-minings-struggles-continue-as-production-drops-73-637281a
-      published: 2026-12-28
-  - headline: "Eskom reports lower diesel spending as more generators stay available"
-    summary: "South Africa’s Eskom said it spent 66.42% less on diesel in the financial year to date than in the same period last year, as its generating fleet became more reliable."
-    facts: "The utility reported that 67.90% of generating capacity was available on average over the period, its best result in six years."
-    who_says_what: ""
-    analysis: "Factories budgeting for backup fuel need local outage records too. More generation nationally cannot prevent every interruption on a distribution line."
-    notes: "Eskom fiscal year to date diesel expenditure down 66.42% year on year. Energy availability factor 67.90%, six-year high."
-    sectors: [energy]
-    countries: [South Africa]
-    source:
-      publisher: "Eskom"
-      title: "Eskom sustains stable energy security during the festive-season as EAF reaches six-year high of 67.90%, diesel expenditure falls 66.42% and customers affected by load reduction decline 94%"
-      url: "https://www.eskom.co.za/eskom-sustains-stable-energy-security-during-the-festive-season-as-eaf-reaches-six-year-high-of-67-90-diesel-expenditure-falls-66-42-and-customers-affected-by-load-reduction-decline-94/"
-      published: 2026-12-24
-  - headline: "China sets lower provisional import duties on 936 products"
-    summary: "China’s 2027 tariff schedule gives 936 products provisional import rates below its standard most-favoured-nation duties from 1 January, according to a review by China Briefing."
-    facts: "Selected minerals and medical products qualify. Some other goods lose earlier reductions."
-    who_says_what: ""
-    analysis: "An African exporter quoting a Chinese buyer should compare the product code against any preferential rate already available for its country of origin."
-    notes: "2027 schedule effective 1 January. 936 lines below MFN. Selected minerals and medical goods included. Some prior relief withdrawn."
-    sectors: [business, minerals]
-    countries: []
-    source:
-      publisher: "China Briefing"
-      title: "China 2027 Tariff Adjustments and What They Mean for Importers"
-      url: "https://www.china-briefing.com/news/china-adjusts-2027-tariff-schedule-to-support-tech-healthcare-and-industrial-modernisation/"
       published: 2026-12-28
   - headline: Zimbabwe councils approach deadline for owners of unapproved buildings
     summary: Owners of unapproved homes and commercial premises in Zimbabwe face a 31 December deadline to regularise their buildings with local councils, according to a report by NewsDay.
@@ -131,19 +79,6 @@ stories:
       title: National parks collect Sh323.53 billion in five months as tourist numbers soar
       url: https://www.thecitizen.co.tz/tanzania/news/national/national-parks-collect-sh323-53-billion-in-five-months-as-tourist-numbers-soar-11260232
       published: 2026-12-24
-  - headline: "Kenya Railways targets December finish for Nairobi stadium line"
-    summary: "Kenya Railways managing director Philip Mainga said he expected the rail link between central Nairobi and Talanta Stadium to be complete by 30 December, ahead of a January football fixture."
-    facts: "Nyayo station has a separate completion target of March 2027. The route also serves Kibera."
-    who_says_what: ""
-    analysis: "Event organisers can plan shuttle connections around the available stops. A construction target alone gives them no guarantee of a match-day timetable."
-    notes: "Mainga target 30 December. January match. Kibera on line. Nyayo expected March 2027."
-    sectors: [transport, sports]
-    countries: [Kenya]
-    source:
-      publisher: "Fica News"
-      title: "Kenya Railways expects Chinese-built Talanta rail line ready by 30 December"
-      url: "https://ficanews.com/a/kenya-railways-expects-chinese-built-talanta-rail-line-ready-by-30-december"
-      published: 2026-12-28
   - headline: Museveni links possible increase in parish loans to repayments
     summary: Ugandan President Yoweri Museveni said the government could consider increasing Parish Development Model loans from Shs1 million to Shs4 million if borrowers repay their existing loans reliably.
     facts: Museveni said each parish had received Shs400 million so far.
@@ -191,19 +126,6 @@ stories:
       title: Gov. Peter Mbah says Enugu Air targets US, China routes by Q1 2027
       url: https://nairametrics.com/2026/12/24/gov-peter-mbah-says-enugu-air-targets-us-china-routes-by-q1-2027/
       published: 2026-12-24
-  - headline: "Japan shipped more hybrid cars to Morocco in November"
-    summary: "Japanese exports of new non-plug-in hybrid cars to Morocco rose from 350 in October to 593 in November, according to Japanese finance ministry figures reported by Bladi.net."
-    facts: "Japan recorded no shipments in this category to Morocco in September."
-    who_says_what: ""
-    analysis: "For parts distributors, the mix of models entering the country matters more than a single month’s jump. Shipments can arrive well before dealers sell the cars."
-    notes: "Japan ministry data on new hybrids excluding plug-ins. September zero, October 350, November 593."
-    sectors: [transport, business]
-    countries: [Morocco]
-    source:
-      publisher: "Bladi.net"
-      title: "Morocco becomes Japan’s top African market for non-plug-in hybrid cars"
-      url: "https://en.bladi.net/morocco-becomes-japan-top-african-market-non-plug%2C125829.html"
-      published: 2026-12-27
   - headline: Egypt and Bahrain seek to double trade as ministers meet
     summary: Egyptian Prime Minister Mostafa Madbouly said Egypt and Bahrain want to double trade between the two countries after exchanging goods and services worth about $315 million in 2025.
     facts: Madbouly highlighted renewable energy and electric vehicle manufacturing as areas where Egypt wants Bahraini investment.
@@ -220,20 +142,6 @@ stories:
       title: Egypt, Bahrain seek to double bilateral trade, expand investment partnerships
       url: https://dailynewsegypt.com/2026/12/27/egypt-bahrain-seek-to-double-bilateral-trade-expand-investment-partnerships/
       published: 2026-12-27
-  - headline: "Ontario lithium study puts contingency costs in the spotlight"
-    summary: "Rock Tech Lithium has completed a feasibility study for its proposed Red Rock converter in Ontario. Including a reserve for unexpected costs, the company estimates construction will require CAD 626 million."
-    facts: "The estimate includes CAD 30 million in contingency. The design would produce about 33,800 tonnes of lithium sulfate monohydrate annually."
-    who_says_what: "Chief executive Mirco Wojnarowicz said financing and a final investment decision were still ahead."
-    analysis: "African mineral processors comparing plant proposals can use this study to test the numbers. Ask whether each estimate includes contingency and whether operating costs include the mineral feedstock."
-    notes: "Rock Tech completed Red Rock lithium converter feasibility study in Ontario. CAD 626 million including CAD 30 million contingency. Design for about 33,800 tonnes lithium sulfate monohydrate annually. Operating estimate excludes feedstock. CEO Mirco Wojnarowicz says financing and final investment decision pending."
-    sectors: [minerals, manufacturing]
-    countries: []
-    stage: financing
-    source:
-      publisher: "Rock Tech Lithium via PR Newswire"
-      title: "Rock Tech Lithium finalized Ontario's First Lithium Converter DFS: CAD 596 Million Confirmed to Build, Under US$1,900 per Tonne to Run (excluding Feedstock)"
-      url: "https://www.prnewswire.com/news-releases/rock-tech-lithium-finalized-ontarios-first-lithium-converter-dfs-cad-596-million-confirmed-to-build-under-us1-900-per-tonne-to-run-excluding-feedstock-302975217.html"
-      published: 2026-12-28
   - headline: Openserve revenue growth accelerates after years of fixed-line decline
     summary: Telkom’s South African fixed-line division Openserve reported revenue growth of 4.2% in the six months to September 2026, after a long decline in traditional telephone and copper broadband services.
     facts: Revenue rose 2.3% in the financial year to March 2026, its first annual gain in nine financial years.
@@ -342,19 +250,6 @@ stories:
       title: 'Xinhua Headlines: China increasingly attractive to young Africans seeking study, career opportunities'
       url: https://english.news.cn/20261227/2eb547c4618142c19b25115a374d5b56/c.html
       published: 2026-12-27
-  - headline: "Zimbabwe club president calls for larger football sponsorship deal"
-    summary: "Scottland president Scott Sakupwanya said Zimbabwe’s top football league should attract between US$15 million and US$20 million a year in sponsorship as clubs increase spending."
-    facts: "Sakupwanya put his own club’s spending this season at around US$4 million."
-    who_says_what: ""
-    analysis: "The proposal gives sponsors a starting point for negotiations. Broadcasters’ audience figures and the rights on offer would help buyers judge the price."
-    notes: "Sakupwanya seeks US$15 million to US$20 million yearly. Scottland season spending around US$4 million by his account. Proposal only."
-    sectors: [sports, business]
-    countries: [Zimbabwe]
-    source:
-      publisher: "The Herald"
-      title: "Scott pushes for US$20m PSL sponsorship a year"
-      url: "https://www.heraldonline.co.zw/scott-pushes-for-us20m-psl-sponsorship-a-year/"
-      published: 2026-12-27
   - headline: Saudi Arabia signs development agreement for new Abha airport
     summary: Saudi Arabia has signed a 30-year agreement to develop Abha International Airport, with plans to accommodate more than 13 million passengers annually once all phases are complete, Arab News reported.
     facts: The project targets capacity for more than 7 million passengers a year by 2030.
@@ -384,45 +279,6 @@ stories:
       title: Saudi hotel spending jumps 12.5% as winter tourism gains momentum
       url: https://www.arabnews.com/finance/saudi-hotel-spending-jumps-125-as-winter-tourism-gains-momentum-3017511
       published: 2026-12-25
-  - headline: "European buyers sign fewer megawatts under long-term power contracts"
-    summary: "European electricity buyers signed power purchase agreements covering 715 megawatts in November, down 46% from October, according to Our New Energy’s monthly review of the market."
-    facts: "Spain accounted for 242 megawatts and Romania for 230. Corporate buyers took 74% of the total volume."
-    who_says_what: ""
-    analysis: "African power developers pitching to multinational companies can ask which subsidiaries have authority to sign a long-term supply contract and who guarantees payment."
-    notes: "Our New Energy November PPAs 715 MW, down 46% month on month. Spain 242 MW, Romania 230 MW. Corporate share 74%."
-    sectors: [energy, business]
-    countries: []
-    source:
-      publisher: "Energía Estratégica"
-      title: "Europe signed 715 MW in PPAs in November, 46% less than in October: Which energy companies and offtakers closed deals?"
-      url: "https://www.energiaestrategica.com/en/notes/europa-firma-715-mw-en-ppas-en-noviembre-un-46-menos-que-en-octubre-que-energeticas-y-offtakers-cerraron-acuerdos"
-      published: 2026-12-28
-  - headline: "Dollar approaches its strongest annual performance since 2022 as demand holds"
-    summary: "The US dollar was on course for its strongest year since 2022 against major currencies, Reuters reported on Tuesday. The currency remained close to its highest level in 21 months."
-    facts: "The yen had fallen on Monday to its weakest level since July."
-    who_says_what: "SMBC strategist Hirofumi Suzuki said the Federal Reserve’s policy stance helped the dollar gain against the yen."
-    analysis: "A broad dollar move can look different on an individual balance sheet. An exporter paid in dollars may also owe dollars for equipment. Matching receipts and bills by date reveals the remaining exposure."
-    notes: "Reuters Tuesday 29 December. Dollar near 21 month high against major currencies, on track for best year since 2022. Yen on Monday weakest since July. Hirofumi Suzuki at SMBC linked dollar strength against yen to US monetary policy."
-    sectors: [business]
-    countries: []
-    source:
-      publisher: "Reuters"
-      title: "Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers"
-      url: "https://www.reuters.com/world/africa/dollar-stands-strong-strikes-cuba-lift-safe-haven-demand-yen-lingers-2026-12-29/"
-      published: 2026-12-29
-  - headline: "Oil outlook for 2027 hinges on shipping through Hormuz"
-    summary: "Vanda Insights founder Vandana Hari expects pressure on oil buyers to persist if tensions over Iran continue through much of 2027. Her outlook depends on how reliably crude can pass through the Strait of Hormuz."
-    facts: "The report describes refiners giving greater weight to the security of deliveries when choosing supplies."
-    who_says_what: "Hari said the outlook would be lower if shipments stayed close to prewar levels."
-    analysis: "A haulage firm bidding for a long contract has a timing problem. Fuel costs can change before the next freight rate review. The interval between reviews determines how long the operator absorbs any increase."
-    notes: "OilPrice.com reports Vandana Hari of Vanda Insights on 2027 Iran stalemate and Hormuz shipping risk. Refiners prioritise supply security. Her forecast is lower with flows sustained near prewar volumes."
-    sectors: [oil, energy, transport]
-    countries: []
-    source:
-      publisher: "OilPrice.com via Investing.com"
-      title: "$80 Oil Could Be the New Normal in 2027"
-      url: "https://www.investing.com/analysis/80-oil-could-be-the-new-normal-in-2027-200694335"
-      published: 2026-12-28
   - headline: Aircraft parts and chip machinery lift Japanese factory output
     summary: Japan’s industrial production rose 0.2% in November from October, the economy ministry reported. Higher output of aircraft parts and machinery for making semiconductors helped lift the overall figure.
     facts: Production was 4.8% higher than a year earlier.
@@ -451,16 +307,3 @@ stories:
       title: Boxing Day shopper numbers down almost 10% in UK compared with 2025
       url: https://www.theguardian.com/business/2026/dec/27/fewer-shoppers-uk-high-streets-boxing-day-budgets-weather
       published: 2026-12-27
-  - headline: "European Union closes recovery fund with final payments to three countries"
-    summary: "The European Union paid more than €33 billion to Italy, Romania and Slovakia in the final round of its pandemic recovery facility. The transfers bring total payments to about €567.6 billion."
-    facts: "Italy received €28.4 billion in the last round, bringing its cumulative receipts to €194.4 billion."
-    who_says_what: "European Commission executive vice president Raffaele Fitto said Italy had received its entire allocation."
-    analysis: "For African suppliers working with European contractors, the relevant question is whether an order belongs to a funded project or a follow-on phase. The final transfer to a government says little about an individual invoice."
-    notes: "Eunews 28 December. Final recovery transfers to Italy, Romania and Slovakia above €33 billion. Total about €567.6 billion. Italy €28.4 billion final and €194.4 billion total. Fitto said full Italian allocation received."
-    sectors: [business, invest]
-    countries: []
-    source:
-      publisher: "Eunews"
-      title: "NRRP: EU disburses final instalment of €28.4 billion for Italy"
-      url: "https://www.eunews.it/en/2026/12/28/the-nrrp-programme-comes-to-an-end-italy-receives-the-final-e28-4-billion-instalment/"
-      published: 2026-12-28
