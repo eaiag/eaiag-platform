@@ -402,7 +402,7 @@
 .hero-grid.no-photo h2.hero-h {max-width:18ch}
 .for-africa b {color:var(--ink);font-weight:600}
 .hero-photo-wrap .photo-credit {max-width:calc(100% - 24px)}
-.ticker-items a, .mini-list a, .next-story, .editors-pick {display:block;text-align:left}
+.ticker-items a, .next-story, .editors-pick {display:block;text-align:left}
 .next-story {display:grid}
 .feature-split.no-photo {grid-template-columns:minmax(0,1fr)}
 .feature-desk.wide, .vertical-story.wide {grid-column:1/-1;padding-inline:0;border-left:0}
@@ -466,3 +466,6 @@ html:not(.js) :is(.audio-briefing-section,.hero-arrow,.hero-controls,.search-tri
 /* Hidden upwards, not sideways, so right-to-left pages do not scroll */
 .v2 .skip-link {left:16px;transform:translateY(-200%)}
 .v2 .skip-link:focus {transform:none}
+/* A big edition: headlines after the picture stories, in the same style as the technology list */
+.more-list {padding-top:28px;row-gap:26px}
+.more-list a:nth-child(3n) {border-right:0;padding-right:0}

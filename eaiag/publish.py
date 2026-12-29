@@ -36,11 +36,13 @@ EDITION_KINDS = {
 }
 NEWSLETTER_KINDS = ("tue", "fri")
 TARGET_BRIEFS = (5, 8)
-HOME_STORIES = 20
+HOME_STORIES = 60     # every story of a big edition has a place on the front page
 LEAD_STORIES = 4      # the changing lead and the top stories beside it
 LATEST_STORIES = 5
 BRIEFINGS = 3
 HOME_DEALS = 8
+DESK_PICTURES = 14    # full rows of picture stories (the first is double width); the rest follow as headlines
+BIG_DAY = 16          # from this many stories, no story appears in two news sections
 RELATED_STORIES = 3
 # The desks on the front page (Manus V2 design) and the EAIAG sectors each one covers.
 DESKS = {
@@ -232,8 +234,16 @@ def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Ph
 
     is_research = [b for b in front if b.item and b.item.source and b.item.source.family == "research"]
     tech = [b for b in front if "tech" in b.sectors and b not in is_research]
-    in_desk = {b.id for b in tech[:4] + is_research[:3]}
-    desk_list = [b for b in more if b.id not in in_desk] or more or front
+    if len(front) >= BIG_DAY:  # enough stories for every section, so each one appears once
+        placed = {b.id for b in leads + more[:1]}  # more[0] is "Also today" beside the lead stories
+        is_research = [b for b in is_research if b.id not in placed]
+        tech = [b for b in tech if b.id not in placed]
+        placed |= {b.id for b in tech[:4] + is_research[:3]}
+        latest = [b for b in latest if b.id not in placed][:LATEST_STORIES]
+        placed |= {b.id for b in latest}
+    else:
+        placed = {b.id for b in tech[:4] + is_research[:3]}
+    desk_list = [b for b in more if b.id not in placed] or more or front
     shown = {k for b in desk_list for k in desks_of(b)}
     filled = lambda get: sorted({v for b in deals for v in get(b)})
     return {
@@ -244,7 +254,8 @@ def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Ph
                          ("sector", "All sectors", [(k, taxonomy.sector_label(k)) for k in filled(lambda b: b.sectors)]),
                          ("stage", "All stages", [(k, taxonomy.STAGE_LABELS.get(k, k)) for k in filled(lambda b: [b.stage] if b.stage else [])])],
         "desks": [(k, label) for k, (label, _) in DESKS.items() if k in shown],
-        "desk_stories": [(b, p, " ".join(desks_of(b)) or "other") for b, p in with_photo(desk_list)],
+        "desk_stories": [(b, p, " ".join(desks_of(b)) or "other") for b, p in with_photo(desk_list[:DESK_PICTURES])],
+        "desk_more": [(b, " ".join(desks_of(b)) or "other") for b in desk_list[DESK_PICTURES:]],
     }
 
 

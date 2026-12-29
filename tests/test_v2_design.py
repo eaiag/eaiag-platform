@@ -295,3 +295,27 @@ def test_editor_order_leads_and_headlines_are_not_repeated_in_latest(session, tm
     assert [hero.index(b.headline) for b in order[:4]] == sorted(hero.index(b.headline) for b in order[:4])
     latest = page[page.index('id="latest"'):page.index('class="editorial-field"')]
     assert not any(b.headline in latest for b in order[:4]) and all(b.headline in latest for b in order[4:])
+
+
+def test_a_big_edition_shows_every_story_once_in_the_news_sections(session, tmp_path):
+    briefs = _stories(session, 40)
+    for n, b in enumerate(briefs, 1):
+        b.position = n
+    page = _build(session, tmp_path)("index.html")
+    hero = page[page.index("data-hero"):page.index('id="briefings"')]
+    news = page[page.index('id="latest"'):page.index('id="advertise"')]
+    if 'id="deals"' in news:  # the Deal Window is an index of opportunities, not a news section
+        news = news[:news.index('id="deals"')] + news[news.index('id="desks"'):]
+    for b in briefs:
+        link = f'href="/brief/{b.id}.html"'
+        assert (link in hero) != (link in news), b.headline
+        assert news.count(f">{b.headline}<") <= 1
+
+
+def test_launch_pictures_match_their_stories():
+    library = photos.load()
+    pick = lambda *a, **k: photos.pick(library, *a, **k).file
+    assert pick(["business", "invest"], text="European Union closes recovery fund") == "eu-flags-strasbourg.jpg"
+    assert pick(["business"], text="Dollar approaches its strongest year") == "dollar-notes.jpg"
+    assert pick(["farming"], text="Uganda's cassava starch factory", countries=["Uganda"]) == "cassava-roots.jpg"
+    assert pick(["energy"], text="Eskom reports", countries=["South Africa"]) == "power-lines-south-africa.jpg"

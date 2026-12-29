@@ -40,6 +40,8 @@ photos:
     width: 1360
     height: 823
     sectors: [business, invest, realestate]
+    words: [johannesburg, south, african]
+    only_words: true
 
 # Pexels pictures (checked 29 December 2026; photographer and description taken from each photo's own Pexels page).
   - file: refinery-night.jpg
@@ -205,7 +207,7 @@ photos:
     width: 1360
     height: 1020
     sectors: [invest, business]
-    words: [stocks, shares, bonds, markets, eurobond, dollar, currency]
+    words: [stocks, shares, bonds, markets, eurobond, currency]
   - file: rainforest-mist.jpg
     alt: "Mist over a rainforest canopy"
     shows: "mist over a rainforest"
@@ -251,4 +253,414 @@ photos:
     height: 1400
     sectors: [oil, energy]
     words: [sahara, saharan]
+    only_words: true
+  # Launch edition, 29 December 2026: photographers confirmed on each picture's own Pexels page.
+  - file: cassava-roots.jpg
+    alt: "A pile of harvested cassava roots"
+    shows: "harvested cassava roots"
+    credit: "Photo by Daniel Dan on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/7543161/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [farming]
+    words: [cassava]
+    only_words: true
+  - file: payment-terminal.jpg
+    alt: "A hand entering a sale on a payment terminal"
+    shows: "a payment terminal"
+    credit: "Photo by Hook Tell on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/3570239/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [tech, business]
+    words: [payment, payments, card, cards]
+    only_words: true
+  - file: phone-payment.jpg
+    alt: "A phone held over a payment terminal"
+    shows: "a contactless phone payment"
+    credit: "Photo by Anna Shvets on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/4226270/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [tech, business]
+    words: [wallet, wallets, merchants]
+    only_words: true
+  - file: telecom-tower.jpg
+    alt: "A telecoms tower seen from below against the sky"
+    shows: "a telecoms tower"
+    credit: "Photo by Edouard Matte on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/7862565/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [tech]
+    words: [spectrum, mtn, telecom, telecoms, tower, towers]
+    only_words: true
+  - file: accra-city.jpg
+    country: Ghana
+    alt: "Office buildings and streets in Accra"
+    shows: "Accra, Ghana"
+    credit: "Photo by Prince Enos on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/31782030/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [business, invest, realestate]
+    words: [ghana, ghanaian, accra]
+    only_words: true
+  - file: xiamen-port.jpg
+    country: China
+    alt: "Yellow cranes over stacked containers at a port"
+    shows: "the port of Xiamen, China"
+    credit: "Photo by toter yau on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/yellow-cargo-cranes-and-containers-at-an-ocean-port-17737858/
+    checked: '2026-12-29'
+    width: 1360
+    height: 765
+    sectors: [business, transport, manufacturing]
+    words: [china, chinese]
+    only_words: true
+  - file: nairobi-skyline.jpg
+    country: Kenya
+    alt: "Tall buildings in central Nairobi seen from above"
+    shows: "Nairobi, Kenya"
+    credit: "Photo by Ken Mwaura on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/skyline-view-of-nairobi-cityscape-at-daytime-29069344/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [transport, business, realestate, sports]
+    words: [nairobi]
+    only_words: true
+  - file: soybeans.jpg
+    alt: "Soybeans seen close up"
+    shows: "soybeans"
+    credit: "Photo by Somesh Singh on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/36063252/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1744
+    sectors: [farming]
+    words: [soy, soybean, soybeans, grain, grains, agri]
+    only_words: true
+  - file: microchip-board.jpg
+    alt: "A microchip on a blue circuit board"
+    shows: "a microchip on a circuit board"
+    credit: "Photo by Ivan Chumak on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-of-microchip-on-circuit-board-40342988/
+    checked: '2026-12-29'
+    width: 1360
+    height: 764
+    sectors: [tech]
+    words: [chip, chips, semiconductor, semiconductors]
+    only_words: true
+  - file: memory-modules.jpg
+    alt: "Computer memory modules laid out on a wooden surface"
+    shows: "computer memory modules"
+    credit: "Photo by Andrey Matveev on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/top-view-of-a-variety-of-ram-sticks-23941163/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [tech]
+    words: [memory]
+    only_words: true
+  - file: power-lines-south-africa.jpg
+    country: South Africa
+    alt: "A power line in front of the setting sun"
+    shows: "power lines in South Africa"
+    credit: "Photo by Thomas Chauke on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/vibrant-sunset-behind-electric-power-lines-32546960/
+    checked: '2026-12-29'
+    width: 1360
+    height: 758
+    sectors: [energy]
+    words: [eskom, electricity, power]
+    only_words: true
+  - file: cotton-boll.jpg
+    alt: "A ripe cotton boll on the plant"
+    shows: "cotton ready for harvest"
+    credit: "Photo by Marcelo Solis on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/4264828/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [farming, manufacturing]
+    words: [cotton]
+    only_words: true
+  - file: casablanca-street.jpg
+    country: Morocco
+    alt: "A man walking past tall buildings in Casablanca"
+    shows: "a street in Casablanca, Morocco"
+    credit: "Photo by Othmane Ettalbi on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/30478496/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1813
+    sectors: [transport, business]
+    words: [morocco, moroccan, casablanca]
+    only_words: true
+  - file: dollar-notes.jpg
+    alt: "US dollar notes seen close up"
+    shows: "US dollar notes"
+    credit: "Photo by dumitru bumbu on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/30795043/
+    checked: '2026-12-29'
+    width: 1360
+    height: 2048
+    sectors: [business]
+    words: [dollar, dollars]
+    only_words: true
+  - file: oil-tanker.jpg
+    alt: "An oil tanker at sea seen from above"
+    shows: "an oil tanker off Vado Ligure, Italy"
+    credit: "Photo by DeLuca G on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/27275198/
+    checked: '2026-12-29'
+    width: 1360
+    height: 765
+    sectors: [oil, transport]
+    words: [hormuz, tanker, tankers, shipping]
+    only_words: true
+  - file: eu-flags-strasbourg.jpg
+    alt: "European flags outside a glass building"
+    shows: "European flags in Strasbourg, France"
+    credit: "Photo by Tim Diercks on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/39049420/
+    checked: '2026-12-29'
+    width: 1360
+    height: 908
+    sectors: [business, invest]
+    words: [union, eu]
+    only_words: true
+  - file: kampala-shop.jpg
+    alt: "A shopkeeper in his shop"
+    shows: "a small shop, by a photographer based in Kampala, Uganda"
+    credit: "Photo by Kalz Michael on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/small-shop-interior-with-local-shopkeeper-30848031/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1813
+    sectors: [business, farming]
+    words: [parish, loans, traders, shops]
+    only_words: true
+  - file: cairo-nile.jpg
+    country: Egypt
+    alt: "Cairo's buildings and a bridge along the Nile"
+    shows: "the Nile in Cairo, Egypt"
+    credit: "Photo by Ahmed Aziz on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/a-buildings-and-bridge-near-the-nile-river-12607744/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [invest, business, manufacturing]
+    words: [egypt, egyptian, cairo]
+    only_words: true
+  - file: manama-tower.jpg
+    alt: "The twisted United Tower beside the water in Manama"
+    shows: "the United Tower in Manama, Bahrain"
+    credit: "Photo by Satheesh Cholakkal on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/the-united-tower-in-manama-bahrain-6658661/
+    checked: '2026-12-29'
+    width: 1360
+    height: 910
+    sectors: [business, invest]
+    words: [bahrain, bahraini, manama]
+    only_words: true
+  - file: diamonds.jpg
+    alt: "Three cut diamonds on charcoal"
+    shows: "cut diamonds"
+    credit: "Photo by Karen Laårk Boshoff on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/diamonds-on-charcoal-in-close-up-8395024/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [minerals]
+    words: [diamond, diamonds]
+    only_words: true
+  - file: harare-building.jpg
+    country: Zimbabwe
+    alt: "A tall building on a street in central Harare at dusk"
+    shows: "central Harare, Zimbabwe"
+    credit: "Photo by Noah Denhe on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/13408426/
+    checked: '2026-12-29'
+    width: 1360
+    height: 2040
+    sectors: [realestate]
+    words: [zimbabwe, harare]
+    only_words: true
+  - file: zebras-serengeti.jpg
+    country: Tanzania
+    alt: "Zebras in long golden grass"
+    shows: "zebras in Serengeti National Park, Tanzania"
+    credit: "Photo by Alex Levis on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/zebras-on-savannah-15341662/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [tourism, environment]
+    words: [tanzania, tanzanian, serengeti]
+    only_words: true
+  - file: coffee-picking.jpg
+    alt: "A hand picking red coffee cherries from a branch"
+    shows: "coffee cherries being picked"
+    credit: "Photo by Og Mpango on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/unrecognizable-black-farmer-picking-cherries-from-tree-4090605/
+    checked: '2026-12-29'
+    width: 1360
+    height: 2040
+    sectors: [farming]
+    words: [coffee, crops]
+    only_words: true
+  - file: aircraft-overhead.jpg
+    alt: "A passenger aircraft seen from directly below"
+    shows: "a passenger aircraft"
+    credit: "Photo by Hilmi Işılak on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/bottom-view-of-a-plane-10817792/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1700
+    sectors: [transport, tourism]
+    words: [flights, airline, airlines, air]
+    only_words: true
+  - file: fibre-optic-cables.jpg
+    alt: "Fibre optic cables plugged into a rack"
+    shows: "fibre optic cables"
+    credit: "Photo by Brett Sayles on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/2420212/
+    checked: '2026-12-29'
+    width: 1360
+    height: 905
+    sectors: [tech]
+    words: [openserve, fibre, broadband, internet, line]
+    only_words: true
+  - file: kigali-hills.jpg
+    country: Rwanda
+    alt: "Kigali's rooftops and green hills under a bright sky"
+    shows: "Kigali, Rwanda"
+    credit: "Photo by Faustin NKURUNZIZA on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/scenic-view-of-kigali-city-rooftops-in-rwanda-31464449/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [education, tech, business, realestate]
+    words: [rwanda, rwandan, kigali]
+    only_words: true
+  - file: cape-town.jpg
+    country: South Africa
+    alt: "Cape Town and Table Mountain seen from the air"
+    shows: "Cape Town, South Africa"
+    credit: "Photo by Brendan Rühli on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-cape-town-with-iconic-table-mountain-37833044/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [tech, tourism]
+    words: [south, cape]
+    only_words: true
+  - file: mombasa-waterfront.jpg
+    country: Kenya
+    alt: "Buildings and trees along the water in Mombasa"
+    shows: "the waterfront in Mombasa, Kenya"
+    credit: "Photo by Twilight Kenya on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/buildings-near-body-of-water-13418220/
+    checked: '2026-12-29'
+    width: 1360
+    height: 921
+    sectors: [health, transport, tourism]
+    words: [mombasa]
+    only_words: true
+  - file: shanghai-skyline.jpg
+    country: China
+    alt: "Shanghai's Oriental Pearl Tower and riverside towers"
+    shows: "Shanghai, China"
+    credit: "Photo by Neil Ni on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/shanghai-pudong-skyline-featuring-oriental-pearl-tower-31772145/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [education]
+    words: [china, chinese]
+    only_words: true
+  - file: airport-terminal.jpg
+    alt: "An airport hallway looking out on parked aircraft"
+    shows: "an airport terminal"
+    credit: "Photo by Mingyang LIU on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/modern-airport-terminal-with-tarmac-view-33598033/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [transport, tourism]
+    words: [airport, airports]
+    only_words: true
+  - file: riyadh-skyline.jpg
+    alt: "Riyadh's towers and cranes at dusk"
+    shows: "Riyadh, Saudi Arabia"
+    credit: "Photo by Tayssir Kadamany on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/riyadh-cityscape-with-modern-skyscrapers-at-dusk-38096888/
+    checked: '2026-12-29'
+    width: 1360
+    height: 793
+    sectors: [tourism, business, realestate]
+    words: [saudi, riyadh]
+    only_words: true
+  - file: robot-arms.jpg
+    alt: "Yellow robot arms beside a conveyor"
+    shows: "industrial robot arms"
+    credit: "Photo by Ludovic Delot on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/robots-are-working-in-a-factory-with-a-machine-18471441/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [manufacturing]
+    words: [machinery, robot, robots, factory]
+    only_words: true
+  - file: regent-street-london.jpg
+    country: United Kingdom
+    alt: "People walking along the curve of Regent Street"
+    shows: "Regent Street, London"
+    credit: "Photo by Peter Spencer on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/photo-of-people-walking-in-the-street-813362/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [business]
+    words: [footfall, shoppers, retail]
     only_words: true
