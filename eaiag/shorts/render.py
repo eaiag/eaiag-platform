@@ -412,8 +412,8 @@ def post_text(plan: ShortPlan, channel: str, site_url: str, voiced: bool = False
     link = brief_link(site_url, lead.id, channel, f"short-{plan.key}")
     label = "Reported. Summary by EAIAG. Read the full story on eaiag.com." + (" Read by a computer voice." if voiced else "")
     if channel == "x":  # 280 characters: headline, link and label only
-        short = lead.headline if len(lead.headline) <= 150 else lead.headline[:147] + "…"
-        return f"{short}\n{link}\nReported. Full story on EAIAG.\n{' '.join(tags[:3])}"
+        short = lead.headline if len(lead.headline) <= 136 else lead.headline[:133] + "…"
+        return f"{SERIES}: {short}\n{link}\nReported. Full story on EAIAG.\n{' '.join(tags[:3])}"
     parts = [f"{SERIES}: {body}", f"Read more: {link}",
              f"Free newsletter, Tuesdays and Fridays: {site_url.rstrip('/')}/newsletter"]
     parts += [label, " ".join(tags)]
