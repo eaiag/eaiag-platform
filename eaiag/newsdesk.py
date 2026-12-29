@@ -23,7 +23,7 @@ from .db import audit
 from .models import Brief, Item, Source
 
 FILE_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}\.yaml$")
-MAX_BYTES, MAX_STORIES = 200_000, 20
+MAX_BYTES, MAX_STORIES = 200_000, 40
 TEXTS = {"headline": 160, "summary": 700, "facts": 1500, "who_says_what": 1200, "analysis": 1500, "notes": 6000}
 KNOWN = {*TEXTS, "sectors", "countries", "stage", "deadline", "deadline_note", "source", "more_sources"}
 AUTHOR = "ChatGPT"

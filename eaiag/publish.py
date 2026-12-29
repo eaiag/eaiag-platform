@@ -35,7 +35,7 @@ EDITION_KINDS = {
     "day": "World business news for Africa",
 }
 NEWSLETTER_KINDS = ("tue", "fri")
-TARGET_BRIEFS = (5, 8)
+TARGET_BRIEFS = (5, 40)  # everything the owner approves goes out, up to 40 (owner, 29 Dec 2026)
 HOME_STORIES = 60     # every story of a big edition has a place on the front page
 LEAD_STORIES = 4      # the changing lead and the top stories beside it
 LATEST_STORIES = 5

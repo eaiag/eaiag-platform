@@ -47,4 +47,4 @@ Put text that contains a colon inside double quotes.
 - Clients and advertisers get no favourable coverage. Say so in the story if one is involved.
 - Pictures are chosen by the website from the licensed library. Ask Claude to add one.
 
-At most eight stories go out each morning. The rest stay approved for the next day, while they are fresh.
+Put the whole edition in one file, up to 40 stories, in front-page order. Every story the owner approves goes out together.
