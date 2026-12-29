@@ -53,7 +53,7 @@ def test_install_button_never_leaves_the_reader_with_nothing(session, tmp_path):
 
 def test_every_page_and_story_can_be_shared(session, tmp_path):
     """Owner, 29 Dec 2026: "The website does not have a share option"."""
-    from tests.test_v2_design import _stories
+    from test_v2_design import _stories
     from eaiag.publish import build_site
     b = _stories(session, 1)[0]
     build_site(session, tmp_path, "https://eaiag.example")

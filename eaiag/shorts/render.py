@@ -362,10 +362,10 @@ class Painter:
 
 
 def scene_photos(plan: ShortPlan) -> list[photos.Photo | None]:
-    """One registered photo per story, matched by its main sector and never used twice; None means the map."""
+    """One registered photo per story, matched as on the website (country, headline words, sector) and never used twice; None means the map."""
     library, used, chosen = photos.load(), set(), []
     for brief in plan.briefs:
-        photo = photos.pick(library, (brief.sectors or [])[:1], used)
+        photo = photos.pick(library, brief.sectors or [], used, brief.headline, brief.countries or [])
         if photo:
             used.add(photo.file)
         chosen.append(photo)
