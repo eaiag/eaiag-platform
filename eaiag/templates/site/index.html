@@ -7,7 +7,7 @@
 <section class="hero-wrap" aria-label="Featured stories" data-hero>
  {% set photos = leads|selectattr(1)|list %}<div class="hero-grid{{ ' no-photo' if not photos }}">
   {% if photos %}<div class="hero-photo-wrap">
-   {% for b, p in leads %}<div class="hero-photo" data-slide="{{ loop.index0 }}"{{ ' hidden' if not loop.first }}>{% if p %}{{ img(p, eager=loop.first, class='hero-photo-img') }}<div class="hero-photo-scrim" aria-hidden="true"></div><div class="photo-credit">Library photo: {{ p.shows }}. {{ p.credit }}</div>{% else %}<div class="hero-photo-none"></div>{% endif %}<div class="hero-caption"><span>{{ place(b) }}</span><span>{{ when(b) }}</span></div></div>{% endfor %}
+   {% for b, p in leads %}<div class="hero-photo" data-slide="{{ loop.index0 }}"{{ ' hidden' if not loop.first }}>{% if p %}{{ img(p, eager=loop.first, class='hero-photo-img') }}<div class="hero-photo-scrim" aria-hidden="true"></div><div class="photo-credit">Library photo: {{ p.shows }}. {{ p.credit }}</div>{% else %}<div class="hero-photo-none"><span>{{ sector(b) }}</span></div>{% endif %}<div class="hero-caption"><span>{{ place(b) }}</span><span>{{ when(b) }}</span></div></div>{% endfor %}
    {% if leads|length > 1 %}<button type="button" class="hero-arrow left" data-step="-1" aria-label="Previous featured story">{{ icon('chevron-left', 20) }}</button><button type="button" class="hero-arrow right" data-step="1" aria-label="Next featured story">{{ icon('chevron-right', 20) }}</button>{% endif %}
   </div>{% endif %}
   <div class="hero-copy">

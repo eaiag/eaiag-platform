@@ -50,3 +50,9 @@ public until the owner merges it and turns publishing on.
 | Request | State | Proof |
 |---|---|---|
 | Split of work between Claude and ChatGPT, and shared records so the owner is not the messenger | Written, waiting for the owner's word | `WORKING_TOGETHER.md`: one file in place of the eight proposed |
+
+## Front-page pictures, branch `claude/front-page-pictures` (29 December 2026)
+
+| Request | State | Proof |
+|---|---|---|
+| "Some imagery on the front page is not opening" | Built, waiting for the owner's word to merge | Cause: only two pictures were registered, so other leads showed an empty grey box. 18 Pexels pictures added with photographer and source page: `test_every_sector_has_a_picture`. A picture is matched to the headline too: `test_a_refinery_story_does_not_get_solar_panels`. A lead without a free picture shows its sector name: `test_a_lead_without_a_picture_shows_its_sector_and_never_an_empty_box` |

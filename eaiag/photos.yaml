@@ -10,6 +10,7 @@
 #     width: 1200
 #     height: 900
 #     sectors: [transport, business]
+#     words: [port, cargo]               # optional: preferred for stories whose headline uses one of these
 #
 # Manus V2 pictures (checked 27 December 2026; source pages opened and compared with the files):
 #   In use: nairobi-expressway, johannesburg-skyline.
@@ -36,3 +37,195 @@ photos:
     width: 1360
     height: 823
     sectors: [business, invest, realestate]
+
+# Pexels pictures (checked 29 December 2026; photographer and description taken from each photo's own Pexels page).
+  - file: refinery-night.jpg
+    alt: "Refinery lit up beside the water at night, with a gas flare"
+    shows: "a refinery at night in Kocaeli, Türkiye"
+    credit: "Photo by Selim Şengül on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/night-view-of-kocaeli-industrial-refinery-41742093/
+    checked: '2026-12-29'
+    width: 1360
+    height: 930
+    sectors: [oil]
+    words: [refinery, oil, gas, petroleum, fuel, crude, lng]
+  - file: wind-solar-valley.jpg
+    alt: "Wind turbines and solar panels in a misty valley"
+    shows: "wind turbines and solar panels"
+    credit: "Photo by Quang Nguyen Vinh on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-wind-turbines-and-solar-panels-35105428/
+    checked: '2026-12-29'
+    width: 1360
+    height: 906
+    sectors: [energy, carbon]
+    words: [wind, renewable, renewables]
+  - file: solar-farm-desert.jpg
+    alt: "Rows of solar panels in a desert, seen from above"
+    shows: "a solar farm in a desert"
+    credit: "Photo by Kindel Media on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/drone-shot-of-a-solar-farm-9800107/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [energy]
+    words: [solar, panels]
+  - file: data-server.jpg
+    alt: "Close view of a server in blue light"
+    shows: "a data server"
+    credit: "Photo by panumas nikhomkhai on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-of-a-data-server-rack-for-it-infrastructure-37605913/
+    checked: '2026-12-29'
+    width: 1360
+    height: 908
+    sectors: [tech]
+  - file: rice-harvest-nigeria.jpg
+    alt: "Farmers harvesting rice by hand"
+    shows: "a rice harvest in Makurdi, Nigeria"
+    credit: "Photo by ZEUS THE CREATOR on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/people-farming-on-the-field-14314165/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [farming, land]
+  - file: open-pit-mine.jpg
+    alt: "A large open pit mine on a sunny day"
+    shows: "an open pit mine"
+    credit: "Photo by Artem Makarov on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/view-of-open-pit-mine-on-sunny-day-13224682/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [minerals]
+    words: [mine, mining, mines]
+  - file: drummers-nigeria.jpg
+    alt: "Drummers in red and yellow robes at an outdoor festival"
+    shows: "festival drummers in Dutse, Nigeria"
+    credit: "Photo by Rabi'u Ibrahim on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/festive-african-drum-celebration-in-dutse-nigeria-36866593/
+    checked: '2026-12-29'
+    width: 1360
+    height: 893
+    sectors: [culture, arts]
+  - file: drum-performance.jpg
+    alt: "Performers carrying large drums on their heads outdoors"
+    shows: "a drum performance at a cultural festival"
+    credit: "Photo by John Lulonga on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/traditional-african-drum-dance-performance-outdoors-38891717/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [arts, culture]
+  - file: elephants-maasai-mara.jpg
+    alt: "A herd of elephants walking through dry grass"
+    shows: "elephants in the Maasai Mara, Kenya"
+    credit: "Photo by Fali Poncha on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/herd-of-african-elephants-in-maasai-mara-kenya-35718626/
+    checked: '2026-12-29'
+    width: 1360
+    height: 898
+    sectors: [tourism, environment]
+    words: [wildlife, safari, elephant, elephants]
+  - file: container-ship-hamburg.jpg
+    alt: "A loaded container ship under port cranes"
+    shows: "a container ship in the port of Hamburg, Germany"
+    credit: "Photo by Wolfgang Weiser on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/container-ships-at-hamburg-port-terminal-29091982/
+    checked: '2026-12-29'
+    width: 1360
+    height: 850
+    sectors: [transport, business]
+    words: [port, ports, shipping, ship, ships, exports, cargo, container]
+  - file: laboratory-microscope.jpg
+    alt: "A scientist looking through a microscope beside a laptop"
+    shows: "a scientist at a microscope"
+    credit: "Photo by Edward Jenner on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-photo-of-medical-professional-using-microscope-4031521/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [health]
+  - file: football-stadium.jpg
+    alt: "An empty football stadium seen from above"
+    shows: "an empty football stadium"
+    credit: "Photo by Willian Justen de Vasconcellos on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-empty-football-stadium-28948294/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [sports]
+    words: [football, stadium]
+  - file: classroom-desks.jpg
+    alt: "Empty classroom desks in sunlight"
+    shows: "an empty classroom"
+    credit: "Photo by Oliver Hung on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/empty-classroom-with-sunlit-desks-30281236/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1063
+    sectors: [education]
+  - file: london-city-dusk.jpg
+    alt: "The towers of the City of London beside the Thames at dusk"
+    shows: "the financial district of London"
+    credit: "Photo by Efe Kuyu on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/london-financial-district-skyline-at-dusk-38363596/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [business, invest, realestate]
+  - file: market-screen.jpg
+    alt: "Red and green figures on a trading screen"
+    shows: "a financial market screen"
+    credit: "Photo by Dan Davison on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/dynamic-financial-market-screen-showing-stock-data-41450018/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [invest, business]
+    words: [stocks, shares, bonds, markets, eurobond]
+  - file: rainforest-mist.jpg
+    alt: "Mist over a rainforest canopy"
+    shows: "mist over a rainforest"
+    credit: "Photo by Laura Meinhardt on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/misty-rainforest-canopy-with-dense-foliage-28480657/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [environment, carbon, land]
+    words: [forest, forests, rainforest]
+  - file: textile-factory.jpg
+    alt: "Two workers at a table in a textile factory"
+    shows: "a textile factory in India"
+    credit: "Photo by EqualStock IN on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/textile-factory-workers-in-production-line-32048365/
+    checked: '2026-12-29'
+    width: 1360
+    height: 907
+    sectors: [manufacturing]
+  - file: refinery-sunset.jpg
+    alt: "An oil refinery seen from above at sunset"
+    shows: "an oil refinery in Rosemount, United States"
+    credit: "Photo by Tom Fisk on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-an-oil-refinery-at-sunset-10407692/
+    checked: '2026-12-29'
+    width: 1360
+    height: 1020
+    sectors: [oil, energy]
+    words: [refinery, oil, gas, petroleum, fuel, crude, lng]

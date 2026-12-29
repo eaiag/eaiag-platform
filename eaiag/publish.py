@@ -188,7 +188,7 @@ def _front_page(front: list[Brief], briefs: list[Brief], library: list[photos.Ph
     def with_photo(items: list[Brief]) -> list[tuple[Brief, photos.Photo | None]]:
         out = []
         for b in items:  # one picture appears only once on the page
-            p = photos.pick(library, b.sectors, used)
+            p = photos.pick(library, b.sectors, used, b.headline)
             if p:
                 used.add(p.file)
             out.append((b, p))
@@ -265,7 +265,7 @@ def build_site(session: Session, site_dir: Path, site_url: str, now: datetime | 
     translations = translate.approved_for(session, [b.id for b in briefs])
     for brief in briefs:
         write(f"brief/{brief.id}.html", "brief.html", brief=brief, translations=translations.get(brief.id, {}),
-              photo=photos.pick(library, brief.sectors),
+              photo=photos.pick(library, brief.sectors, text=brief.headline),
               related=[b for b in front if brief.sectors and brief.sectors[0] in b.sectors and b.id != brief.id][:RELATED_STORIES])
     for lang in translate.LANGS:
         done = [(b, translations[b.id][lang]) for b in briefs if lang in translations.get(b.id, {})]

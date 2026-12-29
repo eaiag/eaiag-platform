@@ -8,6 +8,7 @@ pages use their text-only layout.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -40,6 +41,7 @@ class Photo:
     width: int
     height: int
     sectors: tuple[str, ...] = field(default=())
+    words: tuple[str, ...] = field(default=())  # optional: the picture suits stories that use these words
 
 
 def load(register: Path = REGISTER, folder: Path = FOLDER) -> list[Photo]:
@@ -64,7 +66,8 @@ def load(register: Path = REGISTER, folder: Path = FOLDER) -> list[Photo]:
         if name in {p.file for p in library}:
             raise PhotoError(f"Photo {name} is registered twice")
         library.append(Photo(**{f: entry[f] for f in REQUIRED if f not in ("checked", "sectors")},
-                             checked=str(entry["checked"]), sectors=tuple(entry["sectors"])))
+                             checked=str(entry["checked"]), sectors=tuple(entry["sectors"]),
+                             words=tuple(str(w).lower() for w in entry.get("words") or ())))
     known = {p.file for p in library}
     stray = sorted(f.name for f in folder.glob("*") if f.suffix.lower() in SUFFIXES and f.name not in known) if folder.is_dir() else []
     if stray:
@@ -72,10 +75,11 @@ def load(register: Path = REGISTER, folder: Path = FOLDER) -> list[Photo]:
     return library
 
 
-def pick(library: list[Photo], sectors: list[str], used: set[str] = frozenset()) -> Photo | None:
-    """The first unused picture for the story's main sectors, or None. Never a picture of an unrelated sector."""
-    for sector in sectors or []:
-        for photo in library:
-            if sector in photo.sectors and photo.file not in used:
-                return photo
-    return None
+def pick(library: list[Photo], sectors: list[str], used: set[str] = frozenset(), text: str = "") -> Photo | None:
+    """The best unused picture for the story's sectors, or None. Never a picture of an unrelated sector.
+
+    A picture whose `words` appear in the story comes first, so a refinery story does not get solar panels.
+    """
+    said = set(re.findall(r"[a-z]+", text.lower()))
+    fits = [p for sector in sectors or [] for p in library if sector in p.sectors and p.file not in used]
+    return next((p for p in fits if said & set(p.words)), fits[0] if fits else None)
