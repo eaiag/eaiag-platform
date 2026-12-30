@@ -37,6 +37,7 @@ EDITION_KINDS = {
 NEWSLETTER_KINDS = ("tue", "fri")
 TARGET_BRIEFS = (5, 40)  # everything the owner approves goes out, up to 40 (owner, 29 Dec 2026)
 HOME_STORIES = 60     # every story of a big edition has a place on the front page
+FRESH_FRONT = 12      # an edition this big fills the front page alone; earlier stories keep their own pages (owner, 30 Dec 2026)
 LEAD_STORIES = 4      # the changing lead and the top stories beside it
 LATEST_STORIES = 5
 BRIEFINGS = 3
@@ -307,7 +308,10 @@ def build_site(session: Session, site_dir: Path, site_url: str, now: datetime | 
                                           _aware((b.item.published_at if b.item else None) or b.approved_at or now)), reverse=True)
     library = photos.load()
     own = _photos_by_story(front, library)
-    write("index.html", "index.html", **_front_page(front[:HOME_STORIES], briefs, library, today, own))
+    newest = [b for b in front if b.edition_id == front[0].edition_id] if front else []
+    alone = len(newest) >= FRESH_FRONT
+    home = (newest if alone else front)[:HOME_STORIES]
+    write("index.html", "index.html", **_front_page(home, home if alone else briefs, library, today, own))
     _write_search(site_dir, front)
     from . import translate
     translations = translate.approved_for(session, [b.id for b in briefs])

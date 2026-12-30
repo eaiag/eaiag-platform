@@ -473,3 +473,33 @@ html:not(.js) :is(.audio-briefing-section,.hero-arrow,.hero-controls,.search-tri
 /* Sharing */
 .share button {display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;border-bottom:1px solid var(--red);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .share-page {display:inline-flex;align-items:center;min-height:24px}
+
+/* Share on a computer: a button beside Search, with a list that also works without the script (owner, 30 Dec 2026) */
+.share-menu {position:relative}
+.share-menu summary {height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;list-style:none;transition:border-color .18s ease,color .18s ease}
+.share-menu summary::-webkit-details-marker {display:none}
+.share-menu summary:hover, .share-menu[open] summary {border-color:var(--red);color:var(--red)}
+.share-panel {position:absolute;z-index:30;top:calc(100% + 8px);right:0;width:200px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);box-shadow:0 12px 32px rgba(16,20,24,.14)}
+.share-panel :is(a,button) {display:flex;align-items:center;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:4px;background:none;color:var(--ink);font:600 14px/1.2 var(--sans);text-align:left;cursor:pointer}
+.share-panel button[hidden] {display:none}
+.share-panel :is(a,button):is(:hover,:focus-visible) {background:var(--surface);color:var(--red)}
+@media (min-width:761px) {.utility-right .share-page {display:none}}
+@media (max-width:760px) {.share-menu {display:none}}
+@media (max-width:1300px) {.tagline {display:none}}
+
+/* The first section: steady while stories change, and as tall as the screen allows on a computer (owner, 30 Dec 2026) */
+.hero-wrap.measuring .hero-grid {align-items:start}
+@media (min-width:901px) {
+  .hero-grid {min-height:clamp(560px,calc(100vh - 170px),720px)}
+}
+/* On a large screen the lead story has room for its summary too */
+.hero-copy p.hero-dek {display:none}
+/* The top bar reaches both edges of the window */
+.utility-bar {box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(0 -100vmax)}
+@media (min-width:1600px) {
+  .hero-copy p.hero-dek {display:block;color:var(--ink)}
+  .hero-copy h2.hero-h {font-size:50px}
+  .v2 :is(.masthead,.hero-wrap,.audio-briefing-inner,.ticker-inner,.footer-inner,.editorial-field,.utility-bar), .wrap {max-width:1640px}
+  .v2 .deal-window-inner {max-width:1576px}
+  .hero-grid {grid-template-columns:minmax(0,1.5fr) minmax(300px,.92fr) minmax(280px,.68fr)}
+}

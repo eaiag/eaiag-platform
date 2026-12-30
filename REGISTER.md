@@ -86,3 +86,11 @@ Owner: "We should change the arrangement/roles. please give ChatGpt access to wh
 - "The website does not have a 'share' option": built, waiting for the owner's merge. Share in the header of every page; Send, WhatsApp, Facebook, X, LinkedIn and Copy link at the top and bottom of every story. Pressed in a browser as Android, iPhone, Windows and inside Facebook.
 - "Download does not work": built, waiting for the owner's merge. The install button was hidden unless the browser offered its own install window. It now always shows and opens that window or says exactly what to press.
 - "We did not post on Social Media channels": not posted. Nothing was scheduled. Found on the way: the videos took the last stories in the edition; they now follow the editor's order.
+
+## 30 Dec 2026: the second edition
+
+- "I saw several stories from yesterday they need to come off": built, waiting for the owner's merge. An edition of 12 or more stories has the front page to itself; earlier stories keep their own pages, lists and links (the social videos point to them).
+- Better pictures for the livestock, fish farming, rupee, India investment and gas engine stories: built, five Pexels pictures with their licence.
+- Proven by test: `test_a_full_new_edition_has_the_front_page_to_itself`.
+- "the first pane of the new page is too small when I scroll its a bit funny": built, waiting for the owner's merge. Cause: the first section changed height (658 to 730 pixels) with every lead story, so the page jumped. It now keeps the height of the tallest story. On large screens the page is wider (1640 pixels), the picture is larger and the summary shows. Measured in a browser at ten sizes from 390 to 2560 pixels: no change of height and no sideways scrolling; left alone for 15 seconds, the page below did not move.
+- "Also we need share option on the desktop website version": built, waiting for the owner's merge. A Share button beside Search on every page: WhatsApp, Facebook, LinkedIn, X, Email, Copy link. Phones keep their own share window.

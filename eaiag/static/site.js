@@ -46,6 +46,11 @@
       try { await navigator.share({ title, url }); } catch (x) { if (x.name !== "AbortError") copy(b, url); }
     });
   });
+  const shareMenu = $(".share-menu");
+  if (shareMenu) {
+    document.addEventListener("click", e => { if (!shareMenu.contains(e.target) || e.target.closest(".share-panel a")) shareMenu.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && shareMenu.open) { shareMenu.open = false; $("summary", shareMenu).focus(); } });
+  }
   const offline = $("[data-offline-list]");
   if (offline && "caches" in window) (async () => {
     const stories = await caches.match("/stories.json"), pages = await caches.open("eaiag-pages-v1");
@@ -101,6 +106,20 @@
       $$("[data-go]", hero).forEach(e => e.classList.toggle("active", Number(e.dataset.go) === now));
       $("[data-counter]", hero).textContent = `0${now + 1} / 0${total}`;
     };
+    // Every lead story gets the height of the tallest one, so the page below never moves when the story changes.
+    const steady = () => {
+      const boxes = $$(".hero-copy, .next-stories", hero), tall = boxes.map(() => 0), at = now;
+      boxes.forEach(e => { e.style.minHeight = ""; });
+      hero.classList.add("measuring");
+      for (let n = 0; n < total; n++) { go(n); boxes.forEach((e, i) => { tall[i] = Math.max(tall[i], e.getBoundingClientRect().height); }); }
+      go(at);
+      hero.classList.remove("measuring");
+      boxes.forEach((e, i) => { e.style.minHeight = `${Math.ceil(tall[i])}px`; });
+    };
+    let wide = innerWidth;
+    steady();
+    if (document.fonts) document.fonts.ready.then(steady);
+    addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; steady(); } });  // a phone's address bar changes only the height
     const state = p => {
       paused = p;
       $("[data-pause-text]", button).textContent = p ? "Resume" : "Pause";

@@ -22,7 +22,7 @@
 {% block og_image %}{% endblock %}{% block alternates %}{% endblock %}
 </head>
 <body>
-{% set here = page|default('') %}{% set menu = [('/#latest', 'Latest'), ('/world.html', 'World'), ('/africa.html', 'Africa'), ('/#briefings', 'Briefings'), ('/sector/tech.html', 'AI & Technology'), ('/opportunities.html', 'Deal Window'), ('/sectors.html', 'Sectors')] %}
+{% set here = page|default('') %}{% set here_url = site_url ~ '/' ~ ('' if here in ('', 'index.html') else here|replace('.html', '')) %}{% set here_title = self.title() %}{% set menu = [('/#latest', 'Latest'), ('/world.html', 'World'), ('/africa.html', 'Africa'), ('/#briefings', 'Briefings'), ('/sector/tech.html', 'AI & Technology'), ('/opportunities.html', 'Deal Window'), ('/sectors.html', 'Sectors')] %}
 <div class="v2">
 <a href="#main" class="skip-link">Skip to main content</a>
 <header class="site-header">
@@ -34,6 +34,13 @@
   <div class="tagline">Africa’s Business<br><strong>Intelligence Network</strong></div>
   <nav class="main-nav" aria-label="Primary">{% for href, label in menu %}<a href="{{ href }}"{% if href == '/' ~ here or (href == '/sectors.html' and here.startswith('sector/') and here != 'sector/tech.html') or (href == '/africa.html' and here.startswith('country/')) %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
   <div class="header-actions"><button type="button" class="search-trigger" data-open="search" aria-label="Search EAIAG">{{ icon('search', 17) }}<span>Search</span></button>
+   <details class="share-menu"><summary>{{ icon('share-2', 16) }}<span>Share</span></summary><div class="share-panel">
+    <a href="https://wa.me/?text={{ (here_title ~ ' ' ~ here_url)|urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ here_url|urlencode }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ here_url|urlencode }}" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://twitter.com/intent/tweet?text={{ here_title|urlencode }}&amp;url={{ here_url|urlencode }}" target="_blank" rel="noopener">X</a>
+    <a href="mailto:?subject={{ here_title|urlencode }}&amp;body={{ here_url|urlencode }}">Email</a>
+    <button type="button" data-copy="{{ here_url }}" hidden>Copy link</button></div></details>
    <a class="subscribe-button" href="/#advertise">Advertise {{ icon('arrow-up-right', 15) }}</a></div>
  </div>
 </header>

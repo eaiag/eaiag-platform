@@ -339,3 +339,34 @@ def test_no_advertising_price_on_the_front_page(session, tmp_path):
     page = _build(session, tmp_path)("index.html")
     advert = page[page.index('id="advertise"'):]
     assert "Email the commercial desk" in advert and "US$" not in advert
+
+
+def test_a_full_new_edition_has_the_front_page_to_itself(session, tmp_path):
+    """Yesterday's stories came up again in the new edition (owner, 30 Dec 2026). They keep their own pages."""
+    from eaiag.models import Edition
+    old, new = (Edition(slug=f"2026-12-{d}-day", kind="day", focus="World", published_at=NOW) for d in (29, 30))
+    session.add_all([old, new])
+    session.flush()
+    briefs = _stories(session, 14)
+    for n, b in enumerate(briefs):
+        b.edition_id = old.id if n < 2 else new.id
+    session.flush()
+    build_site(session, tmp_path / "site", "https://eaiag.com", NOW)
+    home = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
+    assert all(f"/brief/{b.id}.html" in home for b in briefs[2:])
+    assert not any(f"/brief/{b.id}.html" in home for b in briefs[:2])
+    assert all((tmp_path / "site" / "brief" / f"{b.id}.html").exists() for b in briefs[:2])
+    briefs[2].edition_id = briefs[3].edition_id = old.id    # a small edition still shows earlier stories below it
+    session.flush()
+    build_site(session, tmp_path / "small", "https://eaiag.com", NOW)
+    assert f"/brief/{briefs[0].id}.html" in (tmp_path / "small" / "index.html").read_text(encoding="utf-8")
+
+
+def test_every_page_has_a_share_menu_for_its_own_address(session, tmp_path):
+    """"We need share option on the desktop website version" (owner, 30 Dec 2026). The links work without the script."""
+    b = _stories(session, 1)[0]
+    page = _build(session, tmp_path)
+    home, story = _part(page("index.html"), '<details class="share-menu">', "</details>"), _part(page(f"brief/{b.id}.html"), '<details class="share-menu">', "</details>")
+    for name in ("WhatsApp", "Facebook", "LinkedIn", ">X<", "Email", "Copy link"):
+        assert name in home and name in story
+    assert 'data-copy="https://eaiag.example/"' in home and f'data-copy="https://eaiag.example/brief/{b.id}"' in story
