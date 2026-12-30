@@ -101,6 +101,10 @@ def test_abbreviations_do_not_break_sentences():
     ("Capacity rises from 8 GW to 10 GW by 2040.", ""),       # two amounts: neither is picked
     ("The round is planned for 2028.", ""),                   # a year is not an amount
     ("Travellers must wait 21 days.", "21 days"),
+    ("UBA has injected KSh2.1 billion into its Kenyan subsidiary.", "KSh2.1 billion"),  # was shown as "1 billion"
+    ("Parks collected Sh323.53 billion in five months.", "Sh323.53 billion"),
+    ("Construction will require CAD 626 million.", "CAD 626 million"),
+    ("In Kigali, 19-year-old Olivier builds machinery.", ""),
 ])
 def test_large_figure_is_copied_and_never_chosen_between_two(text, expected):
     assert figure_in(text) == expected and expected in text
@@ -215,3 +219,18 @@ def test_videos_are_called_eaiag_briefs(session):
         for channel in ("youtube", "tiktok", "instagram", "facebook", "linkedin", "x", "whatsapp"):
             text = post_text(plan, channel, "https://eaiag.com")
             assert text.startswith("EAIAG Briefs: ") and len(text if channel == "x" else "") <= 280
+
+
+def test_shillings_and_canadian_dollars_are_said_in_full():
+    from eaiag.shorts.voice import spoken
+    assert spoken("KSh2.1 billion and CAD 626 million") == "2.1 billion Kenyan shillings and 626 million Canadian dollars"
+
+
+@pytest.mark.parametrize("size", ["9x16", "1x1", "16x9"])
+def test_every_registered_photo_can_be_drawn_at_every_moment(size):
+    from eaiag import photos
+    from eaiag.shorts.plan import ASPECTS
+    painter = Painter(*ASPECTS[size])
+    for photo in photos.load():
+        for zoom in (0.0, 1 / 1800, 0.5, 1.0):
+            painter._photo(photo, zoom)

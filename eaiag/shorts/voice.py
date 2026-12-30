@@ -24,9 +24,11 @@ VOICES = {"bf_emma": "British woman", "bm_george": "British man"}
 LEAD, PAUSE = 0.35, 0.65  # seconds of quiet before and after the words of each scene
 
 _CURRENCY = {"US$": "US dollars", "USD": "US dollars", "$": "dollars", "€": "euros", "£": "pounds", "₦": "naira",
-             "KES": "Kenyan shillings", "UGX": "Ugandan shillings", "RWF": "Rwandan francs", "TZS": "Tanzanian shillings"}
+             "KES": "Kenyan shillings", "UGX": "Ugandan shillings", "RWF": "Rwandan francs", "TZS": "Tanzanian shillings",
+             "KSh": "Kenyan shillings", "USh": "Ugandan shillings", "TSh": "Tanzanian shillings", "Sh": "shillings",
+             "CAD": "Canadian dollars"}
 _SCALE = {"m": "million", "bn": "billion", "tn": "trillion"}
-_MONEY = re.compile(r"(US\$|USD|KES|UGX|RWF|TZS|[$€£₦]) ?(\d[\d,.]*\d|\d)(?: ?(million|billion|trillion|bn|tn|m)\b)?")
+_MONEY = re.compile(r"(US\$|\b(?:USD|KES|UGX|RWF|TZS|CAD|[KTU]?Sh)|[$€£₦]) ?(\d[\d,.]*\d|\d)(?: ?(million|billion|trillion|bn|tn|m)\b)?")
 _UNITS = {"GW": "gigawatts", "MW": "megawatts", "kW": "kilowatts", "GWh": "gigawatt hours", "MWh": "megawatt hours", "km": "kilometres"}
 _ZONES = {"EAT": "East Africa Time", "EST": "Eastern Time", "GMT": "G M T", "UTC": "U T C", "CAT": "Central Africa Time",
           "WAT": "West Africa Time"}
