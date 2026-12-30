@@ -1,571 +1,408 @@
 stories:
-  - headline: "Kenya lists 350 projects worth $55.4 billion across 40 counties"
-    summary: "The Kenya Investment Authority has published a December catalogue spanning food processing, manufacturing, clean energy and digital services. Its 350 proposals cover 40 counties and carry a combined estimated value of $55.4 billion."
-    facts: "The list includes private ventures, public projects and partnerships between government and business."
+  - headline: "Virtus secures $475 million credit line for two Congolese mines"
+    summary: "US miner Virtus Minerals has agreed financing with Britain’s Gemcorp Capital to restart copper and cobalt production at Mutoshi and Etoile in the Democratic Republic of the Congo."
+    facts: "Etoile began testing its equipment in December. The partners expect its first copper in February, when commissioning at Mutoshi is due to begin."
     who_says_what: ""
-    analysis: "For a regional supplier, the first question is who controls procurement. A listing gives a sales team a starting point but does not establish that a buyer has secured funding or invited bids."
-    notes: "December catalogue from Invest Kenya. 350 projects in 40 counties, estimated $55.4 billion total. Public, private and partnership structures. Agro-processing, manufacturing, clean energy and ICT."
-    sectors: [invest, manufacturing]
-    countries: [Kenya]
+    analysis: "The sites are at different stages. A supplier quoting for February deliveries could face a production order at Etoile and a testing order at Mutoshi."
+    notes: "Gemcorp credit facility $475 million for US Virtus. Two DRC copper and cobalt sites. Etoile commissioning December, copper expected February. Mutoshi commissioning expected February."
+    sectors: ["minerals","invest"]
+    countries: ["Democratic Republic of the Congo"]
+    stage: "financing"
     source:
-      publisher: "Beacon254"
-      title: "Invest Kenya Unveils KSh 7.2 Trillion Pipeline of 350 Projects Across 40 Counties Entering 2027"
-      url: "https://beacon254.co.ke/invest-kenya-unveils-ksh-7-2-trillion-350-project-pipeline-40-counties-2026"
-      published: 2026-12-27
-  - headline: "Busoga farmers challenge buying terms at Uganda’s cassava starch factory"
-    summary: "Cassava growers in eastern Uganda say they can earn more selling locally than supplying Dei BioPharma’s Kamuli factory. The plant needs 500 tonnes of cassava a day to operate at full capacity."
-    facts: "Growers from Kamuli, Mayuge and Kaliro raised concerns about the factory offer."
-    who_says_what: "Estate manager Richard Magoola attributed shortages partly to low awareness. He said the machines use nearly as much energy at reduced output."
-    analysis: "Collection points could change the calculation for both sides. They could lower delivery costs for growers while giving the processor a steadier flow of roots to spread its energy bill across."
-    notes: "Busoga, Uganda. Kamuli starch plant operated by Dei BioPharma needs 500 tonnes daily at capacity. Farmers in Kamuli, Mayuge and Kaliro cite better local returns. Magoola cites awareness and similar energy use at lower output."
-    sectors: [farming, manufacturing]
-    countries: [Uganda]
-    source:
-      publisher: "Daily Monitor"
-      title: "Busoga cassava farmers reject Dei BioPharma’s low factory buying price"
-      url: "https://www.thecitizen.co.tz/uganda/news/national/busoga-cassava-farmers-reject-dei-biopharma-s-low-factory-buying-price-11262420"
-      published: 2026-12-27
-  - headline: "Nigeria keeps January start date for domestic payment data rules"
-    summary: "Nigeria’s central bank has kept 1 January 2027 as the start date for its payment data policy, Business a.m. reported. Banks face a deadline to prepare their local infrastructure."
-    facts: "The central bank and two national technology and payments bodies assessed data centres and cloud providers in Lagos."
+      publisher: "Reuters"
+      title: "US-based Virtus secures $475 million financing for Congo copper, cobalt mines"
+      url: "https://www.reuters.com/world/africa/us-based-virtus-secures-475-million-financing-congo-copper-cobalt-mines-2026-12-28/"
+      published: 2026-12-28
+  - headline: "Zambia’s Kafue solar project starts construction after financing closes"
+    summary: "Globeleq has appointed Solarcentury Africa and Alensy Energy Solutions to build a 56 MWp solar plant in Lusaka Province. Zambia’s electricity utility ZESCO has agreed to buy the power for 25 years."
+    facts: "FMO and British International Investment financed the plant. Norway’s development agency supported grid upgrades. The contractor estimates annual emissions savings of 48,000 tonnes of carbon dioxide."
     who_says_what: ""
-    analysis: "A bank may store transaction records locally while its backup service runs overseas. Payment providers should map both locations before promising customers that data stays in Nigeria."
-    notes: "CBN start 1 January 2027. CBN, NITDA and NIBSS reviewed domestic storage and processing capacity in Lagos."
-    sectors: [tech, business]
-    countries: [Nigeria]
+    analysis: "For industrial users, the grid work matters as much as the panels. It determines whether electricity can move from the site to customers when generation peaks."
+    notes: "Contractor reports financial close and construction start at Kafue, Zambia. Globeleq, Solarcentury and Alensy. 56 MWp, ZESCO 25 years. FMO and BII finance, NORAD grid support. Expected annual CO2 reduction 48,000 tonnes. Financing has closed."
+    sectors: ["energy","carbon","invest"]
+    countries: ["Zambia"]
+    stage: "closed"
     source:
-      publisher: "Business a.m."
-      title: "CBN maintains January deadline for payment data localisation as banks face readiness test"
-      url: "https://businessamlive.com/cbn-maintains-january-deadline-for-payment-data-localisation-as-banks-face-readiness-test/"
-      published: 2026-12-27
-  - headline: "MTN Nigeria secures final approval to acquire Mafab spectrum"
-    summary: "Nigeria’s communications regulator has cleared MTN Nigeria to acquire frequencies from Mafab Communications. The deal gives the operator additional capacity as the regulator presses licence holders to use idle spectrum."
-    facts: "The transfer includes 100 MHz in the 3.5 GHz band across all 36 states and the Federal Capital Territory."
-    who_says_what: "Regulator chief Aminu Maida said Nigeria had run out of unallocated fourth-generation spectrum."
-    analysis: "A spectrum licence alone cannot tell a retailer whether its payment terminals will stay connected. The next useful evidence is where MTN upgrades sites and how service performs at peak times."
-    notes: "Techpoint reports final NCC clearance for MTN Nigeria to acquire Mafab frequencies under idle spectrum drive. Nationwide 100 MHz at 3.5 GHz covers 36 states plus Federal Capital Territory. Maida said no unallocated fourth-generation spectrum remained."
-    sectors: [tech, business]
-    countries: [Nigeria]
-    source:
-      publisher: "Techpoint Africa"
-      title: "MTN wins first final approval in NCC spectrum clean-up as Nigeria exhausts 4G airwaves"
-      url: "https://techpoint.africa/news/mtn-mafab-spectrum-approval/"
-      published: 2026-12-28
-  - headline: "Niger prepares its section of the proposed Trans-Saharan gas pipeline"
-    summary: "Nigeria, Niger and Algeria are developing a proposed $13 billion gas corridor to connect Nigerian production to Algeria’s export network. Work has begun in Algeria while Niger prepares its stretch of the route."
-    facts: "The proposed 4,128 km line would carry up to 30 billion cubic metres annually. Sonatrach launched work at Aoulef in June."
+      publisher: "Solarcentury Africa"
+      title: "Solarcentury Africa and Alensy begin construction of the Kafue Solar Project in Zambia for Globeleq"
+      url: "https://solarcenturyafrica.com/en/articles/kafue-solar-construction"
+      published: 2026-12-29
+  - headline: "Nigeria’s UBA puts another KSh2.1 billion into its Kenyan bank"
+    summary: "United Bank for Africa has injected KSh2.1 billion into its Kenyan subsidiary ahead of a rise in the minimum amount of core capital that banks must hold."
+    facts: "The subsidiary reported KSh3.1 billion in September. The minimum rises to KSh5 billion on 1 January 2027."
     who_says_what: ""
-    analysis: "A contractor assessing the route needs a separate timetable for each section. Civil works in Algeria give little indication of when a freight company in Niger could expect its first order."
-    notes: "Businessfront reports $13 billion proposal linking Nigeria via Niger to Algeria. Design length 4,128 km and annual capacity up to 30 billion cubic metres. Sonatrach started Algerian works at Aoulef in June. Niger in preparation."
-    sectors: [oil, transport, energy]
-    countries: [Nigeria, Niger, Algeria]
-    stage: announced
+    analysis: "The transfer shows how foreign direct investment can support an existing bank. Customers should look separately for changes to loan limits or new branches."
+    notes: "Nigerian parent UBA injected KSh2.1 billion into Kenya unit. September core capital KSh3.1 billion. Statutory minimum KSh5 billion effective 1 January 2027."
+    sectors: ["invest","business"]
+    countries: ["Kenya","Nigeria"]
     source:
-      publisher: "Businessfront"
-      title: "NNPC and Sonatrach advance construction of $13 billion Trans-Saharan Gas Pipeline with Niger"
-      url: "https://businessfront.com/energy/news/nnpc-sonatrach-trans-saharan-gas-pipeline/"
-      published: 2026-12-28
-  - headline: "Ghana’s banks report a smaller share of loans in trouble"
-    summary: "The Bank of Ghana said non-performing loans accounted for 13.1% of lending at the end of October, down from 19.5% a year earlier, according to its December investor bulletin."
-    facts: "Loans grew 36.7% over the year while deposits rose 22.5%."
+      publisher: "Daily Nation"
+      title: "UBA receives Sh2.1 billion new capital to meet new statutory minimum"
+      url: "https://www.thecitizen.co.tz/kenya/business/uba-receives-sh2-1-billion-new-capital-new-statutory-minimum-11260352"
+      published: 2026-12-25
+  - headline: "Uganda ships 12.5% more coffee but earnings rise just 2.1%"
+    summary: "Uganda exported 769,572 bags of coffee in October, earning $188.97 million. Lower prices meant the extra shipments made a much smaller difference to revenue than to volumes compared with a year earlier."
+    facts: "The average export price fell from $4.51 to $4.09 per kilogram. Each bag represents 60 kilograms."
     who_says_what: ""
-    analysis: "The ratio can fall as banks expand lending. Suppliers assessing a customer’s access to credit should also look at how much overdue debt banks have recovered."
-    notes: "Bank of Ghana December bulletin. October NPL share 13.1% versus 19.5% year earlier. Loans up 36.7%, deposits up 22.5%."
-    sectors: [business]
-    countries: [Ghana]
+    analysis: "Exporters had to move considerably more coffee for a modest increase in receipts. Transport and warehouse charges per bag could therefore make a bigger difference to margins."
+    notes: "October Uganda coffee shipments 769,572 bags of 60 kilograms, up 12.5% year on year. Earnings $188.97 million up 2.1%. Average per kilogram $4.09 versus $4.51."
+    sectors: ["farming","business"]
+    countries: ["Uganda"]
     source:
-      publisher: "JoyNews"
-      title: "Banks stronger as bad loans fall to 13.1%"
-      url: "https://www.myjoyonline.com/banks-stronger-as-bad-loans-fall-to-13-1-bog-investor-bulletin-report/"
-      published: 2026-12-28
-  - headline: "China sets lower provisional import duties on 936 products"
-    summary: "China’s 2027 tariff schedule gives 936 products provisional import rates below its standard most-favoured-nation duties from 1 January, according to a review by China Briefing."
-    facts: "Selected minerals and medical products qualify. Some other goods lose earlier reductions."
+      publisher: "Folitic"
+      title: "Uganda coffee exports rise 12.5% as prices fall"
+      url: "https://folitic.com/blogs/commodity-news/uganda-coffee-exports-october-price-volume"
+      published: 2026-12-26
+  - headline: "Starlink overtakes Spectranet in Nigeria’s internet service provider rankings"
+    summary: "Starlink recorded 108,072 active customers in the third quarter, taking the lead in the Nigerian Communications Commission’s internet service provider category. Its customer base grew 9.5% from the previous quarter."
+    facts: "The regulator counted 418,358 active customers across that category, giving Starlink about 26% of the total."
     who_says_what: ""
-    analysis: "An African exporter quoting a Chinese buyer should compare the product code against any preferential rate already available for its country of origin."
-    notes: "2027 schedule effective 1 January. 936 lines below MFN. Selected minerals and medical goods included. Some prior relief withdrawn."
-    sectors: [business, minerals]
-    countries: []
+    analysis: "Businesses comparing satellite and terrestrial connections should ask for local uptime records. A national subscriber ranking cannot tell a branch manager how often a service fails."
+    notes: "NCC ISP category only. Q3 Starlink 108,072 active, up 9.5%, passing Spectranet. Total 418,358, share approximately 26%. "
+    sectors: ["tech","business"]
+    countries: ["Nigeria"]
     source:
-      publisher: "China Briefing"
-      title: "China 2027 Tariff Adjustments and What They Mean for Importers"
-      url: "https://www.china-briefing.com/news/china-adjusts-2027-tariff-schedule-to-support-tech-healthcare-and-industrial-modernisation/"
-      published: 2026-12-28
-  - headline: "Afreximbank reports $1.02 billion in creative industry deals in Lagos"
-    summary: "Afreximbank has released the value of deals signed or facilitated at its November CANEX gathering in Lagos. The $1.02 billion total includes both credit facilities and equity agreements."
-    facts: "The Development Bank of Nigeria accounted for a $75 million facility and the Nigerian Export-Import Bank for another $30 million."
-    who_says_what: "Afreximbank said attendance stood at more than 12,000 delegates."
-    analysis: "For a small studio, the useful distinction is between money arranged with a bank and a loan available to a producer. Eligibility, collateral and application dates still need confirmation from each lender."
-    notes: "Afreximbank release on November CANEX Lagos event. Over 12,000 delegates. $1.02 billion deals signed or facilitated. Equity agreements and debt including $75 million Development Bank of Nigeria and $30 million Nigerian Export-Import Bank."
-    sectors: [arts, business, culture]
-    countries: [Nigeria]
-    source:
-      publisher: "Afreximbank via APO Group"
-      title: "Creative Africa Nexus Weekend (CANEX WKND) 2026 deals reach US$1.02 billion, affirming the trade and investment potential of Africa’s creative economy"
-      url: "https://africa.com/apo/canex-wknd-2026-deals-reach-us102-billion-affirming-the-trade-and-investment-potential-of-africas-creative-economy"
-      published: 2026-12-28
-  - headline: "Kenya Railways targets December finish for Nairobi stadium line"
-    summary: "Kenya Railways managing director Philip Mainga said he expected the rail link between central Nairobi and Talanta Stadium to be complete by 30 December, ahead of a January football fixture."
-    facts: "Nyayo station has a separate completion target of March 2027. The route also serves Kibera."
+      publisher: "Nairametrics"
+      title: "BREAKING: Starlink becomes the largest ISP in Nigeria, displaces Spectranet - Nairametrics"
+      url: "https://nairametrics.com/2026/12/29/starlink-becomes-the-largest-isp-in-nigeria-displaces-spectranet/"
+      published: 2026-12-29
+  - headline: "Ghana says Japan’s Meiji plans cocoa processing factory next year"
+    summary: "Ghanaian Foreign Minister Samuel Okudzeto Ablakwa said Meiji plans to open a factory in Ghana next year and increase research spending after talks with Japanese companies."
+    facts: "Ablakwa said the research would explore uses for the cocoa tree in paper, fabrics and biodegradable plastics."
     who_says_what: ""
-    analysis: "Event organisers can plan shuttle connections around the available stops. A construction target alone gives them no guarantee of a match-day timetable."
-    notes: "Mainga target 30 December. January match. Kibera on line. Nyayo expected March 2027."
-    sectors: [transport, sports]
-    countries: [Kenya]
+    analysis: "Local processors could ask which parts of the tree researchers need and how they should be stored. Those answers would help cooperatives estimate collection costs before committing labour."
+    notes: "Ablakwa reported talks in Japan. Meiji plans Ghana processing plant next year and research on cocoa materials including paper, fabric and biodegradable plastics. Minister’s account of plans."
+    sectors: ["manufacturing","invest","farming"]
+    countries: ["Ghana"]
+    stage: "announced"
     source:
-      publisher: "Fica News"
-      title: "Kenya Railways expects Chinese-built Talanta rail line ready by 30 December"
-      url: "https://ficanews.com/a/kenya-railways-expects-chinese-built-talanta-rail-line-ready-by-30-december"
-      published: 2026-12-28
-  - headline: "Olam Agri warns trade divisions could raise food costs"
-    summary: "Food bills could rise in some countries even if global harvests and consumption stay steady, Olam Agri chief Sunny Verghese told the Financial Times. Political divisions can steer buyers away from cheaper suppliers."
-    facts: "Chinese customs figures cited in the report put Brazil’s share of Chinese soybean imports above 75% in the first nine months of 2026, up from 67% in the same period of 2022."
-    who_says_what: "Verghese said Chinese customers increasingly sought quotes for Brazilian rather than American soybeans."
-    analysis: "For an African feed mill, the cheapest soybean offer on paper can lose its advantage after freight and delivery delays. Comparing delivered costs across origins would show where a switch makes sense."
-    notes: "Verghese of Olam Agri told FT that divided trading blocs may lift food costs despite stable output and demand. Chinese buyers seeking more Brazilian quotes. Chinese customs data for first nine months of 2026 above 75% from Brazil versus 67% in 2022."
-    sectors: [farming, business]
-    countries: []
-    source:
-      publisher: "UkrAgroConsult"
-      title: "Global trade split into rival blocs could push up food prices, Olam Agri warns"
-      url: "https://ukragroconsult.com/en/news/global-trade-split-into-rival-blocs-could-push-up-food-prices-olam-agri-warns/"
-      published: 2026-12-28
-  - headline: "Trump says he will let US chip restrictions become law"
-    summary: "US President Donald Trump says he will allow restrictions on advanced chip exports to China to become law without his signature. He had previously pledged to sign the bill."
-    facts: "Both chambers of Congress passed the legislation unanimously."
-    who_says_what: "Trump said the restrictions could damage relations with China. Beijing said it would respond if the rules went ahead."
-    analysis: "The China focus matters for African data centres. Before changing a procurement plan, ask the hardware vendor whether the specific chip, destination or distribution route triggers an additional check."
-    notes: "CNN reports Trump reversing pledge to sign China advanced chip export restrictions. He says no signature or veto, allowing passage. Congress unanimous in both chambers. Trump cited possible China relations damage. Beijing warned of countermeasures."
-    sectors: [tech, business]
-    countries: []
-    source:
-      publisher: "CNN via KESQ"
-      title: "Trump says he won’t sign chip export bill, but will allow it to take effect"
-      url: "https://kesq.com/news/national-politics/cnn-us-politics/2026/12/28/trump-says-he-wont-sign-chip-export-bill-but-will-allow-it-to-take-effect/"
-      published: 2026-12-28
-  - headline: "Eskom reports lower diesel spending as more generators stay available"
-    summary: "South Africa’s Eskom said it spent 66.42% less on diesel in the financial year to date than in the same period last year, as its generating fleet became more reliable."
-    facts: "The utility reported that 67.90% of generating capacity was available on average over the period, its best result in six years."
-    who_says_what: ""
-    analysis: "Factories budgeting for backup fuel need local outage records too. More generation nationally cannot prevent every interruption on a distribution line."
-    notes: "Eskom fiscal year to date diesel expenditure down 66.42% year on year. Energy availability factor 67.90%, six-year high."
-    sectors: [energy]
-    countries: [South Africa]
-    source:
-      publisher: "Eskom"
-      title: "Eskom sustains stable energy security during the festive-season as EAF reaches six-year high of 67.90%, diesel expenditure falls 66.42% and customers affected by load reduction decline 94%"
-      url: "https://www.eskom.co.za/eskom-sustains-stable-energy-security-during-the-festive-season-as-eaf-reaches-six-year-high-of-67-90-diesel-expenditure-falls-66-42-and-customers-affected-by-load-reduction-decline-94/"
+      publisher: "Graphic Online"
+      title: "Toyota to make Ghana regional hub, Meiji to open factory — Ablakwa reveals Japan deals - Graphic Online"
+      url: "https://www.graphic.com.gh/news/general-news/japan-talks-yield-toyota-expansion-meiji-cocoa-investment-ablakwa.html"
       published: 2026-12-24
-  - headline: "Kenya highlights cotton supply gap as garment factories depend on imports"
-    summary: "Kenya imports more than 90% of its cotton requirements, according to its investment agency. A December industry review highlights gaps between domestic farms and factories producing garments for export."
-    facts: "The agency counts more than 45 apparel manufacturers in the Athi River export processing zone alone."
-    who_says_what: "Invest Kenya said its target for annual textile and apparel exports was more than $2 billion by 2035."
-    analysis: "A cotton grower and a garment factory cannot trade directly if nobody can turn fibre into the required cloth. Regional mills could start by asking factories which fabric specifications they currently source abroad."
-    notes: "Invest Kenya December industry review. Cotton imports exceed 90% of needs, garment makers rely on imported fabrics. Athi River export processing zone has over 45 apparel manufacturers. Textile and apparel export ambition above $2 billion by 2035."
-    sectors: [manufacturing, farming]
-    countries: [Kenya]
-    source:
-      publisher: "Invest Kenya"
-      title: "Scaling Kenya’s Textile and Apparel Exports"
-      url: "https://www.investkenya.go.ke/scaling-kenyas-textile-and-apparel-exports/"
-      published: 2026-12-24
-  - headline: "Japan shipped more hybrid cars to Morocco in November"
-    summary: "Japanese exports of new non-plug-in hybrid cars to Morocco rose from 350 in October to 593 in November, according to Japanese finance ministry figures reported by Bladi.net."
-    facts: "Japan recorded no shipments in this category to Morocco in September."
+  - headline: "Launch Africa backs Makeba’s mobile payments business in Cabo Verde"
+    summary: "Launch Africa Ventures has invested in Makeba Money, a platform that lets customers in Cabo Verde transfer money, pay bills and buy mobile credit. The parties did not disclose the investment amount."
+    facts: "Partner shops and banks handle deposits and withdrawals. Makeba says it wants to expand the tools merchants use to manage their finances."
     who_says_what: ""
-    analysis: "For parts distributors, the mix of models entering the country matters more than a single month’s jump. Shipments can arrive well before dealers sell the cars."
-    notes: "Japan ministry data on new hybrids excluding plug-ins. September zero, October 350, November 593."
-    sectors: [transport, business]
-    countries: [Morocco]
+    analysis: "For a shopkeeper, a useful test is whether the app can reconcile a day’s receipts with cash withdrawals and bank deposits."
+    notes: "Launch Africa Ventures backed Makeba Money. Undisclosed round. Cabo Verde transfers, bills, airtime and cash services through outlets and banks. Merchant services are a stated aim."
+    sectors: ["tech","invest"]
+    countries: ["Cabo Verde"]
     source:
-      publisher: "Bladi.net"
-      title: "Morocco becomes Japan’s top African market for non-plug-in hybrid cars"
-      url: "https://en.bladi.net/morocco-becomes-japan-top-african-market-non-plug%2C125829.html"
-      published: 2026-12-27
-  - headline: "Ontario lithium study puts contingency costs in the spotlight"
-    summary: "Rock Tech Lithium has completed a feasibility study for its proposed Red Rock converter in Ontario. Including a reserve for unexpected costs, the company estimates construction will require CAD 626 million."
-    facts: "The estimate includes CAD 30 million in contingency. The design would produce about 33,800 tonnes of lithium sulfate monohydrate annually."
-    who_says_what: "Chief executive Mirco Wojnarowicz said financing and a final investment decision were still ahead."
-    analysis: "African mineral processors comparing plant proposals can use this study to test the numbers. Ask whether each estimate includes contingency and whether operating costs include the mineral feedstock."
-    notes: "Rock Tech completed Red Rock lithium converter feasibility study in Ontario. CAD 626 million including CAD 30 million contingency. Design for about 33,800 tonnes lithium sulfate monohydrate annually. Operating estimate excludes feedstock. CEO Mirco Wojnarowicz says financing and final investment decision pending."
-    sectors: [minerals, manufacturing]
-    countries: []
-    stage: financing
+      publisher: "Dealroom News"
+      title: "Launch Africa backs Cabo Verde payments startup Makeba"
+      url: "https://dealroom.co/news/185216-launch-africa-backs-cabo-verde-payments-startup-makeba/"
+      published: 2026-12-29
+  - headline: "Tanzania checks bus tickets against digital fares during holiday rush"
+    summary: "Tanzania’s Land Transport Regulatory Authority has stepped up inspections at bus terminals and on major roads to catch overcharging and manipulation of ticketing systems during the festive travel period."
+    facts: "Inspectors compare passenger lists and tickets with approved fares on the regulator’s digital platforms. Checks include Magufuli Bus Terminal and routes through Lindi and Mtwara."
+    who_says_what: ""
+    analysis: "Bus operators can compare agent receipts against booking records before dispatch. That gives them a chance to catch discrepancies before a roadside inspection delays passengers."
+    notes: "Latra holiday enforcement at terminals and highways including Magufuli, Lindi and Mtwara. Staff check manifests and tickets against official digital fares."
+    sectors: ["transport","tech"]
+    countries: ["Tanzania"]
     source:
-      publisher: "Rock Tech Lithium via PR Newswire"
-      title: "Rock Tech Lithium finalized Ontario's First Lithium Converter DFS: CAD 596 Million Confirmed to Build, Under US$1,900 per Tonne to Run (excluding Feedstock)"
-      url: "https://www.prnewswire.com/news-releases/rock-tech-lithium-finalized-ontarios-first-lithium-converter-dfs-cad-596-million-confirmed-to-build-under-us1-900-per-tonne-to-run-excluding-feedstock-302975217.html"
+      publisher: "The Citizen"
+      title: "Latra maintains 24-hour vigilance on festive season bus fare cheats"
+      url: "https://www.thecitizen.co.tz/tanzania/news/national/latra-maintains-24-hour-vigilance-on-festive-season-bus-fare-cheats-11262566"
       published: 2026-12-28
-  - headline: "Zimbabwe club president calls for larger football sponsorship deal"
-    summary: "Scottland president Scott Sakupwanya said Zimbabwe’s top football league should attract between US$15 million and US$20 million a year in sponsorship as clubs increase spending."
-    facts: "Sakupwanya put his own club’s spending this season at around US$4 million."
+  - headline: "Ivorian cocoa ports receive 35% more beans than a year earlier"
+    summary: "Exporters estimate that Côte d’Ivoire’s main cocoa ports received 81,000 tonnes in the week ending 27 December, up from 60,000 tonnes in the corresponding week last year."
+    facts: "Despite the rebound, Cocoa Market Hub calculated that deliveries over the latest four weeks remained 4.1% below last year’s level."
     who_says_what: ""
-    analysis: "The proposal gives sponsors a starting point for negotiations. Broadcasters’ audience figures and the rights on offer would help buyers judge the price."
-    notes: "Sakupwanya seeks US$15 million to US$20 million yearly. Scottland season spending around US$4 million by his account. Proposal only."
-    sectors: [sports, business]
-    countries: [Zimbabwe]
+    analysis: "A busy week can stretch port storage while grinders still face a shortage across the month. Buyers should check how much of the latest intake is available for prompt shipment."
+    notes: "Exporter estimates for week to 27 December, two main ports 81,000 tonnes versus 60,000 tonnes last year, up 35%. Four weeks down 4.1%."
+    sectors: ["farming","transport"]
+    countries: ["Côte d’Ivoire"]
+    source:
+      publisher: "Cocoa Market Hub"
+      title: "Ivory Coast cocoa arrivals rise 35% to 81,000 tonnes"
+      url: "https://cocoamarkethub.com/live-desk/ivory-coast-cocoa-arrivals-27-december-2026"
+      published: 2026-12-28
+  - headline: "Kenya’s Tenwek Hospital turns to paper as systems outage continues"
+    summary: "A computer outage at Tenwek Hospital and its Bomet annex entered a second week, disrupting admissions, billing and patient discharge. Staff have resorted to manual procedures as queues grew."
+    facts: "The system also handles medicine dispensing and laboratory results. The Daily Nation reported that disruption began on 18 December."
+    who_says_what: ""
+    analysis: "Hospitals buying software can ask vendors to demonstrate how paper records will be reconciled after an outage, particularly where pharmacies and laboratories share patient files."
+    notes: "Tenwek and Bomet annex system unavailable into second week since 18 December. Queues and manual fallback. Admissions, billing, medicines, test results and discharge affected."
+    sectors: ["health","tech"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Daily Nation"
+      title: "Tenwek Hospital in crisis as management system remains down for second week"
+      url: "https://www.thecitizen.co.tz/kenya/counties/bomet/tenwek-hospital-in-crisis-as-management-system-remains-down-for-second-week-11263088"
+      published: 2026-12-28
+  - headline: "Nigerian banks and discount houses hold ₦7.05 trillion at central bank"
+    summary: "Nigerian banks and discount houses held ₦7.05 trillion in the central bank’s standing deposit facility on 24 December, even as the bank allotted ₦2.78 trillion in short-term securities."
+    facts: "Bids for Treasury bills and central bank open market bills totalled ₦6.73 trillion against advertised offers of ₦3 trillion."
+    who_says_what: ""
+    analysis: "For businesses seeking working capital, the figures show how much demand there is for short-term government paper. They do not establish how much credit banks will offer firms."
+    notes: "CBN standing deposits ₦7.05 trillion on 24 December. Treasury and open market allotments ₦2.78 trillion. Combined bids ₦6.73 trillion versus offers ₦3 trillion."
+    sectors: ["business","invest"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Nairametrics"
+      title: "Banks’ deposits with CBN remain high at N7.05 trillion despite N2.78 trillion OMO, NTB allotments - Nairametrics"
+      url: "https://nairametrics.com/2026/12/29/banks-deposits-with-cbn-remain-high-at-n7-05-trillion-despite-n2-78-trillion-omo-ntb-allotments/"
+      published: 2026-12-29
+  - headline: "French holiday bookings for Morocco climb 32% despite wider decline"
+    summary: "Bookings for Morocco through French travel agencies increased 32% year on year for the holiday period from 19 December to 3 January, according to the EdV-Orchestra travel barometer."
+    facts: "Bookings across all destinations fell 6.2%. Marrakech recorded a 34.6% increase and Agadir gained 28.7% in the same comparison."
+    who_says_what: ""
+    analysis: "Hotels can use agency bookings to plan French-language excursions and transfers. The figures cover a sales channel and cannot measure all arrivals at Moroccan airports."
+    notes: "French agency barometer for 19 December to 3 January. Morocco up 32% year on year, Marrakech 34.6%, Agadir 28.7%. All destinations down 6.2%."
+    sectors: ["tourism","business"]
+    countries: ["Morocco"]
+    source:
+      publisher: "Hespress"
+      title: "Morocco's New Year bookings rise 32% as French holiday travel declines"
+      url: "https://en.hespress.com/151796-moroccos-new-year-bookings-rise-32-as-french-holiday-travel-declines.html"
+      published: 2026-12-25
+  - headline: "Ghana’s Ashanti land office expands digital tracking for property registrations"
+    summary: "The Lands Commission in Ghana’s Ashanti Region is moving more registration work online and urging existing owners and prospective buyers to prioritise registration in the coming year."
+    facts: "Regional lands officer Peter Osei Owusu said applicants can initiate and track cases digitally. The commission hopes wider registration will reduce disputes."
+    who_says_what: ""
+    analysis: "Buyers can ask for a filing reference and track delays. A record that an application has started still leaves the outcome of the title examination open."
+    notes: "Ashanti Lands Commission moving from manual to digital registration. Owusu described online initiation and tracking, encouraged registration to limit disputes."
+    sectors: ["land","realestate","tech"]
+    countries: ["Ghana"]
+    source:
+      publisher: "MyJoyOnline"
+      title: "Ashanti Region Lands Commission intensifies digital drive to simplify land registration, curb disputes - MyJoyOnline"
+      url: "https://www.myjoyonline.com/ashanti-region-lands-commission-intensifies-digital-drive-to-simplify-land-registration-curb-disputes/"
+      published: 2026-12-24
+  - headline: "Developer hands over keys at Lagos apartment complex in Lekki"
+    summary: "Fantastic Homes has begun handing buyers the keys to Serenity Apartments on Freedom Way in Lekki. The Lagos development combines flats, maisonettes and penthouses in a 27-unit complex."
+    facts: "Chief executive Victoria Ogunlade said construction began in 2024. The development includes two-bedroom flats, three-bedroom penthouses and four-bedroom maisonettes."
+    who_says_what: ""
+    analysis: "The next test for buyers is the cost of running shared services. Occupancy and the division of maintenance charges can change the monthly cost of ownership."
+    notes: "Fantastic Homes held Serenity Apartments handover, Freedom Way, Lekki. Ogunlade says work began 2024. 27 units. Two bedrooms for flats, three for penthouses, four for maisonettes."
+    sectors: ["realestate","business"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Global Nigeria News"
+      title: "Developer excites market with keys handover to buyers at Serenity Apartments – Businessday NG – Global Nigeria News"
+      url: "https://globalnigerianews.com/index.php/2026/12/28/developer-excites-market-with-keys-handover-to-buyers-at-serenity-apartments-businessday-ng/"
+      published: 2026-12-28
+  - headline: "Royal Salt installs gas engines at factories in two Nigerian cities"
+    summary: "Royal Salt has installed about 6.6 megawatts of generating capacity at factories in Lagos and Port Harcourt to limit production interruptions caused by unreliable grid electricity."
+    facts: "Clarke Energy installed and commissioned seven engines that run on piped natural gas. It will also maintain the equipment."
+    who_says_what: ""
+    analysis: "A factory comparing on-site generation with grid supply needs to include the cost of downtime and the reliability of the local gas connection in its calculations."
+    notes: "Royal Salt reports about 6.6 megawatts at two locations, Lagos and Port Harcourt. Seven piped gas engines installed and commissioned by maintenance provider Clarke Energy to limit outages."
+    sectors: ["manufacturing","oil","energy"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Punch"
+      title: "Firm boosts factories with 6.6MW gas-fired power plants"
+      url: "https://punchng.com/firm-boosts-factories-with-6-6mw-gas-fired-power-plants/?amp="
+      published: 2026-12-25
+  - headline: "Zimbabwe adds livestock markets to local drought relief centres"
+    summary: "Zimbabwe is rolling out centres where livestock owners can find feed, water and buyers in the same place as the government prepares for possible drought linked to El Niño."
+    facts: "The centres extend the existing Village Business Unit programme. Agriculture officials want to reduce pressure on households to sell animals cheaply when grazing runs short."
+    who_says_what: ""
+    analysis: "Farmers stand to benefit most where several buyers attend the same sale. A feed supply can also give a household time to wait for a better offer."
+    notes: "Ward Drought Mitigation Centres extend Village Business Units. Planned feed, water and organised livestock sales ahead of possible El Niño drought. Government aims to limit distress sales."
+    sectors: ["farming","environment"]
+    countries: ["Zimbabwe"]
     source:
       publisher: "The Herald"
-      title: "Scott pushes for US$20m PSL sponsorship a year"
-      url: "https://www.heraldonline.co.zw/scott-pushes-for-us20m-psl-sponsorship-a-year/"
+      title: "Government sets up livestock market place in every ward – herald"
+      url: "https://www.heraldonline.co.zw/government-sets-up-livestock-market-place-in-every-ward/"
       published: 2026-12-27
-  - headline: "Dollar approaches its strongest annual performance since 2022 as demand holds"
-    summary: "The US dollar was on course for its strongest year since 2022 against major currencies, Reuters reported on Tuesday. The currency remained close to its highest level in 21 months."
-    facts: "The yen had fallen on Monday to its weakest level since July."
-    who_says_what: "SMBC strategist Hirofumi Suzuki said the Federal Reserve’s policy stance helped the dollar gain against the yen."
-    analysis: "A broad dollar move can look different on an individual balance sheet. An exporter paid in dollars may also owe dollars for equipment. Matching receipts and bills by date reveals the remaining exposure."
-    notes: "Reuters Tuesday 29 December. Dollar near 21 month high against major currencies, on track for best year since 2022. Yen on Monday weakest since July. Hirofumi Suzuki at SMBC linked dollar strength against yen to US monetary policy."
-    sectors: [business]
+  - headline: "Vietnamese province adjusts fish stocking calendar for saltwater intrusion"
+    summary: "Officials in Vietnam’s Vinh Long province have advised fish farmers to time stocking around local water conditions. Their guidance sets a shorter season for freshwater farms exposed to incoming salt water."
+    facts: "For 2027, the suggested window for catfish and other freshwater fish in affected areas runs from 1 May to 31 October. Unaffected areas can stock throughout the year."
+    who_says_what: ""
+    analysis: "African hatcheries serving coastal farms could use local salinity readings to schedule fingerling deliveries. The Vietnamese dates apply to that province’s water conditions."
+    notes: "Vinh Long agriculture department 2027 calendar. Saltwater intrusion areas stock pangasius and other freshwater species 1 May to 31 October, unaffected areas year round."
+    sectors: ["farming","environment"]
+    countries: []
+    source:
+      publisher: "Vietnam.vn"
+      title: "Proactively adjust aquaculture stocking schedules to cope with drought and salinity."
+      url: "https://www.vietnam.vn/en/chu-dong-dieu-chinh-lich-tha-giong-thuy-san-ung-pho-han-man"
+      published: 2026-12-28
+  - headline: "Zimbabwe School of Mines explores training places for Zambian students"
+    summary: "The Zimbabwe School of Mines says at least 15 Zambian students could enrol in the coming academic year after talks with Zambia’s technical and vocational training authority."
+    facts: "The visiting delegation toured the school’s metallurgical and analytical laboratories. The school described the enrolment as a prospect under discussion."
+    who_says_what: ""
+    analysis: "Mine operators could identify skills that require laboratory time and offer placements to trainees. That would help match cross-border training to specific vacancies."
+    notes: "School hosted Zambia TEVETA delegation, showed metallurgical and analytical labs. At least 15 Zambians anticipated next academic year, no confirmed intake."
+    sectors: ["education","minerals"]
+    countries: ["Zimbabwe","Zambia"]
+    source:
+      publisher: "The Herald"
+      title: "Zimbabwe School of Mines targets regional expansion with Zambia skills partnership – herald"
+      url: "https://www.heraldonline.co.zw/zimbabwe-school-of-mines-targets-regional-expansion-with-zambia-skills-partnership/"
+      published: 2026-12-29
+  - headline: "Ghana plans shared AI centre and faster rural mobile networks"
+    summary: "Ghana’s finance minister, Cassiel Ato Forson, has outlined plans for a national artificial intelligence centre and an upgrade of rural mobile networks from 2G to 4G."
+    facts: "Forson said businesses, researchers, students and start-ups would be able to use the proposed centre under the government’s New Economy programme."
+    who_says_what: ""
+    analysis: "For a small software business outside Accra, the useful details will be which services can be accessed remotely and what they cost per user."
+    notes: "Finance minister Forson described proposed National AI Centre under New Economy. Intended users include firms, researchers, students and startups. Rural 2G to 4G proposal."
+    sectors: ["tech","education"]
+    countries: ["Ghana"]
+    stage: "announced"
+    source:
+      publisher: "Graphic Online"
+      title: "Government to build National AI Centre, upgrade rural networks to 4G – Ato Forson - Graphic Online"
+      url: "https://www.graphic.com.gh/news/general-news/government-to-build-national-ai-centre-upgrade-rural-networks-to-4g-ato-forson.html"
+      published: 2026-12-26
+  - headline: "Funke Akindele’s latest film takes over ₦1.2 billion in 18 days"
+    summary: "FilmOne Entertainment said “The Four: No One Fights Alone” earned more than ₦1.2 billion at the cinema in its first 18 days, making it the highest-grossing Nollywood film of the year so far."
+    facts: "The distributor said Funke Akindele had now delivered four consecutive films with cinema takings above ₦1 billion each."
+    who_says_what: ""
+    analysis: "Cinema takings show the scale of audience demand. To estimate what a producer retains, a prospective partner would also need the exhibitor split and distribution costs."
+    notes: "FilmOne cumulative gross ₦1,226,585,294, above ₦1.2 billion after 18 days. Distributor calls it top Nollywood film this year. Fourth consecutive Akindele film over ₦1 billion."
+    sectors: ["arts","culture"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Premium Times"
+      title: "Funke Akindele breaks own box-office record as ‘The Four’ grosses ₦1.22bn in 18 days"
+      url: "https://www.premiumtimesng.com/entertainment/movies/935330-funke-akindele-breaks-own-box-office-record-as-the-four-grosses-%E2%82%A61-22bn-in-18-days.html"
+      published: 2026-12-28
+  - headline: "Kenya keeps Lake Nakuru and other wildlife parks open over holidays"
+    summary: "The Kenya Wildlife Service has confirmed that national parks, reserves and sanctuaries will remain open over the Christmas and New Year holidays, including Lake Nakuru National Park."
+    facts: "The service highlighted Lake Nakuru on 24 December. The park is a rhino sanctuary and has about 450 recorded bird species."
+    who_says_what: ""
+    analysis: "Tour operators can offer birding and rhino excursions on the same itinerary. Confirming gate arrangements before dispatch can help guides plan pickups around holiday traffic."
+    notes: "Kenya Wildlife Service festive opening announcement 24 December covers parks, reserves and sanctuaries. Nakuru listed, rhino sanctuary with about 450 bird species."
+    sectors: ["tourism","environment"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Ad Hoc News"
+      title: "Lake Nakuru Park stays open through 2026 holidays"
+      url: "https://www.ad-hoc-news.de/unterhaltung/reisen/lake-nakuru-park-stays-open-through-2026-holidays/70702053"
+      published: 2026-12-26
+  - headline: "India returns to positive net foreign direct investment in October"
+    summary: "India recorded a net foreign direct investment inflow of $42 million in October, reversing a $2.13 billion net outflow a year earlier as overseas investors withdrew less money."
+    facts: "Gross inflows eased to $6.85 billion from $7.04 billion. Repatriation and disinvestment fell nearly 48% to $3.10 billion, according to central bank data."
+    who_says_what: ""
+    analysis: "African investment agencies comparing their results with India’s can separate new investment from money retained. A better net figure can accompany fewer incoming dollars."
+    notes: "India central bank October net FDI $42 million versus $2.13 billion outflow last year. Gross $6.85 billion versus $7.04 billion. Repatriation and disinvestment down nearly 48% to $3.10 billion."
+    sectors: ["invest","business"]
+    countries: []
+    source:
+      publisher: "Business Standard"
+      title: "India's net FDI inflows recover to $42 mn in October on lower outflows"
+      url: "https://www.business-standard.com/economy/news/india-s-net-fdi-inflows-recover-to-42-mn-in-october-on-lower-outflows-126122401237_1.html"
+      published: 2026-12-24
+  - headline: "Indian rupee falls for ninth session as importers seek dollars"
+    summary: "India’s rupee weakened against the dollar again on Tuesday. Dealers attributed the pressure to demand for foreign currency from oil companies, other importers and government agencies approaching month end."
+    facts: "The run of daily declines was the longest since May. The currency recovered some of its losses before the close."
+    who_says_what: ""
+    analysis: "African buyers of Indian goods can ask suppliers how long a rupee quotation remains valid and whether imported inputs are priced separately in dollars."
+    notes: "Rupee ninth straight fall on Tuesday, longest since May. Dealers cited month-end dollar buying by oil companies, importers and government agencies. Partial intraday recovery."
+    sectors: ["business","invest"]
+    countries: []
+    source:
+      publisher: "Business Standard"
+      title: "Rupee extends losing streak to ninth session, longest run since May"
+      url: "https://www.business-standard.com/finance/news/rupee-extends-losing-streak-to-ninth-session-longest-run-since-may-126122901008_1.html"
+      published: 2026-12-29
+  - headline: "Shenzhen’s Yantian terminal passes 17 million container units for first time"
+    summary: "Yantian has become the first terminal in Shenzhen to handle more than 17 million twenty-foot equivalent units in a year, according to figures reported by the terminal operator."
+    facts: "The Hutchison-operated facility said its annual throughput had increased by more than a million units in each of the past three years."
+    who_says_what: ""
+    analysis: "African importers sourcing from southern China can compare sailing frequency and transit times alongside terminal volumes. A busy export terminal may still offer few direct calls to a particular African port."
+    notes: "Yantian, operated by Hutchison, first Shenzhen terminal past 17 million TEU. Annual increase over a million TEU for three consecutive years."
+    sectors: ["transport","business"]
+    countries: []
+    source:
+      publisher: "The Maritime Executive"
+      title: "Chinese Ports Continue to Record Large Container Volume Increases"
+      url: "https://maritime-executive.com/article/chinese-ports-continue-to-record-large-container-volume-increases"
+      published: 2026-12-28
+  - headline: "New Fortress restarts Mexican floating gas plant after turbine replacement"
+    summary: "New Fortress Energy has resumed production of liquefied natural gas off Altamira in Mexico after replacing a failed turbine. The offshore installation is still going through commissioning."
+    facts: "The turbine failed in September. The operator brought the facility back into service on 24 December. It uses three converted offshore drilling rigs."
+    who_says_what: ""
+    analysis: "African developers assessing floating gas projects can ask bidders to price spare turbines and mobilisation time. The cost of a breakdown includes lost cargoes while equipment is replaced."
+    notes: "New Fortress Altamira floating LNG resumed production on 24 December after September turbine failure and replacement. Commissioning continues. Three repurposed jack-up rigs."
+    sectors: ["oil","energy"]
+    countries: []
+    source:
+      publisher: "Offshore Energy"
+      title: "Mexican FLNG comes back online - Offshore Energy"
+      url: "https://www.offshore-energy.biz/2026/12/29/mexican-flng-comes-back-online"
+      published: 2026-12-29
+  - headline: "China’s carbon market sees smaller trades rise as block deals ease"
+    summary: "Trading volumes in China’s national carbon market edged lower in the week ending 25 December as a decline in bulk transactions outweighed a modest rise in listed contract trading."
+    facts: "Bulk trades accounted for 56.2% of volume. Sxcoal reported that most companies facing a shortfall had already completed their compliance purchases."
+    who_says_what: ""
+    analysis: "African exchanges developing carbon markets could track block deals separately. Large bilateral trades can mask how readily smaller participants can find a buyer."
+    notes: "China national allowances week ending 25 December. Volume slightly lower. Bulk share 56.2%, listed deals increased modestly. Sxcoal says most shortfalls already covered."
+    sectors: ["carbon","environment"]
+    countries: []
+    source:
+      publisher: "Sxcoal"
+      title: "Weekly: China national CEA market trades review (Dec 25, 2026) - Sxcoal"
+      url: "https://en.sxcoal.com/news/detail/2137463734019903490"
+      published: 2026-12-28
+  - headline: "MiniMax says its AI designed a chip still awaiting silicon tests"
+    summary: "Chinese developer MiniMax says its M4 model turned written specifications into a layout for an AI accelerator. Engineers have tested the design on programmable hardware and have yet to test a fabricated chip."
+    facts: "The team used seven Chinese design tools. The accelerator handles attention, the calculation that helps a model select relevant information from earlier input."
+    who_says_what: ""
+    analysis: "African computing centres assessing efficiency claims need measurements from production hardware running their own tasks before estimating electricity savings."
+    notes: "MiniMax reports M4 took specification to layout using seven Chinese tools. Attention accelerator demonstrated on programmable arrays. No manufactured silicon test."
+    sectors: ["tech","manufacturing"]
+    countries: []
+    source:
+      publisher: "Tom’s Hardware"
+      title: "Chinese MiniMax AI model designed a 55nm AI accelerator with China-made chip software"
+      url: "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas"
+      published: 2026-12-27
+  - headline: "Reed reports steep fall in graduate vacancies on British jobs site"
+    summary: "Recruiter Reed says graduate vacancies advertised on its UK website fell from 180,000 to 40,000 over four years. Chief executive James Reed linked some of the pressure on hiring to artificial intelligence."
+    facts: "Reed singled out programming and data entry in a BBC interview. The figures cover his company’s website and cannot isolate the effect of automation."
+    who_says_what: ""
+    analysis: "African training providers preparing graduates for remote work could ask employers which tasks still require junior staff and build work placements around those tasks."
+    notes: "Reed site graduate roles fell from 180,000 to 40,000 in four years. James Reed attributed job pressures to AI, citing programming and data entry on BBC. Company figures only."
+    sectors: ["education","tech","business"]
+    countries: []
+    source:
+      publisher: "The Guardian"
+      title: "UK jobs being 'devoured' by AI, says boss of recruitment firm Reed"
+      url: "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed"
+      published: 2026-12-29
+  - headline: "Britain sets August start for sports sponsorship ban on unlicensed bookmakers"
+    summary: "The British government says gambling companies without a British licence will be barred from sponsorship deals from August 2027. The measures cover Premier League football clubs and extend across sectors."
+    facts: "Officials said existing contracts will receive no exemption. The change is scheduled to take effect before the new football season."
+    who_says_what: ""
+    analysis: "African brands buying international sports campaigns should check which territories their contracts cover and who pays to replace restricted advertising during a season."
+    notes: "UK government says August 2027 ban on sponsorship by gambling firms lacking British licence. Premier League covered, all sectors, existing agreements included."
+    sectors: ["sports","business"]
+    countries: []
+    source:
+      publisher: "UK Government"
+      title: "Unlicensed gambling firms to be kicked out of sport in time for the 2027/28 football season - GOV.UK"
+      url: "https://www.gov.uk/government/news/unlicensed-gambling-firms-to-be-kicked-out-of-sport-in-time-for-the-202728-football-season"
+      published: 2026-12-26
+  - headline: "Former Nigeria captain Ahmed Musa joins Nepal’s Birgunj All Stars"
+    summary: "Ahmed Musa has moved from Nigerian league side Kano Pillars to Birgunj All Stars ahead of the 2027 Nepal Football League season, the Nepalese club announced."
+    facts: "The newly established club introduced the former Nigeria captain in a series of social media posts on Friday. Musa is 34."
+    who_says_what: ""
+    analysis: "Sponsors considering a deal with the club can track whether attention around the signing converts into ticket demand or sustained engagement among Nigerian fans."
+    notes: "Birgunj All Stars introduced 34-year-old former Nigeria captain Musa on Friday via social posts. Moves from Kano Pillars ahead of 2027 Nepal Football League."
+    sectors: ["sports","business"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Punch"
+      title: "Ahmed Musa joins Nepalese club Birgunj All Stars"
+      url: "https://punchng.com/ahmed-musa-joins-nepalese-club-birgunj-all-stars-from-kano-pillars/?amp="
+      published: 2026-12-25
+  - headline: "US compact disc sales rise as fans collect physical albums"
+    summary: "US music buyers purchased 27.2 million CDs through the week ending 29 October, up 2.9% from a year earlier, according to figures reported by Reuters in its Christmas review of physical music sales."
+    facts: "Vinyl sales reached 35.3 million units over the same period. Reuters identified collector editions and the lower cost of CDs as factors behind demand."
+    who_says_what: ""
+    analysis: "An African label testing demand among overseas fans could take preorders for a limited release before paying for a pressing run and international shipping."
+    notes: "Reuters December feature on US physical music. Through week ending 29 October CDs up 2.9% to 27.2 million units. Vinyl 35.3 million. Affordability and collector packaging cited."
+    sectors: ["arts","business"]
     countries: []
     source:
       publisher: "Reuters"
-      title: "Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers"
-      url: "https://www.reuters.com/world/africa/dollar-stands-strong-strikes-cuba-lift-safe-haven-demand-yen-lingers-2026-12-29/"
-      published: 2026-12-29
-  - headline: "Oil outlook for 2027 hinges on shipping through Hormuz"
-    summary: "Vanda Insights founder Vandana Hari expects pressure on oil buyers to persist if tensions over Iran continue through much of 2027. Her outlook depends on how reliably crude can pass through the Strait of Hormuz."
-    facts: "The report describes refiners giving greater weight to the security of deliveries when choosing supplies."
-    who_says_what: "Hari said the outlook would be lower if shipments stayed close to prewar levels."
-    analysis: "A haulage firm bidding for a long contract has a timing problem. Fuel costs can change before the next freight rate review. The interval between reviews determines how long the operator absorbs any increase."
-    notes: "OilPrice.com reports Vandana Hari of Vanda Insights on 2027 Iran stalemate and Hormuz shipping risk. Refiners prioritise supply security. Her forecast is lower with flows sustained near prewar volumes."
-    sectors: [oil, energy, transport]
-    countries: []
-    source:
-      publisher: "OilPrice.com via Investing.com"
-      title: "$80 Oil Could Be the New Normal in 2027"
-      url: "https://www.investing.com/analysis/80-oil-could-be-the-new-normal-in-2027-200694335"
-      published: 2026-12-28
-  - headline: "European buyers sign fewer megawatts under long-term power contracts"
-    summary: "European electricity buyers signed power purchase agreements covering 715 megawatts in November, down 46% from October, according to Our New Energy’s monthly review of the market."
-    facts: "Spain accounted for 242 megawatts and Romania for 230. Corporate buyers took 74% of the total volume."
-    who_says_what: ""
-    analysis: "African power developers pitching to multinational companies can ask which subsidiaries have authority to sign a long-term supply contract and who guarantees payment."
-    notes: "Our New Energy November PPAs 715 MW, down 46% month on month. Spain 242 MW, Romania 230 MW. Corporate share 74%."
-    sectors: [energy, business]
-    countries: []
-    source:
-      publisher: "Energía Estratégica"
-      title: "Europe signed 715 MW in PPAs in November, 46% less than in October: Which energy companies and offtakers closed deals?"
-      url: "https://www.energiaestrategica.com/en/notes/europa-firma-715-mw-en-ppas-en-noviembre-un-46-menos-que-en-octubre-que-energeticas-y-offtakers-cerraron-acuerdos"
-      published: 2026-12-28
-  - headline: "European Union closes recovery fund with final payments to three countries"
-    summary: "The European Union paid more than €33 billion to Italy, Romania and Slovakia in the final round of its pandemic recovery facility. The transfers bring total payments to about €567.6 billion."
-    facts: "Italy received €28.4 billion in the last round, bringing its cumulative receipts to €194.4 billion."
-    who_says_what: "European Commission executive vice president Raffaele Fitto said Italy had received its entire allocation."
-    analysis: "For African suppliers working with European contractors, the relevant question is whether an order belongs to a funded project or a follow-on phase. The final transfer to a government says little about an individual invoice."
-    notes: "Eunews 28 December. Final recovery transfers to Italy, Romania and Slovakia above €33 billion. Total about €567.6 billion. Italy €28.4 billion final and €194.4 billion total. Fitto said full Italian allocation received."
-    sectors: [business, invest]
-    countries: []
-    source:
-      publisher: "Eunews"
-      title: "NRRP: EU disburses final instalment of €28.4 billion for Italy"
-      url: "https://www.eunews.it/en/2026/12/28/the-nrrp-programme-comes-to-an-end-italy-receives-the-final-e28-4-billion-instalment/"
-      published: 2026-12-28
-  - headline: Ugandan mobile wallets can now pay merchants across East Africa
-    summary: MTN Mobile Money Uganda has opened payments to participating merchants in Kenya, Tanzania and Rwanda. Travellers can pay for purchases directly from their Ugandan mobile wallets.
-    facts: TerraPay connects the service to M-Pesa in Kenya and Tanzania and MTN in Rwanda.
-    who_says_what: ''
-    analysis: A Kampala trader buying stock in Nairobi can compare the full wallet charge with the cost of exchanging cash before paying.
-    notes: MTN Uganda merchant launch. TerraPay links M-Pesa Kenya and Tanzania and MTN Rwanda. Participating shops only.
-    sectors:
-    - tech
-    - business
-    countries:
-    - Uganda
-    - Kenya
-    - Rwanda
-    - Tanzania
-    source:
-      publisher: The Observer
-      title: Cross-border mobile money payment option launched for East African businesses
-      url: https://observer.ug/technology/cross-border-mobile-money-payment-option-launched-for-east-african-businesses/
-      published: 2026-12-24
-  - headline: Egypt plans 14 investment zones with private operators taking five
-    summary: Egypt’s investment minister Mohamed Farid said the government plans 14 investment zones across several governorates. He estimated that the developments could eventually support about 523,000 jobs.
-    facts: Public agencies would manage nine zones. Farid attributed around 476,000 potential jobs to the five privately managed sites.
-    who_says_what: ''
-    analysis: Suppliers can approach the proposed operators about building schedules. The job estimates depend heavily on the private sites attracting tenants.
-    notes: Farid plan 14 zones, nine public and five private. About 523,000 potential jobs including 476,000 private. Estimates.
-    sectors:
-    - invest
-    - manufacturing
-    countries:
-    - Egypt
-    source:
-      publisher: Daily News Egypt
-      title: Fourteen new investment zones expected to create 523,000 jobs
-      url: https://dailynewsegypt.com/2026/12/24/fourteen-new-investment-zones-expected-to-create-523000-jobs/
-      published: 2026-12-27
-  - headline: Diamond slump deepens October decline in South African mining
-    summary: South African mines produced 7.3% less in October 2026 than a year earlier, Bizcommunity reported. Diamond production recorded the steepest decline, falling 74.5% over the same period.
-    facts: Copper output fell 29.7% and gold production dropped 13.0%.
-    who_says_what: ''
-    analysis: A contractor serving diamond mines faces a different order book from one maintaining gold plants. National output alone can obscure that difference.
-    notes: October 2026 annual mining decline 7.3%, diamonds 74.5%, copper 29.7%, gold 13.0%.
-    sectors:
-    - minerals
-    countries:
-    - South Africa
-    source:
-      publisher: Bizcommunity
-      title: South African mining’s struggles continue as production drops 7.3%
-      url: https://www.bizcommunity.com/article/south-african-minings-struggles-continue-as-production-drops-73-637281a
-      published: 2026-12-28
-  - headline: Zimbabwe councils approach deadline for owners of unapproved buildings
-    summary: Owners of unapproved homes and commercial premises in Zimbabwe face a 31 December deadline to regularise their buildings with local councils, according to a report by NewsDay.
-    facts: Harare mayor Jacob Mafume said urban and rural councils extended the deadline after residents’ associations appealed.
-    who_says_what: ''
-    analysis: For a business preparing to lease premises, the relevant council can confirm whether the building has approval and whether an application is outstanding.
-    notes: NewsDay reports 31 December council deadline for unapproved residential and business premises. Mafume described extension after residents appealed.
-    sectors:
-    - realestate
-    countries:
-    - Zimbabwe
-    source:
-      publisher: NewsDay
-      title: Three days left for property owners to regularise unapproved structures
-      url: https://newsday.co.zw/article/three-days-left-for-property-owners-to-regularise-unapproved-structures
-      published: 2026-12-28
-  - headline: Tanzania’s national parks collect Sh323.53 billion in five months
-    summary: Tanzania National Parks reported tourism receipts of Sh323.53 billion between July and November 2026. The authority recorded 884,383 visitors to the parks over those five months.
-    facts: The breakdown included 197,790 visitors from East African countries.
-    who_says_what: ''
-    analysis: Tour operators selling to regional residents can use park visits as a measure of demand, then check overnight stays before expanding accommodation.
-    notes: TANAPA July to November 2026 five months Sh323.53 billion, 884,383 visitors, 197,790 East African.
-    sectors:
-    - tourism
-    countries:
-    - Tanzania
-    source:
-      publisher: The Citizen
-      title: National parks collect Sh323.53 billion in five months as tourist numbers soar
-      url: https://www.thecitizen.co.tz/tanzania/news/national/national-parks-collect-sh323-53-billion-in-five-months-as-tourist-numbers-soar-11260232
-      published: 2026-12-24
-  - headline: Museveni links possible increase in parish loans to repayments
-    summary: Ugandan President Yoweri Museveni said the government could consider increasing Parish Development Model loans from Shs1 million to Shs4 million if borrowers repay their existing loans reliably.
-    facts: Museveni said each parish had received Shs400 million so far.
-    who_says_what: ''
-    analysis: Farmers planning their next planting season still need budgets that work with the funding already available. The higher amount remains a proposal.
-    notes: Museveni in Kiruhura. Current Shs1 million, possible Shs4 million conditional on repayment. Shs400 million per parish according to president.
-    sectors:
-    - business
-    - farming
-    countries:
-    - Uganda
-    source:
-      publisher: Daily Monitor
-      title: Museveni hints at Shs4m PDM loans for good payers
-      url: https://www.businessdailyafrica.com/uganda/news/national/museveni-hints-at-shs4m-pdm-loans-for-good-payers-11262548
-      published: 2026-12-28
-  - headline: Tanzanian trade debate turns to who processes export crops
-    summary: Analysts interviewed by The Citizen urged Tanzania to negotiate for local processing and technology transfer alongside access to foreign markets as the country develops new trading relationships.
-    facts: Russia’s economic development minister previously expressed interest in buying Tanzanian coffee, tobacco, avocados and nuts.
-    who_says_what: ''
-    analysis: Coffee exporters can ask buyers to quote separately for green and roasted beans. The difference helps assess whether a local roasting line could cover its costs.
-    notes: The Citizen analysis of trade ties. Experts favour processing and skills transfer. Earlier Russian interest in coffee, tobacco, avocados and nuts.
-    sectors:
-    - farming
-    - manufacturing
-    countries:
-    - Tanzania
-    source:
-      publisher: The Citizen
-      title: Tanzania challenged to capture more value addition from trade
-      url: https://www.thecitizen.co.tz/tanzania/business/tanzania-challenged-to-capture-more-value-addition-from-trade-11262536
-      published: 2026-12-28
-  - headline: Enugu Air targets flights to the United States and Guangzhou
-    summary: Enugu State Governor Peter Mbah said the state airline aims to extend its network to the United States and Guangzhou in China by the end of the first quarter of 2027.
-    facts: Enugu Air recently resumed its Lagos to London Gatwick service after a disruption.
-    who_says_what: ''
-    analysis: Importers sourcing goods in southern China will need confirmed schedules and cargo allowances before changing freight arrangements.
-    notes: Mbah first quarter 2027 US and Guangzhou target. Lagos to Gatwick resumed. No confirmed new timetable.
-    sectors:
-    - transport
-    countries:
-    - Nigeria
-    source:
-      publisher: Nairametrics
-      title: Gov. Peter Mbah says Enugu Air targets US, China routes by Q1 2027
-      url: https://nairametrics.com/2026/12/24/gov-peter-mbah-says-enugu-air-targets-us-china-routes-by-q1-2027/
-      published: 2026-12-24
-  - headline: Egypt and Bahrain seek to double trade as ministers meet
-    summary: Egyptian Prime Minister Mostafa Madbouly said Egypt and Bahrain want to double trade between the two countries after exchanging goods and services worth about $315 million in 2025.
-    facts: Madbouly highlighted renewable energy and electric vehicle manufacturing as areas where Egypt wants Bahraini investment.
-    who_says_what: ''
-    analysis: Component suppliers can use the sector list to identify prospective partners. A trade target gives no indication of when factories will place orders.
-    notes: Madbouly in Manama. Bilateral trade around $315 million in 2025. Aim to double. Renewables and electric vehicles.
-    sectors:
-    - business
-    - invest
-    countries:
-    - Egypt
-    source:
-      publisher: Daily News Egypt
-      title: Egypt, Bahrain seek to double bilateral trade, expand investment partnerships
-      url: https://dailynewsegypt.com/2026/12/27/egypt-bahrain-seek-to-double-bilateral-trade-expand-investment-partnerships/
-      published: 2026-12-27
-  - headline: Openserve revenue growth accelerates after years of fixed-line decline
-    summary: Telkom’s South African fixed-line division Openserve reported revenue growth of 4.2% in the six months to September 2026, after a long decline in traditional telephone and copper broadband services.
-    facts: Revenue rose 2.3% in the financial year to March 2026, its first annual gain in nine financial years.
-    who_says_what: ''
-    analysis: Internet providers weighing expansion can compare the number of homes connected with those the network passes to judge demand in a particular district.
-    notes: Openserve half year September 2026 up 4.2%. Year to March 2026 up 2.3%, first annual growth in nine years. Copper and traditional phone decline.
-    sectors:
-    - tech
-    countries:
-    - South Africa
-    source:
-      publisher: MyBroadband
-      title: Telkom’s golden goose is back – MyBroadband
-      url: https://mybroadband.co.za/news/fibre/677833-telkoms-golden-goose-is-back.html
-      published: 2026-12-26
-  - headline: SK hynix begins mass production of new high-bandwidth memory chips
-    summary: South Korea’s SK hynix said it had begun producing its HBM4E memory chip at scale as it competes with Samsung Electronics in the market for faster memory.
-    facts: The company said its eight-layer design stores 32 gigabytes and improves power efficiency by at least 20% over the previous generation.
-    who_says_what: ''
-    analysis: African data centre buyers should compare complete servers under the same workload. An individual memory component can account for only part of the electricity bill.
-    notes: SK hynix HBM4E mass production. Samsung competitor. Company specifications eight layers 32 gigabytes at least 20% better power efficiency.
-    sectors:
-    - tech
-    - manufacturing
-    countries: []
-    source:
-      publisher: The Korea Herald
-      title: SK hynix begins mass production of HBM4E
-      url: https://m.koreaherald.com/article/10980844
-      published: 2026-12-27
-  - headline: Rwandan teenager builds working model excavator with ordinary syringes
-    summary: In Kigali, 19-year-old Olivier Ndayisaba has built miniature machinery from wood, plastic and metal. KT Press described how he uses ordinary syringes to control a model excavator.
-    facts: Air pushed through the controls extends and lifts the machine’s arms.
-    who_says_what: ''
-    analysis: Training centres with limited equipment budgets could use similar models to teach how a control movement translates into motion on a work site.
-    notes: KT Press profile. Kigali, Olivier Ndayisaba 19, wood plastic metal, syringe board and air move model excavator arms.
-    sectors:
-    - education
-    - tech
-    countries:
-    - Rwanda
-    source:
-      publisher: KT Press
-      title: 'Rwanda 2026: A Year of Nurturing the Minds Behind Tomorrow’s Digital Economy'
-      url: https://www.ktpress.rw/2026/12/rwanda-2026-a-year-of-nurturing-the-minds-behind-tomorrows-digital-economy/
-      published: 2026-12-28
-  - headline: South African mobile operators seek growth by selling network access
-    summary: South Africa’s largest mobile operators are putting more emphasis on selling access to other providers as revenue from their own retail customers stagnates, according to MyBroadband.
-    facts: MTN and Cell C carry traffic for customers who buy service from virtual mobile operators.
-    who_says_what: ''
-    analysis: A retailer launching a mobile brand can rent coverage. Its ability to compete will depend on wholesale rates and the cost of supporting subscribers.
-    notes: MyBroadband reports stagnant retail income, wholesale focus and virtual operators on MTN and Cell C.
-    sectors:
-    - tech
-    - business
-    countries:
-    - South Africa
-    source:
-      publisher: MyBroadband
-      title: Vodacom and MTN becoming like fibre companies in South Africa – MyBroadband
-      url: https://mybroadband.co.za/news/cellular/674320-vodacom-and-mtn-becoming-like-fibre-companies-in-south-africa.html
-      published: 2026-12-27
-  - headline: Nigerian scientist leads early computer study of malaria vaccine candidate
-    summary: A US research team led by Nigerian scientist Collins Mamudu has designed a potential malaria vaccine using computer models, Punch reported. The proposed candidate still needs experimental testing.
-    facts: The team published its study in Biology on 7 December 2026.
-    who_says_what: ''
-    analysis: Research funders assessing the work need to distinguish the cost of testing an idea from the much larger commitment involved in producing a vaccine.
-    notes: Punch covers Mamudu’s US team. Biology 7 December 2026. Computational proposal only. Experimental validation outstanding.
-    sectors:
-    - health
-    - tech
-    countries:
-    - Nigeria
-    source:
-      publisher: Punch
-      title: Nigerian scientist leads research in new malaria vaccine
-      url: https://punchng.com/nigerian-scientist-leads-research-in-new-malaria-vaccine/
-      published: 2026-12-29
-  - headline: Mombasa hospital ship visit brings Kenyan and Chinese clinicians together
-    summary: Kenyan and Chinese doctors reviewed patient cases together at Kenya Navy Hospital in Mombasa during a visit by the Chinese naval hospital ship Auspicious Ark, Xinhua reported.
-    facts: The programme combined free medical care with professional exchanges over a seven-day visit.
-    who_says_what: ''
-    analysis: A useful measure for hospital managers is how many clinical teams continue exchanging expertise once a visiting ship leaves port.
-    notes: Mombasa Kenya Navy Hospital joint assessment. Auspicious Ark seven-day visit included free care and staff exchanges.
-    sectors:
-    - health
-    - education
-    countries:
-    - Kenya
-    source:
-      publisher: Xinhua
-      title: Navy hospital ship visit advances China-Kenya health cooperation
-      url: https://english.news.cn/africa/20261225/8d7f679af0384efbb5adb566fc83eeaa/c.html
+      title: "CDs make unlikely comeback as Gen Z buys music it may never play"
+      url: "https://www.reuters.com/business/media-telecom/cds-make-unlikely-comeback-gen-z-buys-music-it-may-never-play-2026-12-25/"
       published: 2026-12-25
-  - headline: China gains ground among young Africans considering a move abroad
-    summary: Among young Africans interested in moving overseas, 16% chose China as their preferred destination in the African Youth Survey, up from 13% two years earlier, Xinhua reported.
-    facts: Western Europe attracted 17%. The survey covered nearly 5,000 people aged 18 to 24 across 16 African countries.
-    who_says_what: ''
-    analysis: Universities recruiting across Africa can compare preferences with applications and enrolments to see where interest turns into actual demand.
-    notes: African Youth Survey nearly 5,000 aged 18 to 24 in 16 countries. Potential movers China 16% versus 13% two years earlier. Western Europe 17%.
-    sectors:
-    - education
-    countries: []
-    source:
-      publisher: Xinhua
-      title: 'Xinhua Headlines: China increasingly attractive to young Africans seeking study, career opportunities'
-      url: https://english.news.cn/20261227/2eb547c4618142c19b25115a374d5b56/c.html
-      published: 2026-12-27
-  - headline: Saudi Arabia signs development agreement for new Abha airport
-    summary: Saudi Arabia has signed a 30-year agreement to develop Abha International Airport, with plans to accommodate more than 13 million passengers annually once all phases are complete, Arab News reported.
-    facts: The project targets capacity for more than 7 million passengers a year by 2030.
-    who_says_what: ''
-    analysis: African carriers assessing routes into southern Saudi Arabia will need to compare passenger demand with the dates that new airport capacity becomes available.
-    notes: Arab News reports 30-year deal. Target above 7 million annually by 2030 and above 13 million eventually.
-    sectors:
-    - transport
-    - tourism
-    countries: []
-    source:
-      publisher: Arab News
-      title: New Abha airport project targets capacity of over 13m passengers
-      url: https://www.arabnews.com/business/new-abha-airport-project-targets-capacity-of-over-13m-passengers-3017680
-      published: 2026-12-24
-  - headline: Saudi hotel spending rises even as transaction numbers fall
-    summary: Saudi hotel spending through point-of-sale terminals rose 12.5% in the week ending 19 December, Arab News reported. The number of hotel transactions fell 3.7% over the same period.
-    facts: The terminals recorded 762,000 hotel transactions during the week.
-    who_says_what: ''
-    analysis: Hotel operators comparing tourism markets should separate the size of each payment from the number of guests. A single transaction can cover several nights.
-    notes: Saudi weekly hotel point-of-sale spending up 12.5% to 19 December. Transactions down 3.7% to 762,000.
-    sectors:
-    - tourism
-    countries: []
-    source:
-      publisher: Arab News
-      title: Saudi hotel spending jumps 12.5% as winter tourism gains momentum
-      url: https://www.arabnews.com/finance/saudi-hotel-spending-jumps-125-as-winter-tourism-gains-momentum-3017511
-      published: 2026-12-25
-  - headline: Aircraft parts and chip machinery lift Japanese factory output
-    summary: Japan’s industrial production rose 0.2% in November from October, the economy ministry reported. Higher output of aircraft parts and machinery for making semiconductors helped lift the overall figure.
-    facts: Production was 4.8% higher than a year earlier.
-    who_says_what: ''
-    analysis: African distributors importing Japanese equipment can check delivery estimates by product line. The national increase reflects demand in a narrow set of industries.
-    notes: Japan ministry November industrial output up 0.2% month on month and 4.8% annually. Aircraft parts and semiconductor machinery contributed.
-    sectors:
-    - manufacturing
-    countries: []
-    source:
-      publisher: Bloomberg via The Edge Malaysia
-      title: Japan’s factory output ekes out gains as AI uncertainty gathers
-      url: https://theedgemalaysia.com/node/831089
-      published: 2026-12-28
-  - headline: UK Boxing Day footfall falls as high streets lose shoppers
-    summary: UK retail destinations recorded 9.4% fewer visits on Boxing Day than a year earlier, according to MRI Software. High streets saw a sharper decline of 13%.
-    facts: By midday the overall count was only 0.2% below the previous year.
-    who_says_what: ''
-    analysis: African clothing suppliers selling into Britain need retailers’ sales and stock figures alongside footfall. Visits alone reveal little about the value of orders placed online.
-    notes: MRI Software visits down 9.4% on Boxing Day, high streets down 13%, midday gap 0.2%.
-    sectors:
-    - business
-    countries: []
-    source:
-      publisher: The Guardian
-      title: Boxing Day shopper numbers down almost 10% in UK compared with 2025
-      url: https://www.theguardian.com/business/2026/dec/27/fewer-shoppers-uk-high-streets-boxing-day-budgets-weather
-      published: 2026-12-27
