@@ -1,6 +1,6 @@
 # News desk: 2026-12-30.yaml
 
-30 loaded for the owner to read, 1 refused.
+31 loaded for the owner to read, 0 refused.
 
 - 114: Virtus secures $475 million credit line for two Congolese mines
 - 115: Zambia’s Kafue solar project starts construction after financing closes (Needs specialist review: land, carbon, allegations or investment promotion)
@@ -10,6 +10,7 @@
 - 119: Ghana says Japan’s Meiji plans cocoa processing factory next year
 - 120: Launch Africa backs Makeba’s mobile payments business in Cabo Verde
 - 121: Tanzania checks bus tickets against digital fares during holiday rush
+- 144: Ivorian cocoa ports receive 35% more beans than a year earlier
 - 122: Kenya’s Tenwek Hospital turns to paper as systems outage continues
 - 123: Nigerian banks and discount houses hold ₦7.05 trillion at central bank
 - 124: French holiday bookings for Morocco climb 32% despite wider decline
@@ -32,5 +33,4 @@
 - 141: Britain sets August start for sports sponsorship ban on unlicensed bookmakers
 - 142: Former Nigeria captain Ahmed Musa joins Nepal’s Birgunj All Stars
 - 143: US compact disc sales rise as fans collect physical albums
-- REFUSED: Ivorian cocoa ports receive 35% more beans than a year earlier: not an African country name we use: Côte d’Ivoire
 
