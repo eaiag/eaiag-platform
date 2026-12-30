@@ -113,7 +113,7 @@ stories:
     analysis: "A busy week can stretch port storage while grinders still face a shortage across the month. Buyers should check how much of the latest intake is available for prompt shipment."
     notes: "Exporter estimates for week to 27 December, two main ports 81,000 tonnes versus 60,000 tonnes last year, up 35%. Four weeks down 4.1%."
     sectors: ["farming","transport"]
-    countries: ["Côte d’Ivoire"]
+    countries: ["Côte d'Ivoire"]
     source:
       publisher: "Cocoa Market Hub"
       title: "Ivory Coast cocoa arrivals rise 35% to 81,000 tonnes"
