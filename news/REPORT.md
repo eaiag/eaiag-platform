@@ -1,45 +1,36 @@
 # News desk: 2026-12-30.yaml
 
-40 loaded for the owner to read, 0 refused.
+30 loaded for the owner to read, 1 refused.
 
-- 75: Kenya lists 350 projects worth $55.4 billion across 40 counties
-- 76: Busoga farmers challenge buying terms at Uganda’s cassava starch factory
-- 86: Nigeria keeps January start date for domestic payment data rules
-- 77: MTN Nigeria secures final approval to acquire Mafab spectrum
-- 78: Niger prepares its section of the proposed Trans-Saharan gas pipeline
-- 87: Ghana’s banks report a smaller share of loans in trouble
-- 88: China sets lower provisional import duties on 936 products
-- 79: Afreximbank reports $1.02 billion in creative industry deals in Lagos
-- 89: Kenya Railways targets December finish for Nairobi stadium line
-- 68: Olam Agri warns trade divisions could raise food costs
-- 81: Trump says he will let US chip restrictions become law
-- 90: Eskom reports lower diesel spending as more generators stay available
-- 82: Kenya highlights cotton supply gap as garment factories depend on imports
-- 91: Japan shipped more hybrid cars to Morocco in November
-- 80: Ontario lithium study puts contingency costs in the spotlight
-- 92: Zimbabwe club president calls for larger football sponsorship deal
-- 83: Dollar approaches its strongest annual performance since 2022 as demand holds
-- 84: Oil outlook for 2027 hinges on shipping through Hormuz
-- 93: European buyers sign fewer megawatts under long-term power contracts
-- 85: European Union closes recovery fund with final payments to three countries
-- 94: Ugandan mobile wallets can now pay merchants across East Africa
-- 95: Egypt plans 14 investment zones with private operators taking five
-- 96: Diamond slump deepens October decline in South African mining
-- 97: Zimbabwe councils approach deadline for owners of unapproved buildings
-- 98: Tanzania’s national parks collect Sh323.53 billion in five months
-- 99: Museveni links possible increase in parish loans to repayments
-- 100: Tanzanian trade debate turns to who processes export crops
-- 101: Enugu Air targets flights to the United States and Guangzhou
-- 102: Egypt and Bahrain seek to double trade as ministers meet
-- 103: Openserve revenue growth accelerates after years of fixed-line decline
-- 104: SK hynix begins mass production of new high-bandwidth memory chips
-- 105: Rwandan teenager builds working model excavator with ordinary syringes
-- 106: South African mobile operators seek growth by selling network access
-- 107: Nigerian scientist leads early computer study of malaria vaccine candidate
-- 108: Mombasa hospital ship visit brings Kenyan and Chinese clinicians together
-- 109: China gains ground among young Africans considering a move abroad
-- 110: Saudi Arabia signs development agreement for new Abha airport
-- 111: Saudi hotel spending rises even as transaction numbers fall
-- 112: Aircraft parts and chip machinery lift Japanese factory output
-- 113: UK Boxing Day footfall falls as high streets lose shoppers
+- 114: Virtus secures $475 million credit line for two Congolese mines
+- 115: Zambia’s Kafue solar project starts construction after financing closes (Needs specialist review: land, carbon, allegations or investment promotion)
+- 116: Nigeria’s UBA puts another KSh2.1 billion into its Kenyan bank
+- 117: Uganda ships 12.5% more coffee but earnings rise just 2.1%
+- 118: Starlink overtakes Spectranet in Nigeria’s internet service provider rankings
+- 119: Ghana says Japan’s Meiji plans cocoa processing factory next year
+- 120: Launch Africa backs Makeba’s mobile payments business in Cabo Verde
+- 121: Tanzania checks bus tickets against digital fares during holiday rush
+- 122: Kenya’s Tenwek Hospital turns to paper as systems outage continues
+- 123: Nigerian banks and discount houses hold ₦7.05 trillion at central bank
+- 124: French holiday bookings for Morocco climb 32% despite wider decline
+- 125: Ghana’s Ashanti land office expands digital tracking for property registrations (Needs specialist review: land, carbon, allegations or investment promotion)
+- 126: Developer hands over keys at Lagos apartment complex in Lekki
+- 127: Royal Salt installs gas engines at factories in two Nigerian cities
+- 128: Zimbabwe adds livestock markets to local drought relief centres
+- 129: Vietnamese province adjusts fish stocking calendar for saltwater intrusion
+- 130: Zimbabwe School of Mines explores training places for Zambian students
+- 131: Ghana plans shared AI centre and faster rural mobile networks
+- 132: Funke Akindele’s latest film takes over ₦1.2 billion in 18 days
+- 133: Kenya keeps Lake Nakuru and other wildlife parks open over holidays
+- 134: India returns to positive net foreign direct investment in October
+- 135: Indian rupee falls for ninth session as importers seek dollars
+- 136: Shenzhen’s Yantian terminal passes 17 million container units for first time
+- 137: New Fortress restarts Mexican floating gas plant after turbine replacement
+- 138: China’s carbon market sees smaller trades rise as block deals ease (Needs specialist review: land, carbon, allegations or investment promotion)
+- 139: MiniMax says its AI designed a chip still awaiting silicon tests
+- 140: Reed reports steep fall in graduate vacancies on British jobs site
+- 141: Britain sets August start for sports sponsorship ban on unlicensed bookmakers
+- 142: Former Nigeria captain Ahmed Musa joins Nepal’s Birgunj All Stars
+- 143: US compact disc sales rise as fans collect physical albums
+- REFUSED: Ivorian cocoa ports receive 35% more beans than a year earlier: not an African country name we use: Côte d’Ivoire
 
