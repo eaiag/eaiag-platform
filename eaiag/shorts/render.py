@@ -109,9 +109,11 @@ def _qr(url: str, size: int) -> Image.Image:
 
 # The first amount in a sentence that is worth showing large: money, a percentage, or a number with its unit.
 _FIGURE = re.compile(
-    r"(?:US\$|USD ?|KES ?|UGX ?|RWF ?|[$€£₦])\d[\d,.]*\d?(?: ?(?:million|billion|trillion|bn|m))?\b"
-    r"|\b\d[\d,.]*(?:%| per ?cent\b)"
-    r"|\b\d[\d,.]*[ -](?:million|billion|trillion|GW|MW|km|tonnes|tons|barrels|jobs|countries|days?|months?|years?)\b")
+    r"(?:US\$|[$€£₦]|GH₵|(?:\b(?:USD|EUR|GBP|CAD|AUD|INR|CNY|JPY|ZAR|NGN|GHS|EGP|MAD|KES|UGX|TZS|RWF|[KTU]?Sh)) ?)"
+    r"\d[\d,.]*\d?(?: ?(?:million|billion|trillion|bn|m))?\b"
+    # Never the tail of a longer number or of an amount in another currency: "KSh2.1 billion" is not "1 billion".
+    r"|(?<![\w.,$€£₦₵])\d[\d,.]*(?:%| per ?cent\b)"
+    r"|(?<![\w.,$€£₦₵])\d[\d,.]*[ -](?:million|billion|trillion|GW|MW|km|tonnes|tons|barrels|jobs|countries|days?|months?|years?)\b(?!-)")
 
 
 def figure_in(text: str) -> str:
@@ -197,9 +199,9 @@ class Painter:
                 self._cache[key] = im.convert("RGB")
         im = self._cache[key]
         scale = min(im.width / w, im.height / h) / (1 + 0.10 * zoom)
-        cw, ch = w * scale, h * scale
+        cw, ch = min(im.width, w * scale), min(im.height, h * scale)  # rounding must never step outside the photo
         left, top = (im.width - cw) * (0.42 + 0.16 * zoom), (im.height - ch) / 2
-        return im.resize((w, h), Image.BILINEAR, box=(left, top, left + cw, top + ch))
+        return im.resize((w, h), Image.BILINEAR, box=(left, top, min(im.width, left + cw), min(im.height, top + ch)))
 
     def _map(self, brief, clock: float, ground) -> Image.Image:
         """The dotted map of Africa: a slow wave of light, and a labelled pulse on the story's own countries."""
