@@ -198,7 +198,7 @@ def test_front_page_leads_with_world_news_and_story_has_source_button(session, t
     menu = menu[:menu.index("</nav>")]
     # Owner, 27 Dec 2026: the Manus V2 menu and its interactive front page replace four choices and no script.
     assert [menu.count(x) for x in ("<a ", ">Latest<", ">World<", ">Africa<", ">Deal Window<", ">Sectors<")] == [7, 1, 1, 1, 1, 1]
-    assert "<video" not in home and home.count("<script") == 1 and '<script src="/static/site.js" defer></script>' in home
+    assert "<video" not in home and home.count("<script") == 1 and '<script src="/static/site.js?v=' in home
     story = page(f"brief/{world.id}.html")
     assert "Read the full story at Example News" in story and 'href="https://t.example/world story"' in story
     assert story.index("Read the full story") < story.index("Reported fact") < story.index("Who says what") < story.index("Our analysis")

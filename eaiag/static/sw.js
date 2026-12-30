@@ -61,7 +61,17 @@ async function file(e) {
   const cache = await caches.open(FILES), saved = await cache.match(e.request);
   const live = fetch(e.request).then(r => { if (good(r)) e.waitUntil(cache.put(e.request, r.clone())); return r; });
   if (saved) { e.waitUntil(live.catch(() => {})); return saved; }
-  return live;
+  // Styles and the script carry their version in the address (?v=). A new version comes from the network and
+  // replaces the older copies; without a connection the copy we have is used.
+  try {
+    const r = await live, u = new URL(e.request.url);
+    if (u.search && good(r)) e.waitUntil((async () => {
+      for (const old of await cache.keys()) { const o = new URL(old.url); if (o.pathname === u.pathname && o.search && o.search !== u.search) await cache.delete(old); }
+    })());
+    return r;
+  } catch {
+    return (await cache.match(e.request, { ignoreSearch: true })) || Response.error();
+  }
 }
 
 self.addEventListener("fetch", e => {

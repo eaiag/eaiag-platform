@@ -8,6 +8,7 @@ deadline are checked again just before release.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -88,10 +89,15 @@ def _plain(text: str | None) -> str:
     return _capital(re.sub(r"^\s*(?:interpretation|analysis)\s*:\s*", "", text or "", flags=re.IGNORECASE))
 
 
+def asset(name: str) -> str:
+    """The address of a style or script file, changed whenever its content changes, so no reader keeps an old design."""
+    return f"/static/{name}?v={hashlib.sha256((Path(__file__).parent / 'static' / name).read_bytes()).hexdigest()[:10]}"
+
+
 def _environment() -> Environment:
     env = Environment(loader=PackageLoader("eaiag", "templates/site"), autoescape=select_autoescape(["html", "xml"]))
     env.globals.update(sector_label=taxonomy.sector_label, labels=taxonomy.LABELS, stage_labels=taxonomy.STAGE_LABELS,
-                       sectors=taxonomy.SECTORS, stages=taxonomy.STAGES, edition_day=edition_day)
+                       sectors=taxonomy.SECTORS, stages=taxonomy.STAGES, edition_day=edition_day, asset=asset)
     env.filters["eat"] = lambda dt: _aware(dt).astimezone(EAT).strftime("%d %B %Y, %H:%M EAT") if dt else ""
     env.filters["day"] = lambda d: d.strftime("%d %B %Y") if d else ""
     # Links to other sites: only http(s), whatever reached the database (defence in depth).

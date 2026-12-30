@@ -64,3 +64,15 @@ def test_every_page_and_story_can_be_shared(session, tmp_path):
     for part in (top[top.index("<main"):], rest):
         for name in ("WhatsApp", "Facebook", ">X<", "LinkedIn", "Copy link"):
             assert name in part
+
+
+def test_styles_and_script_carry_the_version_of_their_content(session, tmp_path):
+    """Returning readers kept yesterday's styles after a design change (found on the live site, 30 Dec 2026)."""
+    import hashlib
+    import re
+    from eaiag.publish import build_site
+    build_site(session, tmp_path, "https://eaiag.example", NOW, public_url="")
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    for name in ("site.css", "v2.css", "site.js"):
+        version = re.search(rf'"/static/{re.escape(name)}\?v=([0-9a-f]+)"', page)[1]
+        assert hashlib.sha256((tmp_path / "static" / name).read_bytes()).hexdigest().startswith(version)
