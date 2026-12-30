@@ -156,6 +156,13 @@ def cmd_budget(args, settings) -> int:
     return 0
 
 
+def cmd_due(args, settings) -> int:
+    from .morning import due
+    with session_scope(settings.database_url) as s:
+        print(due(s))
+    return 0
+
+
 def cmd_shorts(args, settings) -> int:
     from datetime import date, datetime
 
@@ -285,6 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--limit", type=int, default=0)
     p = sub.add_parser("publish", help="publish today's edition from approved briefs")
     p.add_argument("--kind", choices=["tue", "fri", "day"], help="override the edition day")
+    sub.add_parser("due", help="print the morning step that is still missing (publish or shorts), or nothing")
     sub.add_parser("build", help="rebuild the static site, for example after a correction")
     sub.add_parser("budget", help="show this month's AI spending")
     p = sub.add_parser("news", help="load the news desk's edition file (news/YYYY-MM-DD.yaml) as drafts; never approves or publishes")

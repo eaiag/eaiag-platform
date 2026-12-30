@@ -12,9 +12,11 @@ server to rent or look after. The owner reviews everything before it goes out.
 | Any time before the edition | **The owner looks at the review preview, then presses Approve drafts** |
 | Every run | Reject waiting drafts whose source is more than seven days old (open tenders are kept) |
 | 07:00 every morning | Publish every story the owner approved, up to 40 |
+| 07:07 to 11:52, every 15 minutes | Backup: if GitHub's timer did not start the 07:00 edition or the 07:30 Shorts, start it (`morning.yml`). It never approves a story |
 | 07:30 every day | Render the day's Shorts from published stories (downloadable from the run for 30 days) |
 
-Workflows: `.github/workflows/pipeline.yml` and `.github/workflows/approve.yml`.
+Workflows: `.github/workflows/pipeline.yml`, `.github/workflows/morning.yml` and `.github/workflows/approve.yml`.
+GitHub does not promise that timed jobs start on time, so an exact 07:00 is not guaranteed.
 
 Where things are kept, all inside this private repository:
 
