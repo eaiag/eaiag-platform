@@ -219,6 +219,7 @@ photos:
     height: 1020
     sectors: [environment, carbon, land]
     words: [forest, forests, rainforest]
+    only_words: true
   - file: textile-factory.jpg
     country: India
     alt: "Two workers at a table in a textile factory"
@@ -415,6 +416,18 @@ photos:
     height: 1813
     sectors: [transport, business]
     words: [morocco, moroccan, casablanca]
+    only_words: true
+  - file: indian-rupee-notes.jpg
+    alt: "Indian rupee banknotes laid over each other"
+    shows: "Indian rupee banknotes"
+    credit: "Photo by Subhankar kumar Mahato on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-photo-of-an-indian-rupees-4246844/
+    checked: '2026-12-30'
+    width: 1360
+    height: 906
+    sectors: [business, invest]
+    words: [rupee, rupees]
     only_words: true
   - file: dollar-notes.jpg
     alt: "US dollar notes seen close up"
@@ -663,4 +676,52 @@ photos:
     height: 907
     sectors: [business]
     words: [footfall, shoppers, retail]
+    only_words: true
+  - file: cattle-keffi.jpg
+    alt: "Long-horned cattle standing together in a pen"
+    shows: "cattle at a farm in Keffi, Nigeria"
+    credit: "Photo by Ameer Umar on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/ankole-bull-among-the-herd-in-the-corral-26706139/
+    checked: '2026-12-30'
+    width: 1360
+    height: 907
+    sectors: [farming, environment]
+    words: [livestock, cattle, herders, pastoralists, grazing]
+    only_words: true
+  - file: mumbai-twilight.jpg
+    alt: "Tall buildings on the Mumbai skyline at twilight"
+    shows: "Mumbai, India"
+    credit: "Photo by Vitthal Dikonda on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/mumbai-urban-skyline-at-twilight-31713110/
+    checked: '2026-12-30'
+    width: 1360
+    height: 907
+    sectors: [invest, business, realestate]
+    words: [india, mumbai]
+    only_words: true
+  - file: fish-farm-ponds.jpg
+    alt: "Fish ponds and a palm plantation beside the sea, from above"
+    shows: "coastal fish farms seen from the air"
+    credit: "Photo by Quang Nguyen Vinh on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-fish-farms-6872322/
+    checked: '2026-12-30'
+    width: 1360
+    height: 1044
+    sectors: [farming, environment]
+    words: [fish, aquaculture, hatchery, hatcheries, tilapia, catfish]
+    only_words: true
+  - file: industrial-pipes-lisbon.jpg
+    alt: "Red and black pipes and machinery inside an industrial plant"
+    shows: "industrial machinery at a plant in Lisbon, Portugal"
+    credit: "Photo by Magda Ehlers on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/red-and-gray-industrial-machinery-2569842/
+    checked: '2026-12-30'
+    width: 1360
+    height: 907
+    sectors: [energy, manufacturing, oil]
+    words: [engines, engine, generators, boiler]
     only_words: true
