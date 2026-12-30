@@ -485,7 +485,7 @@ html:not(.js) :is(.audio-briefing-section,.hero-arrow,.hero-controls,.search-tri
 .share-panel :is(a,button):is(:hover,:focus-visible) {background:var(--surface);color:var(--red)}
 @media (min-width:761px) {.utility-right .share-page {display:none}}
 @media (max-width:760px) {.share-menu {display:none}}
-@media (max-width:1300px) {.tagline {display:none}}
+@media (max-width:1360px) {.tagline {display:none}}
 
 /* The first section: steady while stories change, and as tall as the screen allows on a computer (owner, 30 Dec 2026) */
 .hero-wrap.measuring .hero-grid {align-items:start}
@@ -502,4 +502,16 @@ html:not(.js) :is(.audio-briefing-section,.hero-arrow,.hero-controls,.search-tri
   .v2 :is(.masthead,.hero-wrap,.audio-briefing-inner,.ticker-inner,.footer-inner,.editorial-field,.utility-bar), .wrap {max-width:1640px}
   .v2 .deal-window-inner {max-width:1576px}
   .hero-grid {grid-template-columns:minmax(0,1.5fr) minmax(300px,.92fr) minmax(280px,.68fr)}
+}
+
+/* Small laptops and tablets on their side: one line of menu, buttons that keep their size, a calmer headline */
+.header-actions, .header-actions > * {flex-shrink:0}
+@media (min-width:761px) and (max-width:1240px) {
+  .masthead {gap:16px}
+  .main-nav {gap:14px;font-size:14px;white-space:nowrap}
+  .masthead .subscribe-button {display:none}
+}
+@media (min-width:901px) and (max-width:1180px) {
+  .hero-copy h2.hero-h {font-size:36px}
+  .next-story strong {font-size:17px}
 }
