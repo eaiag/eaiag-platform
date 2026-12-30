@@ -344,7 +344,7 @@ def test_no_advertising_price_on_the_front_page(session, tmp_path):
 def test_a_full_new_edition_has_the_front_page_to_itself(session, tmp_path):
     """Yesterday's stories came up again in the new edition (owner, 30 Dec 2026). They keep their own pages."""
     from eaiag.models import Edition
-    old, new = (Edition(slug=f"2026-12-{d}-day", kind="day", published_at=NOW) for d in (29, 30))
+    old, new = (Edition(slug=f"2026-12-{d}-day", kind="day", focus="World", published_at=NOW) for d in (29, 30))
     session.add_all([old, new])
     session.flush()
     briefs = _stories(session, 14)
