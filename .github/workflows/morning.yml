@@ -1,0 +1,55 @@
+# Backup for the 07:00 EAT edition and the 07:30 EAT videos (owner, 30 Dec 2026). GitHub can start timed jobs
+# hours late or skip them, so this looks several times each morning, and after each timed pipeline run, for a
+# job that is missing and starts it. It approves nothing and changes no data itself. Times are UTC (EAT is UTC+3).
+name: morning backup
+on:
+  schedule:
+    - cron: "7,22,37,52 4-8 * * *"   # 07:07 to 11:52 EAT, every 15 minutes
+    - cron: "11 9-14 * * *"          # hourly in the afternoon, for the videos
+  workflow_run:
+    workflows: [pipeline]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write      # only to start the pipeline
+concurrency:
+  group: eaiag-morning
+  cancel-in-progress: false
+jobs:
+  check:
+    # A run this job started is not followed up at once, so a failing step can never start itself over and over.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EAIAG_DATABASE_URL: sqlite:///data/eaiag.db
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e .
+      - run: deploy/github/sync.sh pull-data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Start what is missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          step="$(eaiag due)"
+          if [ -z "$step" ]; then echo "Nothing is missing"; exit 0; fi
+          # Never push another job (a waiting approval or news delivery) out of the queue: wait for the next look.
+          for workflow in pipeline.yml approve.yml news.yml; do
+            for state in queued in_progress waiting pending; do
+              n="$(gh api "repos/$GH_REPO/actions/workflows/$workflow/runs?status=$state&per_page=1" --jq .total_count)"
+              if [ "$n" != "0" ]; then echo "$workflow is $state: looking again later"; exit 0; fi
+            done
+          done
+          gh workflow run pipeline.yml --ref main -f step="$step"
+          echo "Started: $step"
