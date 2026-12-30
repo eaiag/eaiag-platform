@@ -14,6 +14,7 @@
    {% for b, p in leads %}<div class="hero-slide" data-slide="{{ loop.index0 }}"{{ ' hidden' if not loop.first }}>
     <div class="hero-kicker red"><span class="label-tick"></span>{{ sector(b) }}<span class="label-chip">{{ labels[b.label][0] }}</span></div>
     <h2 class="hero-h"><a class="hero-headline-btn" href="/brief/{{ b.id }}.html">{{ b.headline }}</a></h2>
+    <p class="hero-dek">{{ b.summary }}</p>
     <p class="for-africa">{{ africa(b) }}</p>
     <div class="hero-meta-row">{{ source(b) }}<a class="text-link hero-read-link" href="/brief/{{ b.id }}.html">Read the story {{ icon('arrow-up-right', 15) }}</a></div>
    </div>{% endfor %}

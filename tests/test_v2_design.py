@@ -360,3 +360,13 @@ def test_a_full_new_edition_has_the_front_page_to_itself(session, tmp_path):
     session.flush()
     build_site(session, tmp_path / "small", "https://eaiag.com", NOW)
     assert f"/brief/{briefs[0].id}.html" in (tmp_path / "small" / "index.html").read_text(encoding="utf-8")
+
+
+def test_every_page_has_a_share_menu_for_its_own_address(session, tmp_path):
+    """"We need share option on the desktop website version" (owner, 30 Dec 2026). The links work without the script."""
+    b = _stories(session, 1)[0]
+    page = _build(session, tmp_path)
+    home, story = _part(page("index.html"), '<details class="share-menu">', "</details>"), _part(page(f"brief/{b.id}.html"), '<details class="share-menu">', "</details>")
+    for name in ("WhatsApp", "Facebook", "LinkedIn", ">X<", "Email", "Copy link"):
+        assert name in home and name in story
+    assert 'data-copy="https://eaiag.example/"' in home and f'data-copy="https://eaiag.example/brief/{b.id}"' in story
