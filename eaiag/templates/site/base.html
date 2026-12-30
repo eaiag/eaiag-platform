@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="EAIAG">
 <link rel="preload" href="/static/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/site.css">
-<link rel="stylesheet" href="/static/v2.css">
+<link rel="stylesheet" href="{{ asset('site.css') }}">
+<link rel="stylesheet" href="{{ asset('v2.css') }}">
 <link rel="alternate" type="application/rss+xml" title="EAIAG" href="/feed.xml">
 {% if page is defined and page.endswith('.html') and not page.startswith('edition/') %}<link rel="canonical" href="{{ site_url }}/{{ '' if page == 'index.html' else page[:-5] }}">
 {% endif %}<meta property="og:site_name" content="EAIAG">
@@ -70,6 +70,6 @@
   <button class="square-button" type="submit">Subscribe</button></form>{% else %}<p>Sign-up opens soon.</p>{% endif %}{% if not public_url %}<p>Write for EAIAG: Applications open soon.</p>{% endif %}</div>
  <div class="footer-bottom"><span>© {{ built_at.year }} EAIAG</span><span>Connecting capital, commerce and opportunity.</span></div>
 </div></footer>
-<script src="/static/site.js" defer></script>
+<script src="{{ asset('site.js') }}" defer></script>
 </body>
 </html>
