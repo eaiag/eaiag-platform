@@ -1,0 +1,235 @@
+stories:
+  - headline: "Museveni sets 22 January target for Uganda’s first crude oil"
+    summary: "Ugandan President Yoweri Museveni says oil production is due to start at Kingfisher on 22 January 2027. He expects the larger Tilenga project to follow in April."
+    facts: "CNOOC Uganda operates Kingfisher. TotalEnergies operates Tilenga."
+    who_says_what: "The Independent reports projected capacity of 40,000 barrels per day at Kingfisher and 190,000 barrels per day at Tilenga."
+    analysis: "Local hauliers and maintenance firms have two different mobilisation dates to plan around. A confirmed order from each operator matters more for hiring crews than the national timetable."
+    notes: "Museveni address sets Kingfisher start 22 January 2027 and Tilenga for April. Operators CNOOC Uganda and TotalEnergies. Independent figures for expected capacity 40,000 barrels per day and 190,000 barrels per day respectively."
+    sectors: ["oil","energy"]
+    countries: ["Uganda"]
+    source:
+      publisher: "The Independent"
+      title: "UGANDA'S FIRST OIL FLOWS JANUARY 22"
+      url: "https://www.independent.co.ug/%F0%9F%9F%A5-ugandas-first-oil-flows-january-22/"
+      published: 2026-12-30
+  - headline: "Transport and food push Kenya’s inflation to a 42-month high"
+    summary: "Kenya’s annual inflation rate rose to 7.7% in December from 7.6% in November. Prices breached the government’s upper target for the second consecutive month, according to Business Daily."
+    facts: "The Kenya National Bureau of Statistics recorded annual increases of 18.3% for transport and 10.8% for food and non-alcoholic drinks."
+    who_says_what: ""
+    analysis: "A grocer offering home delivery faces pressure on both the basket and the trip. Tracking the cost of each separately can show which orders still cover delivery."
+    notes: "Kenya inflation 42-month high. December 7.7%, November 7.6%, second month above upper target. KNBS transport 18.3%, food and non-alcoholic beverages 10.8% year on year."
+    sectors: ["business","transport"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Business Daily"
+      title: "Kenya ends year with inflation at 42-month high"
+      url: "https://www.businessdailyafrica.com/bd/economy/kenya-ends-year-with-inflation-at-42-month-high-11265758"
+      published: 2026-12-31
+  - headline: "Egypt reviews plans for seven industrial zones targeting $7.2 billion"
+    summary: "Egypt’s cabinet has reviewed plans for seven new public free zones. The investment ministry envisages space for 502 projects across sites including New Alamein, New Sohag and New Aswan."
+    facts: "The proposed sites cover a combined 997.3 feddans, according to the ministry’s presentation."
+    who_says_what: "The ministry is targeting about $7.2 billion in investment and nearly 98,000 industrial jobs. Both figures are projections."
+    analysis: "Industrial suppliers can use the site list to map likely customers. The next milestones to watch are land allocations and the first signed factory leases."
+    notes: "Cabinet review, seven proposed public free zones, 502 projects on 997.3 feddans including New Alamein, New Sohag and New Aswan. Ministry targets $7.2 billion and nearly 98,000 jobs."
+    sectors: ["invest","manufacturing"]
+    countries: ["Egypt"]
+    source:
+      publisher: "Daily News Egypt"
+      title: "Cabinet reviews seven new free zones targeting $7.2bn in investment"
+      url: "https://dailynewsegypt.com/2026/12/30/cabinet-reviews-seven-new-free-zones-targeting-7-2bn-in-investment/"
+      published: 2026-12-31
+  - headline: "Average instant bank transfer in Ghana jumps by nearly half"
+    summary: "The average payment on Ghana’s GhIPSS Instant Pay network rose to GH¢5,871 in October from GH¢4,007 a year earlier, according to a News Ghana analysis of central bank data."
+    facts: "The value moving through the network grew 53.2% over the year. The number of transfers rose just 4.6%."
+    who_says_what: ""
+    analysis: "Payment companies that charge a flat fee per transfer will see a different revenue picture from those charging a percentage. The transaction count also tells us little about how many new users joined."
+    notes: "News Ghana divided Bank of Ghana payment value by count. October average GH¢5,871 versus GH¢4,007 a year ago, nearly 47% growth. Value up 53.2%, count up 4.6%."
+    sectors: ["tech","business"]
+    countries: ["Ghana"]
+    source:
+      publisher: "News Ghana"
+      title: "Ghana’s average instant bank transfer rises to GH¢5,871"
+      url: "https://newsghana.com.gh/ghanas-average-instant-bank-transfer-climbs-to-gh%C2%A25871/"
+      published: 2026-12-29
+  - headline: "Zimbabwe puts mining earnings at $11.91 billion through November"
+    summary: "Zimbabwe’s mines ministry estimates that the industry earned $11.91 billion in the first 11 months of 2026. Gold deliveries accounted for about 55% of that sum."
+    facts: "Lithium and platinum group metals together represented 81% of sales outside gold handled by the Minerals Marketing Corporation of Zimbabwe."
+    who_says_what: ""
+    analysis: "Suppliers looking beyond gold still face a concentrated customer base. A slowdown in lithium or platinum orders could affect demand for equipment across several mines at once."
+    notes: "Ministry estimate January to November 2026, 11 months, $11.91 billion mining earnings. Gold 55%. Lithium and platinum group metals 81% of MMCZ non-gold sales."
+    sectors: ["minerals","business"]
+    countries: ["Zimbabwe"]
+    source:
+      publisher: "The Herald"
+      title: "Mining sector earns US$11bn in 11 months"
+      url: "https://www.heraldonline.co.zw/mining-sector-earns-us11bn-in-11-months/"
+      published: 2026-12-29
+  - headline: "Morocco’s trade surplus with Britain widens to £569 million"
+    summary: "Morocco sold £569 million more in goods and services to Britain than it bought in the year to June 2026. Its surplus was £473 million in the previous comparable period."
+    facts: "Trade in both directions grew 6.2% to about £4.9 billion, according to British government figures reported by Hespress."
+    who_says_what: ""
+    analysis: "Freight companies assessing the route need the goods breakdown. A surplus that includes services cannot tell them how much cargo will be available for the return journey."
+    notes: "UK data via Hespress. Goods and services for year to June 2026. Moroccan surplus £569 million versus £473 million. Both directions £4.9 billion, up 6.2%."
+    sectors: ["business","transport"]
+    countries: ["Morocco"]
+    source:
+      publisher: "Hespress English"
+      title: "Morocco’s trade surplus with UK rises to £569 million as bilateral trade grows"
+      url: "https://en.hespress.com/152002-moroccos-trade-surplus-with-uk-rises-to-569-million-as-bilateral-trade-grows.html"
+      published: 2026-12-30
+  - headline: "Zimbabwe targets 47,222 hectares of fodder to protect cattle from drought"
+    summary: "Zimbabwe is seeking to grow livestock feed across 47,222 hectares as it prepares for possible drought. Government projections put about 2.3 million cattle at risk of feed shortages in 2027."
+    facts: "The estimate draws on conditions during the 2024 El Niño drought. It represents around 40% of the national herd."
+    who_says_what: ""
+    analysis: "Feed merchants can use the scenario to plan hay storage and transport. Actual orders will depend on rainfall and how much fodder farmers can grow locally."
+    notes: "Zimbabwe government target 47,222 hectares fodder. Scenario based on 2024 El Niño drought puts 2.3 million cattle or 40% of herd at risk in 2027."
+    sectors: ["farming","environment"]
+    countries: ["Zimbabwe"]
+    source:
+      publisher: "The Herald"
+      title: "Govt steps up fodder drive to protect national herd"
+      url: "https://www.heraldonline.co.zw/govt-steps-up-fodder-drive-to-protect-national-herd/"
+      published: 2026-12-28
+  - headline: "Tanzanian property manager launches app for owners tracking rentals remotely"
+    summary: "Mkuyu Africa has launched a mobile app that lets customers monitor transactions on apartments the company manages in Tanzania. Owners can follow activity between periodic reports, the company says."
+    facts: "Under Mkuyu’s leasing arrangement, customers buy apartments and leave the search for tenants to the company."
+    who_says_what: ""
+    analysis: "Owners living abroad should check whether rental entries can be matched to bank deposits and whether the app separates management fees from maintenance deductions."
+    notes: "Tanzania Mkuyu Africa launch. Company says owners can check property transactions by phone between reports. Buyers entrust tenant placement to Mkuyu."
+    sectors: ["realestate","tech"]
+    countries: ["Tanzania"]
+    source:
+      publisher: "The Citizen"
+      title: "Mkuyu launches app to boost property investment transparency"
+      url: "https://www.thecitizen.co.tz/tanzania/news/national/mkuyu-launches-app-to-boost-property-investment-transparency-11265462"
+      published: 2026-12-31
+  - headline: "Dongfeng and Egyptian partner look for local vehicle parts suppliers"
+    summary: "China’s Dongfeng and Egypt’s SN Automotive have signed an agreement to assess Egyptian suppliers of components for electric and conventional vehicles. The companies will examine production capacity and quality standards."
+    facts: "The parts under consideration include battery packs, body panels, electric motors and metal components."
+    who_says_what: ""
+    analysis: "A component maker seeking an order can prepare sample test results and evidence of repeatable production volumes. The agreement leaves supplier selection open."
+    notes: "SN Automotive and Dongfeng signed exploratory memorandum. Egyptian suppliers to be assessed for capacity and specifications. Battery packs, panels, motors and metal parts for electric and conventional vehicles."
+    sectors: ["manufacturing","transport"]
+    countries: ["Egypt"]
+    source:
+      publisher: "Daily News Egypt"
+      title: "Egypt’s SN Automotive, China’s Dongfeng explore localising EV, conventional vehicle components"
+      url: "https://dailynewsegypt.com/2026/12/30/egypts-sn-automotive-chinas-dongfeng-explore-localising-ev-conventional-vehicle-components/"
+      published: 2026-12-30
+  - headline: "Kampala boarding schools told to stagger arrivals for February reopening"
+    summary: "Uganda’s education ministry has confirmed that schools will open on 1 February 2027. Boarding schools in metropolitan Kampala must spread arrivals and departures across two to three days to ease congestion."
+    facts: "The first term ends on 30 April. The calendar covers private and government schools from pre-primary through secondary level."
+    who_says_what: ""
+    analysis: "School bus operators can combine trips across several days if schools share class schedules early. Families with children in different years may need separate journeys."
+    notes: "Uganda school opening 1 February 2027, first term closes 30 April. Kampala metropolitan boarding classes stagger reporting and closing over two to three days. Public and private pre-primary to secondary."
+    sectors: ["education","transport"]
+    countries: ["Uganda"]
+    source:
+      publisher: "The Independent"
+      title: "Schools Open February 1, 2027"
+      url: "https://www.independent.co.ug/schools-open-february-1-2027/"
+      published: 2026-12-31
+  - headline: "Sri Lanka plans battery subsidies for households installing rooftop solar"
+    summary: "Sri Lanka plans to cover part of the battery cost for households installing new rooftop solar systems in January, an energy ministry official told local media."
+    facts: "The ministry was still drafting the rules when it outlined the plan. The batteries would store daytime generation for delivery to the grid when needed."
+    who_says_what: ""
+    analysis: "African utilities considering a similar subsidy could compare the cost per unit delivered at evening peaks with the cost of buying extra power at those hours."
+    notes: "Sri Lankan energy ministry official Aponsu outlined January subsidy for batteries with new domestic rooftop solar. Rules being drafted. Daytime surplus stored for grid use."
+    sectors: ["energy","environment"]
+    countries: []
+    source:
+      publisher: "Xinhua"
+      title: "Sri Lanka to launch rooftop solar battery subsidy program in January"
+      url: "https://english.news.cn/20261227/f239db32415842c8a7fb2d9639d1f722/c.html"
+      published: 2026-12-27
+  - headline: "Chinese chip factories lean on imported machinery and salvaged parts"
+    summary: "Chinese chipmakers still rely on foreign machinery and servicing expertise, according to a Reuters review of more than 50 records documenting equipment orders and efforts to keep production lines running."
+    facts: "The records detail purchases from Japan and describe Chinese repair firms recovering scarce spare parts from second-hand equipment."
+    who_says_what: ""
+    analysis: "African manufacturers buying specialist machinery can ask vendors to quote the cost of replacement parts and local servicing alongside the purchase price. A missing part can idle an entire line."
+    notes: "Reuters reviewed more than 50 Chinese records. Dependence on foreign chip equipment and expertise, Japanese orders and spare parts salvaged from used machines."
+    sectors: ["tech","manufacturing"]
+    countries: []
+    source:
+      publisher: "Reuters"
+      title: "China reliant on foreign chipmaking gear as US curbs loom, records show"
+      url: "https://www.reuters.com/world/china/china-reliant-foreign-chipmaking-gear-us-curbs-loom-records-show-2026-12-31/"
+      published: 2026-12-31
+  - headline: "Indonesia introduces new mining levy with credit for taxes and royalties"
+    summary: "Indonesia has introduced a levy for selected mining companies that takes account of taxes and royalties already paid. The finance ministry set the rate at 60% of a defined measure of benefits."
+    facts: "The calculation adds net profit to existing tax and royalty payments, applies the rate and then subtracts those payments."
+    who_says_what: ""
+    analysis: "African mining ministries comparing fiscal regimes need to model deductions on the same project. Two countries quoting the same rate can collect different sums from the same mine."
+    notes: "Indonesian finance decree for certain miners. 60% applied to net profit plus current taxes and royalties, less taxes and royalties paid."
+    sectors: ["minerals","business"]
+    countries: []
+    source:
+      publisher: "Reuters"
+      title: "Indonesian mining shares drop after new 60% government levy ruling"
+      url: "https://www.reuters.com/markets/asia/indonesian-mining-shares-drop-after-new-60-government-levy-ruling-2026-12-29/"
+      published: 2026-12-29
+  - headline: "British generic drugmakers warn patent disputes could delay cheaper medicines"
+    summary: "Medicines UK, which represents generic drugmakers, says patent disputes could delay cheaper alternatives as protection on some widely used medicines expires. The group argues that delays could raise costs for Britain’s health service."
+    facts: "Separate patents can cover how a medicine is made, its dosage or a particular use even after protection for the active ingredient ends."
+    who_says_what: "The Association of the British Pharmaceutical Industry says patents help companies undertake costly and risky research."
+    analysis: "African procurement teams planning a generic tender should check local patent coverage and ask suppliers when they expect to be able to deliver."
+    notes: "Medicines UK warns of delays and NHS costs as major patents expire. Other patents may cover manufacture, dosage and use. British pharmaceutical association defends investment incentive."
+    sectors: ["health","manufacturing"]
+    countries: []
+    source:
+      publisher: "The Guardian"
+      title: "‘Abusive patent games’ to delay cheaper drugs cost NHS millions, makers of generics say"
+      url: "https://www.theguardian.com/society/2026/dec/31/patent-games-delay-cheaper-medicines-cost-nhs-millions"
+      published: 2026-12-31
+  - headline: "Nigeria’s consumer regulator questions concert organisers over services promised to fans"
+    summary: "Nigeria’s consumer protection commission has invited organisers of concerts featuring Seyi Vibez and Asake to provide information about possible breaches of consumer law. The invitation is part of an inquiry."
+    facts: "The commission identified the events as Swaguu Live in Concert and Future Fest. It said refunds should reflect the extent of any service organisers failed to provide."
+    who_says_what: ""
+    analysis: "Concert promoters can reduce disputes by spelling out what happens to tickets if a headline act misses a performance and who handles refund requests."
+    notes: "FCCPC invited Swaguu Live in Concert organiser and Future Fest organisers over possible consumer breaches involving Seyi Vibez and Asake events. Regulator links refunds to service shortfall. No ruling inferred."
+    sectors: ["arts","business"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Nairametrics"
+      title: "FCCPC invites Seyi Vibez, Asake concert organisers over alleged consumer rights violations"
+      url: "https://nairametrics.com/2026/12/31/fccpc-invites-seyi-vibez-asake-concert-organisers-over-alleged-consumer-rights-violations/"
+      published: 2026-12-31
+  - headline: "Kenyan families book private chefs for holiday meals at home"
+    summary: "Some Kenyan private chefs turned down bookings during December as families hired teams to prepare familiar festive dishes alongside restaurant-style meals at home, Business Daily reports."
+    facts: "Chef Maryanne Mungai said enquiries began in November. One family booked her team to travel to the coast for dinner."
+    who_says_what: ""
+    analysis: "An out-of-town booking can take a team away from several local jobs. Separating travel and staff time from ingredient costs makes those bookings easier to price."
+    notes: "Business Daily interviews with Kenyan private chefs. December demand led some to decline bookings. Traditional and restaurant dishes. Mungai had November bookings and a coastal family dinner."
+    sectors: ["business","tourism"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Business Daily"
+      title: "Booming season for private chefs as Kenyans ditch ‘wives cooking’"
+      url: "https://www.businessdailyafrica.com/bd/lifestyle/food-drinks/booming-season-for-chefs-as-kenyans-ditch-wives-cooking--11264174"
+      published: 2026-12-29
+  - headline: "Seven bands compete in Calabar Carnival’s main street parade"
+    summary: "Thousands of performers took part in the main parade at Nigeria’s Calabar Carnival, where seven bands competed in a street procession that brought dancers, musicians and visiting spectators together."
+    facts: "Cross River governor Bassey Otu opened the parade at Millennium Park. The festival programme extended beyond the main procession with further cultural events."
+    who_says_what: ""
+    analysis: "Hotel operators can compare bookings for parade night with the surrounding days to see whether smaller events persuade visitors to extend their stay."
+    notes: "Africanews and AP report thousands performing and seven bands competing in Calabar, Nigeria. Governor Otu opened parade at Millennium Park. Further cultural events scheduled."
+    sectors: ["culture","tourism"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Africanews"
+      title: "Calabar Carnival 2026: A spectacular explosion of colour, culture and rhythm"
+      url: "https://www.africanews.com/2026/12/29/calabar-carnival-2026-a-spectacular-explosion-of-colour-culture-and-rhythm/"
+      published: 2026-12-29
+  - headline: "How a Serengeti tourism employer helped train Tanzania’s first female balloon pilot"
+    summary: "Ngais Karero moved from managing staff and operations in Tanzania’s balloon tourism industry to flying commercially after her employer sponsored specialist training in Turkey, The Citizen reports."
+    facts: "Karero trained in Cappadocia before returning to Tanzania, where she accumulated the 300 flight hours needed for a commercial licence. She also qualified to train other pilots."
+    who_says_what: ""
+    analysis: "For safari operators, an employee who qualifies as an instructor can help train the next intake locally. That changes the economics of sponsoring a single overseas training place."
+    notes: "The Citizen identifies Ngais Karero as Tanzania’s first female balloon pilot. Serengeti HR and operations background. Employer sponsored Cappadocia training. Returned for 300 flight hours, commercial qualification and instructor credentials."
+    sectors: ["tourism","education","transport"]
+    countries: ["Tanzania"]
+    source:
+      publisher: "The Citizen"
+      title: "Meet 34-year-old woman making aviation history in Tanzania"
+      url: "https://www.thecitizen.co.tz/tanzania/news/national/meet-34-year-old-woman-making-aviation-history-in-tanzania-11264746"
+      published: 2026-12-31
