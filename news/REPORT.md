@@ -1,36 +1,25 @@
-# News desk: 2026-12-30.yaml
+# News desk: 2026-12-31.yaml
 
-31 loaded for the owner to read, 0 refused.
+19 loaded for the owner to read, 1 refused.
 
-- 114: Virtus secures $475 million credit line for two Congolese mines
-- 115: Zambia’s Kafue solar project starts construction after financing closes (Needs specialist review: land, carbon, allegations or investment promotion)
-- 116: Nigeria’s UBA puts another KSh2.1 billion into its Kenyan bank
-- 117: Uganda ships 12.5% more coffee but earnings rise just 2.1%
-- 118: Starlink overtakes Spectranet in Nigeria’s internet service provider rankings
-- 119: Ghana says Japan’s Meiji plans cocoa processing factory next year
-- 120: Launch Africa backs Makeba’s mobile payments business in Cabo Verde
-- 121: Tanzania checks bus tickets against digital fares during holiday rush
-- 144: Ivorian cocoa ports receive 35% more beans than a year earlier
-- 122: Kenya’s Tenwek Hospital turns to paper as systems outage continues
-- 123: Nigerian banks and discount houses hold ₦7.05 trillion at central bank
-- 124: French holiday bookings for Morocco climb 32% despite wider decline
-- 125: Ghana’s Ashanti land office expands digital tracking for property registrations (Needs specialist review: land, carbon, allegations or investment promotion)
-- 126: Developer hands over keys at Lagos apartment complex in Lekki
-- 127: Royal Salt installs gas engines at factories in two Nigerian cities
-- 128: Zimbabwe adds livestock markets to local drought relief centres
-- 129: Vietnamese province adjusts fish stocking calendar for saltwater intrusion
-- 130: Zimbabwe School of Mines explores training places for Zambian students
-- 131: Ghana plans shared AI centre and faster rural mobile networks
-- 132: Funke Akindele’s latest film takes over ₦1.2 billion in 18 days
-- 133: Kenya keeps Lake Nakuru and other wildlife parks open over holidays
-- 134: India returns to positive net foreign direct investment in October
-- 135: Indian rupee falls for ninth session as importers seek dollars
-- 136: Shenzhen’s Yantian terminal passes 17 million container units for first time
-- 137: New Fortress restarts Mexican floating gas plant after turbine replacement
-- 138: China’s carbon market sees smaller trades rise as block deals ease (Needs specialist review: land, carbon, allegations or investment promotion)
-- 139: MiniMax says its AI designed a chip still awaiting silicon tests
-- 140: Reed reports steep fall in graduate vacancies on British jobs site
-- 141: Britain sets August start for sports sponsorship ban on unlicensed bookmakers
-- 142: Former Nigeria captain Ahmed Musa joins Nepal’s Birgunj All Stars
-- 143: US compact disc sales rise as fans collect physical albums
+- 145: Saipem gets clearance for $600 million of offshore work in Africa
+- 146: Nigeria’s foreign reserves fall by $2.55 billion in December trading
+- 147: Ugandan manufacturers seek bank guarantees in place of cash in tax disputes (Needs specialist review: land, carbon, allegations or investment promotion)
+- 148: Egypt plans remote SIM registration for citizens banking from abroad
+- 149: Zimbabwe urges farmers to switch to faster maturing maize
+- 150: Kenya’s land commission flags compensation delays on major infrastructure projects (Needs specialist review: land, carbon, allegations or investment promotion)
+- 151: Lagos pipe factory reports more than three months of orders
+- 152: MTN warns AI demand for chips threatens cheaper African smartphones
+- 153: Tanzanian lender ties school bus repayments to term dates
+- 154: Egypt sets February start for online property planning approvals (Needs specialist review: land, carbon, allegations or investment promotion)
+- 155: Nigeria maps specialist hospital services to help patients find care locally
+- 156: Gauteng teams up with Microsoft to explore road safety tools
+- 157: Anglo American pledges $100 million after discharges at Chilean copper mine
+- 158: Rieter plans to shift textile machinery production from Germany to China
+- 159: Duopharma signs insulin manufacturing deal with Biocon for Malaysian tenders
+- 160: Vietnamese fish farmer counts the electricity cost of raising fish in tanks
+- 161: Capital One agrees to buy Cars.com for $993 million
+- 162: British cinema receipts head for £1.2 billion as audiences lag
+- 163: British vinyl sales could reach 8.3 million records this year
+- REFUSED: Zimbabwean club president calls for bigger sponsorship deal for football league: already published as story 92; ask for a correction instead
 
