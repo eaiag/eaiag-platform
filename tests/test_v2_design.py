@@ -370,3 +370,30 @@ def test_every_page_has_a_share_menu_for_its_own_address(session, tmp_path):
     for name in ("WhatsApp", "Facebook", "LinkedIn", ">X<", "Email", "Copy link"):
         assert name in home and name in story
     assert 'data-copy="https://eaiag.example/"' in home and f'data-copy="https://eaiag.example/brief/{b.id}"' in story
+
+
+def test_a_picture_rests_for_a_week_and_old_editions_keep_theirs(session):
+    """Owner, 31 Dec 2026: "The Kenya image has appeared three times"."""
+    from datetime import datetime, timezone
+    from eaiag import photos
+    from eaiag.models import Brief, Edition
+    from eaiag.publish import _photos_by_story
+
+    def photo(name, checked="2026-12-01"):
+        return photos.Photo(file=name, alt="a", shows="s", credit="c", licence="Pexels License", source_url="https://x.example",
+                            checked=checked, width=10, height=10, sectors=("land",))
+    stories = {}
+    for month, day in ((12, 29), (12, 30), (12, 31), (1, 6)):
+        year = 2027 if month == 1 else 2026
+        e = Edition(slug=f"{year}-{month}-{day}-day", kind="day", focus="News", published_at=datetime(year, month, day, 4, tzinfo=timezone.utc))
+        session.add(e)
+        session.flush()
+        stories[day] = b = Brief(status="published", headline="Land story", summary="", reported_fact="", analysis="",
+                                 sectors=["land"], countries=["Kenya"], region="global", edition_id=e.id)
+        session.add(b)
+    session.flush()
+    newest_first = [stories[d] for d in (6, 31, 30, 29)]
+    file = lambda library: {d: (p := _photos_by_story(newest_first, library)[b.id]) and p.file for d, b in stories.items()}
+    kenya, new = photo("kenya.jpg"), photo("new.jpg", "2026-12-31")
+    assert file([kenya]) == {29: "kenya.jpg", 30: "kenya.jpg", 31: None, 6: "kenya.jpg"}   # rests until a week has passed
+    assert file([new, kenya]) == {29: "kenya.jpg", 30: "kenya.jpg", 31: "new.jpg", 6: "kenya.jpg"}

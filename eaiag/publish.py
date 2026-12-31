@@ -12,9 +12,10 @@ import hashlib
 import json
 import logging
 import re
+import sys
 import shutil
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -191,15 +192,28 @@ MANIFEST = {
 }
 
 
+PHOTO_REST = timedelta(days=7)
+PHOTO_REST_FROM = date(2026, 12, 31)  # editions already published keep the pictures they went out with
+
+
 def _photos_by_story(briefs: list[Brief], library: list[photos.Photo]) -> dict[int, photos.Photo | None]:
-    """One picture per story, never the same picture for two stories of an edition."""
+    """One picture per story, never the same picture for two stories of an edition, nor one that an edition of the
+    past week used (owner, 31 Dec 2026). A story with no fresh picture goes without."""
+    editions: dict[int, list[Brief]] = {}
+    for b in briefs:  # stories not in an edition yet come after every edition
+        editions.setdefault(b.edition_id or sys.maxsize, []).append(b)
     chosen: dict[int, photos.Photo | None] = {}
-    used: dict[int, set[str]] = {}
-    for b in briefs:
-        taken = used.setdefault(b.edition_id or 0, set())
-        chosen[b.id] = p = photos.pick(library, b.sectors, taken, b.headline, b.countries or [])
-        if p:
-            taken.add(p.file)
+    last_used: dict[str, date] = {}
+    for _, stories in sorted(editions.items()):
+        carried = edition_day(stories[0])
+        day = carried.astimezone(EAT).date() if carried else date.max
+        taken = {f for f, d in last_used.items() if day >= PHOTO_REST_FROM and day - d < PHOTO_REST}
+        then = [p for p in library if p.checked < PHOTO_REST_FROM.isoformat() or p.checked <= day.isoformat()]  # new ones never change old editions
+        for b in stories:
+            chosen[b.id] = p = photos.pick(then, b.sectors, taken, b.headline, b.countries or [])
+            if p:
+                taken.add(p.file)
+                last_used[p.file] = day
     return chosen
 
 
