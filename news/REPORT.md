@@ -1,6 +1,6 @@
 # News desk: 2026-12-31.yaml
 
-19 loaded for the owner to read, 1 refused.
+20 loaded for the owner to read, 0 refused.
 
 - 145: Saipem gets clearance for $600 million of offshore work in Africa
 - 146: Nigeria’s foreign reserves fall by $2.55 billion in December trading
@@ -19,7 +19,7 @@
 - 159: Duopharma signs insulin manufacturing deal with Biocon for Malaysian tenders
 - 160: Vietnamese fish farmer counts the electricity cost of raising fish in tanks
 - 161: Capital One agrees to buy Cars.com for $993 million
+- 164: Zimbabwe brings banks and equipment suppliers into irrigation financing talks
 - 162: British cinema receipts head for £1.2 billion as audiences lag
 - 163: British vinyl sales could reach 8.3 million records this year
-- REFUSED: Zimbabwean club president calls for bigger sponsorship deal for football league: already published as story 92; ask for a correction instead
 
