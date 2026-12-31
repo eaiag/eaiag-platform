@@ -1,0 +1,262 @@
+stories:
+  - headline: "Saipem gets clearance for $600 million of offshore work in Africa"
+    summary: "Saipem says it can begin work worth up to $600 million under a contract valued at about $3 billion in sub-Saharan Africa. The client still has to make a final investment decision on the balance."
+    facts: "The contract covers engineering, purchasing, construction and installation. The remaining work also needs government and regulatory clearance."
+    who_says_what: ""
+    analysis: "Marine suppliers pricing vessel hire should base firm commitments on the authorised work. The larger order could follow on a different timetable."
+    notes: "Saipem offshore EPCI in sub-Saharan Africa about $3 billion. Initial notice capped at $600 million. Rest conditional on investment decision and government and regulatory approvals."
+    sectors: ["energy","invest"]
+    countries: []
+    stage: "announced"
+    source:
+      publisher: "Saipem"
+      title: "Saipem awarded an offshore contract in Sub-Saharan Africa"
+      url: "https://www.saipem.com/en/media/press-releases/2026-12-30/saipem-awarded-offshore-contract-sub-saharan-africa"
+      published: 2026-12-30
+  - headline: "Nigeria’s foreign reserves fall by $2.55 billion in December trading"
+    summary: "Nigeria’s central bank recorded a decline in gross foreign reserves from $53.49 billion on 1 December to $50.94 billion on 23 December, according to figures compiled by Nairametrics."
+    facts: "The decline over those 17 trading days amounted to 4.77%. Reserves had already fallen in November."
+    who_says_what: ""
+    analysis: "For importers budgeting for equipment, the reserve balance is one measure of the central bank’s room to supply dollars. Individual banks’ settlement times matter more for delivery commitments."
+    notes: "CBN gross reserves 1 December $53.49 billion to 23 December $50.94 billion. Down $2.55 billion or 4.77% over 17 trading days after November fall."
+    sectors: ["business","invest"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Nairametrics"
+      title: "Nigeria’s FX reserves shed $2.55 billion in 17 trading days, fall below $51 billion - Nairametrics"
+      url: "https://nairametrics.com/2026/12/28/nigerias-fx-reserves-shed-2-55-billion-in-17-trading-days-fall-below-51-billion/"
+      published: 2026-12-28
+  - headline: "Ugandan manufacturers seek bank guarantees in place of cash in tax disputes"
+    summary: "Uganda’s manufacturers want the government to let firms use a bank guarantee when challenging a tax assessment. The proposal is part of a wider request for quicker refunds and cheaper long-term borrowing."
+    facts: "Uganda Manufacturers Association chairman Aga Sekalala Jr proposed a 10% guarantee. The association also wants the state to settle overdue bills."
+    who_says_what: ""
+    analysis: "A factory could keep more cash available for materials during a dispute. The benefit would depend on the fee and collateral its bank requires."
+    notes: "UMA year-end requests from Aga Sekalala Jr include 10% bank guarantee instead of cash deposit on disputed tax, timely refunds, clearing arrears and affordable long-term finance."
+    sectors: ["manufacturing","business"]
+    countries: ["Uganda"]
+    source:
+      publisher: "The Independent"
+      title: "Uganda Manufacturers Association demands tax reforms"
+      url: "https://www.independent.co.ug/uganda-manufacturers-association-demands-tax-reforms/"
+      published: 2026-12-30
+  - headline: "Egypt plans remote SIM registration for citizens banking from abroad"
+    summary: "Egyptians living overseas will be able to obtain an Egyptian eSIM through a mobile operator’s app without travelling home, according to the country’s telecoms regulator. The measure aims to ease access to bank accounts."
+    facts: "Applicants will need biometric identity checks. The regulator is also discussing special data packages for access to Egyptian banking services overseas."
+    who_says_what: ""
+    analysis: "Banks serving the diaspora could help customers recover access after a phone change by explaining how to register a replacement SIM alongside their account recovery instructions."
+    notes: "Egypt NTRA announced overseas eSIM enrolment via operator apps using digital identity biometrics for Egyptian bank access. Special banking data bundles under discussion."
+    sectors: ["tech","business"]
+    countries: ["Egypt"]
+    source:
+      publisher: "Daily News Egypt"
+      title: "NTRA moves to facilitate Egyptian expatriates’ access to bank accounts - Dailynewsegypt"
+      url: "https://dailynewsegypt.com/2026/12/30/ntra-moves-to-facilitate-egyptian-expatriates-access-to-bank-accounts/"
+      published: 2026-12-30
+  - headline: "Zimbabwe urges farmers to switch to faster maturing maize"
+    summary: "Zimbabwe’s agriculture ministry has urged growers to finish planting long-season crops and choose very early maize or traditional grains for later sowing after a patchy start to the rains."
+    facts: "Agriculture minister Anxious Masuka warned that the rainy season could end early. He singled out farms expecting rain in January."
+    who_says_what: ""
+    analysis: "Seed dealers may need to move short-season varieties closer to districts still waiting for rain. Late deliveries would shorten the growing window further."
+    notes: "Masuka advised winding down long-season planting after erratic late rains. Possible early finish. January rains favour short cycles including ultra-early maize and traditional grains."
+    sectors: ["farming","environment"]
+    countries: ["Zimbabwe"]
+    source:
+      publisher: "The Herald"
+      title: "Government urges farmers to wind down planting, adopt ultra-early maize varieties – herald"
+      url: "https://www.heraldonline.co.zw/government-urges-farmers-to-wind-down-planting-adopt-ultra-early-maize-varieties/"
+      published: 2026-12-31
+  - headline: "Kenya’s land commission flags compensation delays on major infrastructure projects"
+    summary: "Kenya’s National Land Commission says unpaid compensation remains a major concern for communities giving up land for public works. Disputes over inheritance and gaps in ownership records also complicate acquisition."
+    facts: "The proposed railway extension from Naivasha through Kisumu to Malaba is expected to affect landowners across several counties. The commission is pursuing digital records."
+    who_says_what: ""
+    analysis: "Contractors planning where to deploy machinery need to know which stretches of a route are clear for work. A single contested plot can interrupt access."
+    notes: "NLC chair Alawy identifies delayed payment as community concern. Succession disputes and incomplete titles hinder acquisition. Digitisation planned. Proposed Naivasha–Kisumu–Malaba railway crosses multiple counties."
+    sectors: ["land","transport"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Daily Nation"
+      title: "The land bill hanging over Ruto’s mega projects"
+      url: "https://www.thecitizen.co.tz/kenya/news/the-land-bill-hanging-over-ruto-s-mega-projects-11261358"
+      published: 2026-12-26
+  - headline: "Lagos pipe factory reports more than three months of orders"
+    summary: "LESSO Nigeria Industries says its new pipe plant in the Lekki Free Zone has enough orders to keep production lines busy for more than three months following its November opening."
+    facts: "Production manager Xiong Xingping said the factory employs more than 200 people. Its lines make several kinds of plastic pipe, including PVC."
+    who_says_what: ""
+    analysis: "A full order book could mean longer waits for new buyers. Building contractors comparing local supply with imports should ask for a confirmed dispatch date."
+    notes: "Lekki Free Zone Lagos plastic pipes including PVC. Xiong reports early November opening, more than three months of scheduled output and more than 200 employees."
+    sectors: ["manufacturing","invest"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Xinhua"
+      title: "Feature: Nigeria's Lekki Free Zone attracts more businesses as infrastructure improves"
+      url: "https://english.news.cn/20261229/d05375c59d7943d1a3cee313e0afe2c5/c.html"
+      published: 2026-12-29
+  - headline: "MTN warns AI demand for chips threatens cheaper African smartphones"
+    summary: "MTN chief executive Ralph Mupita says competition for silicon from AI data centres has made it harder to bring low-cost smartphones to African customers already within reach of mobile networks."
+    facts: "Mupita said MTN had been exploring handsets priced at $20 to $30. He said chipset prices had doubled."
+    who_says_what: ""
+    analysis: "Operators selling phones on instalments face a choice between higher monthly payments and longer repayment periods. Either could change which customers qualify."
+    notes: "Mupita says data centres compete for silicon and chipsets doubled in price. MTN examined $20 to $30 smartphones. Affordability limits adoption within network coverage."
+    sectors: ["tech","business"]
+    countries: []
+    source:
+      publisher: "ITWeb"
+      title: "AI hogs chips Africa needs for cheap phones"
+      url: "https://www.itweb.co.za/article/ai-hogs-chips-africa-needs-for-cheap-phones/raYAyqorLdyMJ38N"
+      published: 2026-12-29
+  - headline: "Tanzanian lender ties school bus repayments to term dates"
+    summary: "Equity for Tanzania has introduced financing that lets schools and transport operators pay for buses in step with the school calendar. Fountain Gate Schools signed an agreement covering 10 buses."
+    facts: "Buyers put down 20% of the price and the lender covers 80%. Repayments can run for up to three years."
+    who_says_what: ""
+    analysis: "Matching repayments to fee collection could ease pressure during school holidays. Operators still need to budget for repairs when buses are idle."
+    notes: "EFTA bus finance for schools and operators. Fountain Gate agreement 10 buses. Deposit 20%, EFTA 80%, term-based repayments up to three years."
+    sectors: ["education","transport","business"]
+    countries: ["Tanzania"]
+    source:
+      publisher: "The Citizen"
+      title: "EFTA targets school transport with bus financing campaign"
+      url: "https://www.thecitizen.co.tz/tanzania/business/efta-targets-school-transport-with-bus-financing-campaign-11263616"
+      published: 2026-12-29
+  - headline: "Egypt sets February start for online property planning approvals"
+    summary: "Egypt’s New Urban Communities Authority has approved an online system for ministerial decisions on project plans and land subdivisions in new cities. The service is due to start on 1 February 2027."
+    facts: "Developers and individuals will also be able to enquire electronically about new or amended decisions on plots under the authority’s control. Enquiry fees apply."
+    who_says_what: ""
+    analysis: "Developers buying into an existing scheme could use the service to check whether amendments cover the parcel they intend to build on."
+    notes: "NUCA approved electronic planning and subdivision decisions in new cities from 1 February 2027. Individuals and companies can check original and amended decisions for a fee."
+    sectors: ["realestate","land","tech"]
+    countries: ["Egypt"]
+    source:
+      publisher: "Daily News Egypt"
+      title: "Egypt to introduce online system for ministerial real estate approvals in February 2027 - Dailynewsegypt"
+      url: "https://dailynewsegypt.com/2026/12/27/egypt-to-introduce-online-system-for-ministerial-real-estate-approvals-in-february-2027/"
+      published: 2026-12-27
+  - headline: "Nigeria maps specialist hospital services to help patients find care locally"
+    summary: "Nigeria has released a directory of specialist services at federal referral hospitals to help patients and doctors identify treatment options at home before arranging care overseas."
+    facts: "Health minister of state Iziaq Salako listed bone marrow transplants, joint replacements and advanced cancer treatment among services available in Nigeria."
+    who_says_what: ""
+    analysis: "Insurers could use the directory to identify potential referral centres, then check waiting times and treatment costs directly with each hospital."
+    notes: "Salako launched federal tertiary hospitals clinical services compendium to address information gaps behind overseas treatment. Examples include marrow transplants, joint replacement and advanced cancer care."
+    sectors: ["health","tech"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Premium Times"
+      title: "Nigerian govt unveils directory of specialised medical services to curb medical tourism"
+      url: "https://www.premiumtimesng.com/news/top-news/935567-nigerian-govt-unveils-directory-of-specialised-medical-services-to-curb-medical-tourism.html"
+      published: 2026-12-29
+  - headline: "Gauteng teams up with Microsoft to explore road safety tools"
+    summary: "Gauteng’s transport department and Microsoft South Africa are examining ways to use digital tools to monitor fleet compliance and improve responses to crashes during heavy holiday traffic."
+    facts: "The department has singled out freight and public transport operators in its appeal for closer checks on drivers and vehicles."
+    who_says_what: ""
+    analysis: "For haulage firms, a practical test would be how quickly a dispatcher can act on a safety alert while a truck is still on the road."
+    notes: "Gauteng and Microsoft South Africa exploring technology for fleet compliance and incident response during festive traffic. Department appealed to public transport and freight operators on driver and vehicle safety."
+    sectors: ["transport","tech"]
+    countries: ["South Africa"]
+    source:
+      publisher: "ITWeb"
+      title: "Microsoft joins Gauteng road safety drive"
+      url: "https://www.itweb.co.za/article/microsoft-joins-gauteng-road-safety-drive/JN1gP7OANYnqjL6m"
+      published: 2026-12-30
+  - headline: "Anglo American pledges $100 million after discharges at Chilean copper mine"
+    summary: "Anglo American says it will provide $100 million in emergency support for people, farmers and businesses directly affected by discharges from its Los Bronces copper mine in Chile."
+    facts: "The miner is working with the Chilean government on how to distribute the money. Further funding depends on an assessment of the damage."
+    who_says_what: ""
+    analysis: "African mining communities negotiating emergency plans have a practical question to ask operators. Who can release funds to affected businesses while a full assessment is still under way?"
+    notes: "Anglo American announced $100 million initial relief after Los Bronces copper mine discharges for affected farmers, individuals and businesses. Distribution with Chilean government. Further funding subject to impact review."
+    sectors: ["minerals","environment"]
+    countries: []
+    source:
+      publisher: "Reuters"
+      title: "Anglo American to provide $100 million relief funding after Chile mine discharges"
+      url: "https://www.reuters.com/business/environment/anglo-american-provide-100-million-relief-funding-after-chile-mine-discharges-2026-12-30/"
+      published: 2026-12-30
+  - headline: "Rieter plans to shift textile machinery production from Germany to China"
+    summary: "Swiss textile machinery maker Rieter plans to move production of standard machines for Asian customers to Changzhou in China, putting around 100 jobs at risk in Heinsberg, Germany."
+    facts: "The German site will stay open with a smaller role in manufacturing."
+    who_says_what: ""
+    analysis: "African mills ordering replacement parts should confirm which factory supports each machine model before agreeing delivery times for maintenance work."
+    notes: "Swiss Rieter moving standard textile machines for Asian buyers to Changzhou. Heinsberg remains open with reduced production and around 100 jobs affected."
+    sectors: ["manufacturing","business"]
+    countries: []
+    source:
+      publisher: "Business Tech Africa"
+      title: "Rieter restructuring puts 100 German manufacturing jobs at risk"
+      url: "https://www.businesstechafrica.co.za/article/rieter-restructuring-puts-100-german-manufacturing-jobs-at-risk"
+      published: 2026-12-28
+  - headline: "Duopharma signs insulin manufacturing deal with Biocon for Malaysian tenders"
+    summary: "Malaysia’s Duopharma Biotech has agreed to manufacture human insulin for public tenders under a deal with Biocon. Its subsidiary will fill and finish the products at a plant in Klang."
+    facts: "The contract runs for 10 years from commercial launch. Both companies can agree to extend it."
+    who_says_what: ""
+    analysis: "African health ministries assessing local production bids should ask which steps take place domestically and where suppliers obtain the active ingredient."
+    notes: "Duopharma subsidiary in Klang to handle fill and finish of recombinant human insulin for Malaysian tenders under Biocon deal. Term 10 years from commercial launch, extendable by agreement."
+    sectors: ["health","manufacturing"]
+    countries: []
+    source:
+      publisher: "The Edge Malaysia"
+      title: "Duopharma inks 10-year insulin manufacturing deal with Biocon"
+      url: "https://theedgemalaysia.com/node/831505"
+      published: 2026-12-30
+  - headline: "Vietnamese fish farmer counts the electricity cost of raising fish in tanks"
+    summary: "A fish farm in Vietnam’s Tay Ninh province produces about 15 to 17 tonnes a year in floating tanks, but keeping water moving and oxygen flowing carries a substantial monthly bill."
+    facts: "Farmer Nguyen Phuc Men spends about 13 million to 14 million Vietnamese dong a month on electricity for aeration and circulation. A growing cycle lasts roughly 12 months."
+    who_says_what: ""
+    analysis: "African fish farmers comparing tanks with ponds should price a full cycle of electricity and backup power before projecting earnings from the harvest."
+    notes: "Binh Minh, Tay Ninh farmer Nguyen Phuc Men, floating tank output 15 to 17 tonnes annually. Electricity for circulation and aeration 13 million to 14 million Vietnamese dong monthly. Cycle about 12 months."
+    sectors: ["farming","energy"]
+    countries: []
+    source:
+      publisher: "Báo Tây Ninh"
+      title: "Opening up opportunities for farming snakehead fish, aiming for sustainable market outlets."
+      url: "https://www.vietnam.vn/en/mo-huong-nuoi-ca-chach-lau-huong-den-dau-ra-ben-vung"
+      published: 2026-12-27
+  - headline: "Capital One agrees to buy Cars.com for $993 million"
+    summary: "US lender Capital One has agreed to purchase Cars.com for $993 million, giving the bank a way to reach prospective borrowers as they compare vehicles and dealerships."
+    facts: "Cars.com sells listings, advertising and digital services to dealers. Capital One already lets buyers search for vehicles and explore finance through Auto Navigator."
+    who_says_what: ""
+    analysis: "African car marketplaces negotiating bank partnerships should decide whether shoppers will be able to compare competing loan offers alongside vehicle prices."
+    notes: "Proposed Capital One acquisition of Cars.com for $993 million. Dealer advertising, listings and digital tools. Auto Navigator already offers search and financing options."
+    sectors: ["business","tech"]
+    countries: []
+    source:
+      publisher: "Business Tech Africa"
+      title: "Capital One puts $993 million behind Cars.com acquisition"
+      url: "https://www.businesstechafrica.co.za/article/capital-one-puts-993-million-behind-cars-com-acquisition"
+      published: 2026-12-29
+  - headline: "Zimbabwean club president calls for bigger sponsorship deal for football league"
+    summary: "Scottland president Scott Sakupwanya wants sponsors to commit $15 million a year to Zimbabwe’s top football league, arguing that commercial backing should keep pace with what clubs spend."
+    facts: "Sakupwanya said the existing $5 million Munhumutapa Cup sponsorship would bring combined annual backing to $20 million if the league secured his proposed sum."
+    who_says_what: ""
+    analysis: "Prospective sponsors would need separate audience figures for league and cup fixtures to judge how many additional fans their money would reach."
+    notes: "Scottland president Sakupwanya proposes $15 million in league sponsorship alongside $5 million Munhumutapa Cup deal for $20 million combined annually. Proposal linked to rising club spending."
+    sectors: ["sports","business"]
+    countries: ["Zimbabwe"]
+    source:
+      publisher: "The Herald"
+      title: "Scott pushes for US$20m PSL sponsorship a year – herald"
+      url: "https://www.heraldonline.co.zw/scott-pushes-for-us20m-psl-sponsorship-a-year/"
+      published: 2026-12-27
+  - headline: "British cinema receipts head for £1.2 billion as audiences lag"
+    summary: "British cinemas are on course to take about £1.2 billion at the box office this year, according to estimates reported by the Guardian. Ticket sales remain below their pre-pandemic level."
+    facts: "Admissions are expected to fall short of 143 million, compared with 176 million in 2019. Box office receipts totalled £990 million in 2025."
+    who_says_what: ""
+    analysis: "African film distributors negotiating British releases should ask for admissions by cinema as well as total receipts. Premium ticket prices can mask a smaller audience."
+    notes: "Guardian estimates UK box office £1.2 billion versus £990 million in 2025. Admissions forecast below 143 million against 176 million in 2019."
+    sectors: ["arts","business"]
+    countries: []
+    source:
+      publisher: "The Guardian"
+      title: "UK cinema is set to top £1bn at the box office - but has it really bounced back?"
+      url: "https://www.theguardian.com/film/2026/dec/30/uk-cinema-box-office-boom-revenue"
+      published: 2026-12-30
+  - headline: "British vinyl sales could reach 8.3 million records this year"
+    summary: "British buyers are expected to purchase about 8.3 million vinyl records this year, up as much as 10% from last year, according to forecasts based on music industry data."
+    facts: "The estimates draw on figures from the BPI and ERA and put vinyl revenue above £250 million. Final sales figures are due in the new year."
+    who_says_what: ""
+    analysis: "African labels weighing a British vinyl release could test demand with preorders before committing to pressing, shipping and storing a full run."
+    notes: "Guardian forecast based on BPI and ERA figures. UK vinyl about 8.3 million units, up to 10% growth, over £250 million revenue. Final figures due new year."
+    sectors: ["arts","culture"]
+    countries: []
+    source:
+      publisher: "The Guardian"
+      title: "Vinyl revival: UK record sales on track to have risen by up to 10% this year"
+      url: "https://www.theguardian.com/music/2026/dec/27/vinyl-revival-uk-record-sales-cds-music-format"
+      published: 2026-12-27
