@@ -18,6 +18,130 @@
 #   Watermarked "Unsplash+" previews (a paid licence), never to be used: city-aerial, city-wide, logistics-terminal, research-lab.
 #   Source page not found: port-aerial, kenya-agribusiness, africa-solar-energy (this one looks computer-generated).
 photos:
+  # Added 31 December 2026: the source page of each picture was found on pexels.com with its photographer and licence. Kampala and Cairo are cropped.
+  - file: offshore-platform-norway.jpg
+    country: Norway
+    alt: "An offshore oil platform standing in a grey-blue sea"
+    shows: "an offshore oil platform in the North Sea, Norway"
+    credit: "Photo by Jan-Rune Smenes Reite on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/oil-platform-3192669/
+    checked: '2026-12-31'
+    width: 1360
+    height: 1020
+    sectors: [oil, energy]
+    words: [offshore]
+    only_words: true
+  - file: kampala-from-above.jpg
+    country: Uganda
+    alt: "Offices, shops and a busy road in Kampala seen from above"
+    shows: "Kampala, Uganda"
+    credit: "Photo by Phinley Sperrer on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-kampala-city-skyline-uganda-39554460/
+    checked: '2026-12-31'
+    width: 1360
+    height: 1020
+    sectors: [manufacturing, business, invest, realestate]
+    words: [uganda, ugandan, kampala]
+    only_words: true
+  - file: cairo-building-site.jpg
+    country: Egypt
+    alt: "Cranes and diggers on a building site between office blocks"
+    shows: "a building site in Cairo, Egypt"
+    credit: "Photo by Art Boss on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/brown-concrete-building-near-the-construction-sitecranes-11027158/
+    checked: '2026-12-31'
+    width: 1360
+    height: 1020
+    sectors: [realestate, land]
+    words: [egypt, egyptian, cairo]
+    only_words: true
+  - file: maize-field-farmer.jpg
+    alt: "A farmer walking through tall green maize"
+    shows: "a farmer in a maize field"
+    credit: "Photo by Seun Adeniyi on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/a-man-walking-on-corn-field-14371701/
+    checked: '2026-12-31'
+    width: 1360
+    height: 907
+    sectors: [farming]
+    words: [maize, corn]
+    only_words: true
+  - file: irrigation-sprinkler.jpg
+    alt: "A sprinkler watering rows of young green crops"
+    shows: "a sprinkler watering a crop field"
+    credit: "Photo by Mark Stebnicki on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-of-sprinkler-on-field-17765487/
+    checked: '2026-12-31'
+    width: 1360
+    height: 907
+    sectors: [farming]
+    words: [irrigation, sprinklers]
+    only_words: true
+  - file: pvc-pipes-stacked.jpg
+    alt: "Grey plastic pipes stacked on the ground"
+    shows: "stacked plastic pipes"
+    credit: "Photo by Sergei Starostin on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/stack-of-pvc-pipes-at-a-construction-site-29301874/
+    checked: '2026-12-31'
+    width: 1360
+    height: 907
+    sectors: [manufacturing]
+    words: [pipe, pipes]
+    only_words: true
+  - file: medicine-vials.jpg
+    alt: "Five small glass medicine vials on a white table"
+    shows: "glass medicine vials"
+    credit: "Photo by Thirdman on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/five-clear-glass-bottles-on-white-table-5922066/
+    checked: '2026-12-31'
+    width: 1360
+    height: 907
+    sectors: [health]
+    words: [insulin, vaccine, vaccines, medicines]
+    only_words: true
+  - file: new-cars-in-line.jpg
+    alt: "A long line of new cars parked outdoors"
+    shows: "new cars parked in a line"
+    credit: "Photo by Luke Miller on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/rows-of-new-suvs-in-dealership-parking-lot-29566906/
+    checked: '2026-12-31'
+    width: 1360
+    height: 907
+    sectors: [business, transport]
+    words: [cars, dealers, dealerships]
+    only_words: true
+  - file: cinema-seats.jpg
+    alt: "Rows of empty red cinema seats"
+    shows: "empty cinema seats"
+    credit: "Photo by Tima Miroshnichenko on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/seats-in-a-movie-theater-7991582/
+    checked: '2026-12-31'
+    width: 1360
+    height: 907
+    sectors: [arts]
+    words: [cinema, cinemas]
+    only_words: true
+  - file: turntable-needle.jpg
+    alt: "The needle of a record player on a vinyl record"
+    shows: "a record player"
+    credit: "Photo by Stephan Yorchenko on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-of-vintage-turntable-with-vinyl-record-37833340/
+    checked: '2026-12-31'
+    width: 1360
+    height: 907
+    sectors: [arts, culture]
+    words: [vinyl]
+    only_words: true
   - file: nairobi-expressway.jpg
     country: Kenya
     alt: The Nairobi Expressway passing office towers in Westlands, Nairobi
@@ -39,7 +163,7 @@ photos:
     checked: '2026-12-27'
     width: 1360
     height: 823
-    sectors: [business, invest, realestate]
+    sectors: [business, invest, realestate, transport]
     words: [johannesburg, south, african]
     only_words: true
 
@@ -231,6 +355,7 @@ photos:
     width: 1360
     height: 907
     sectors: [manufacturing]
+    words: [textile, textiles, garment, garments]
   - file: refinery-sunset.jpg
     country: United States
     alt: "An oil refinery seen from above at sunset"
