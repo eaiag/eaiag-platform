@@ -18,6 +18,231 @@
 #   Watermarked "Unsplash+" previews (a paid licence), never to be used: city-aerial, city-wide, logistics-terminal, research-lab.
 #   Source page not found: port-aerial, kenya-agribusiness, africa-solar-energy (this one looks computer-generated).
 photos:
+  # Added 1 January 2027: the source page of each picture was opened or found on pexels.com with its photographer and licence. Tall pictures are cropped.
+  - file: pumpjack-sunset.jpg
+    alt: "An oil pumpjack in silhouette against an orange sunset"
+    shows: "an oil pumpjack at sunset"
+    credit: "Photo by Jan Zakelj on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/oil-well-at-sunset-16862261/
+    checked: '2027-01-01'
+    width: 1360
+    height: 889
+    sectors: [oil, energy]
+    words: [oil, crude]
+    only_words: true
+  - file: nairobi-delivery-truck.jpg
+    country: Kenya
+    alt: "A delivery truck, a bus and cars on a street lined with shops"
+    shows: "a shopping street in Nairobi, Kenya"
+    credit: "Photo by Benedict Buston on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/busy-urban-street-in-nairobi-with-traffic-and-shops-30908923/
+    checked: '2027-01-01'
+    width: 1360
+    height: 905
+    sectors: [transport, business]
+    words: [inflation]
+    only_words: true
+  - file: factory-machine-worker.jpg
+    alt: "A worker beside heavy machinery inside a factory"
+    shows: "a worker at a factory machine"
+    credit: "Photo by Deniz ŞENGÜL on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/worker-operating-machinery-in-industrial-factory-32407077/
+    checked: '2027-01-01'
+    width: 1360
+    height: 907
+    sectors: [manufacturing, invest]
+    words: [industrial, factory, factories, zones]
+    only_words: true
+  - file: accra-skyline.jpg
+    country: Ghana
+    alt: "Office blocks and roads in Accra under a blue sky"
+    shows: "Accra, Ghana"
+    credit: "Photo by Prince Enos on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/modern-skyline-view-of-accra-ghana-31782030/
+    checked: '2027-01-01'
+    width: 1360
+    height: 1020
+    sectors: [business, invest, tech]
+    words: [ghana, accra]
+    only_words: true
+  - file: mine-haul-trucks.jpg
+    alt: "Haul trucks and loaders in an open-pit mine under a blue sky"
+    shows: "trucks at an open-pit mine"
+    credit: "Photo by Deyler Rivera Segura on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/open-pit-mine-with-heavy-excavation-machinery-29506757/
+    checked: '2027-01-01'
+    width: 1360
+    height: 1020
+    sectors: [minerals]
+    words: [mining, mines, mine, gold]
+    only_words: true
+  - file: tangier-cargo.jpg
+    country: Morocco
+    alt: "A truck beside a cargo ship as cranes load heavy equipment"
+    shows: "cargo being loaded at Tangier, Morocco"
+    credit: "Photo by Taha Bensalmia on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/heavy-cargo-loading-at-a-commercial-shipyard-41196685/
+    checked: '2027-01-01'
+    width: 1360
+    height: 908
+    sectors: [transport, business]
+    words: [trade, exports, port, cargo]
+    only_words: true
+  - file: cattle-dry-pasture.jpg
+    alt: "A herd of cattle crossing dry red ground below a mountain ridge"
+    shows: "cattle on dry pasture"
+    credit: "Photo by Emma Photography on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/boy-leading-cattle-16435295/
+    checked: '2027-01-01'
+    width: 1360
+    height: 907
+    sectors: [farming, environment]
+    words: [cattle, livestock, drought, fodder, herd]
+    only_words: true
+  - file: tanzania-city-road.jpg
+    country: Tanzania
+    alt: "A main road running through a city, seen from the air"
+    shows: "a city seen from the air in Tanzania"
+    credit: "Photo by Alex Levis on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-photography-of-a-busy-city-12400767/
+    checked: '2027-01-01'
+    width: 1360
+    height: 765
+    sectors: [realestate, transport, business]
+    words: [tanzania, tanzanian, property]
+    only_words: true
+  - file: engine-assembly.jpg
+    alt: "Gloved hands working on a vehicle engine with a tool"
+    shows: "a mechanic assembling a vehicle engine"
+    credit: "Photo by Auto Tech on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/mechanic-assembling-engine-with-precision-tools-33559451/
+    checked: '2027-01-01'
+    width: 1360
+    height: 907
+    sectors: [manufacturing, transport]
+    words: [vehicle, vehicles, car, cars, parts]
+    only_words: true
+  - file: kampala-overpass-traffic.jpg
+    country: Uganda
+    alt: "Minibus taxis and motorcycles in traffic under a footbridge"
+    shows: "traffic in Kampala, Uganda"
+    credit: "Photo by Isihak Ssembalirwa on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/busy-traffic-and-overpass-in-kampala-uganda-41300258/
+    checked: '2027-01-01'
+    width: 1360
+    height: 907
+    sectors: [transport, education]
+    words: [kampala, uganda, traffic]
+    only_words: true
+  - file: solar-panel-rooftop.jpg
+    alt: "A worker in gloves carrying a solar panel across a tiled roof"
+    shows: "a solar panel being fitted on a roof"
+    credit: "Photo by Kindel Media on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/industry-house-roof-technology-9875448/
+    checked: '2027-01-01'
+    width: 1360
+    height: 1020
+    sectors: [energy, environment]
+    words: [solar, rooftop]
+    only_words: true
+  - file: chip-on-circuit-board.jpg
+    alt: "A black microchip on a blue circuit board"
+    shows: "a microchip on a circuit board"
+    credit: "Photo by Ivan Chumak on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-of-microchip-on-circuit-board-40342988/
+    checked: '2027-01-01'
+    width: 1360
+    height: 764
+    sectors: [tech, manufacturing]
+    words: [chip, chips, semiconductor, chipmakers]
+    only_words: true
+  - file: indonesia-mine-aerial.jpg
+    country: Indonesia
+    alt: "A mining site with conveyors and trucks among green trees, seen from the air"
+    shows: "a mining site in Indonesia"
+    credit: "Photo by Tom Fisk on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/bird-s-eye-view-of-heavy-equipment-2101140/
+    checked: '2027-01-01'
+    width: 1360
+    height: 906
+    sectors: [minerals]
+    words: [indonesia, indonesian, mining]
+    only_words: true
+  - file: blister-packs.jpg
+    alt: "Blister packs of coloured tablets and capsules on a white surface"
+    shows: "tablets and capsules in blister packs"
+    credit: "Photo by Polina Tankilevitch on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/close-up-photo-of-assorted-tablets-3873149/
+    checked: '2027-01-01'
+    width: 1360
+    height: 907
+    sectors: [health]
+    words: [medicine, medicines, drug, drugs, generic, patent, pharmaceutical]
+    only_words: true
+  - file: concert-stage-lights.jpg
+    alt: "A concert crowd facing a stage lit by blue beams"
+    shows: "a concert"
+    credit: "Photo by Teddy Yang on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/stage-lights-2263435/
+    checked: '2027-01-01'
+    width: 1360
+    height: 820
+    sectors: [arts, culture]
+    words: [concert, concerts, music, festival]
+    only_words: true
+  - file: chef-plating-dish.jpg
+    alt: "A chef spreading sauce on a white plate"
+    shows: "a chef plating a dish"
+    credit: "Photo by Pascal Gastaud on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/chef-preparing-gourmet-dish-in-professional-kitchen-30047126/
+    checked: '2027-01-01'
+    width: 1360
+    height: 907
+    sectors: [business, tourism]
+    words: [chef, chefs, restaurant, restaurants, meals, catering]
+    only_words: true
+  - file: nigeria-street-parade.jpg
+    country: Nigeria
+    alt: "Women in matching costumes walking in a street parade before a crowd"
+    shows: "a cultural parade in Nigeria"
+    credit: "Photo by 2richphotos on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/vibrant-nigerian-cultural-parade-celebrating-diversity-30129414/
+    checked: '2027-01-01'
+    width: 1360
+    height: 907
+    sectors: [culture, tourism, arts]
+    words: [parade, carnival, festival]
+    only_words: true
+  - file: balloon-serengeti.jpg
+    country: Tanzania
+    alt: "A striped hot air balloon above golden grassland"
+    shows: "a hot air balloon over the Serengeti, Tanzania"
+    credit: "Photo by Amani Allan on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/hot-air-balloon-over-serengeti-plains-tanzania-29865515/
+    checked: '2027-01-01'
+    width: 1360
+    height: 1020
+    sectors: [tourism, environment]
+    words: [balloon, balloons, serengeti, safari]
+    only_words: true
   # Added 31 December 2026: the source page of each picture was found on pexels.com with its photographer and licence. Tall pictures are cropped.
   - file: naira-notes.jpg
     country: Nigeria
