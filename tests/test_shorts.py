@@ -221,6 +221,11 @@ def test_videos_are_called_eaiag_briefs(session):
             assert text.startswith("EAIAG Briefs: ") and len(text if channel == "x" else "") <= 280
 
 
+def test_ghanaian_cedis_are_not_read_as_cents():
+    from eaiag.shorts.voice import spoken
+    assert spoken("rose to GH¢5,871 in October") == "rose to 5,871 Ghanaian cedis in October"
+
+
 def test_shillings_and_canadian_dollars_are_said_in_full():
     from eaiag.shorts.voice import spoken
     assert spoken("KSh2.1 billion and CAD 626 million") == "2.1 billion Kenyan shillings and 626 million Canadian dollars"
