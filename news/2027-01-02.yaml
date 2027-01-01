@@ -124,7 +124,7 @@ stories:
     analysis: "There are two separate tasks for a cooperative seeking finance for growers. Maps help buyers trace a crop, while a lender may still require evidence of land rights."
     notes: "Reuters in western Ivory Coast near Daloa. Cocoa cooperative switched from contractors to GPS devices and staff for EU deforestation preparation. Bouazo has mapped boundaries but no formal land papers."
     sectors: ["farming","land","tech"]
-    countries: ["Côte d’Ivoire"]
+    countries: ["Côte d'Ivoire"]
     source:
       publisher: "Reuters"
       title: "In Ivory Coast, cocoa farmers hope EU deforestation rules will sow seeds for brighter future"
