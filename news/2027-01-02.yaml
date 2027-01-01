@@ -1,0 +1,289 @@
+stories:
+  - headline: "Rwanda and South Africa lose US trade preferences under AGOA"
+    summary: "The United States removed Rwanda and South Africa from its list of beneficiaries under the African Growth and Opportunity Act (AGOA) on 1 January 2027. The change ends their eligibility for preferential treatment under the programme."
+    facts: "The presidential proclamation also records an extension of duty-free treatment for eligible countries through 31 December 2028."
+    who_says_what: ""
+    analysis: "Exporters with US orders already in transit should ask their customs brokers which tariff applies on entry. The answer may affect who absorbs extra costs under existing contracts."
+    notes: "US proclamation removes Rwanda and South Africa from AGOA beneficiary list effective 1 January 2027. Duty-free treatment for beneficiaries extended through 31 December 2028."
+    sectors: ["business","manufacturing"]
+    countries: ["Rwanda","South Africa"]
+    source:
+      publisher: "The White House"
+      title: "To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes – The White House"
+      url: "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/"
+      published: 2026-12-30
+  - headline: "Tanzania makes electronic payments compulsory across nine sectors after transition period"
+    summary: "Tanzania began requiring electronic payments across nine sectors on 1 January after a six-month transition. The rules cover everyday purchases at supermarkets and fuel stations as well as transport fares."
+    facts: "The Citizen reports that the Bank of Tanzania’s list includes ferries, conventional buses, parking facilities and ride-hailing taxis. Education and agriculture also fall within the programme."
+    who_says_what: ""
+    analysis: "A ferry queue is a difficult place to resolve a delayed payment. Operators need a way for staff to confirm a debit before asking a passenger to pay again."
+    notes: "Tanzania electronic payment rules across nine sectors from 1 January after six-month transition. Supermarkets, fuel stations, buses, ferries, parking, ride-hailing, education and agriculture covered."
+    sectors: ["tech","business","transport"]
+    countries: ["Tanzania"]
+    source:
+      publisher: "The Citizen"
+      title: "Tanzania rolls out mandatory cashless payments across nine sectors. Prices likely to increase"
+      url: "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-rolls-out-mandatory-cashless-payments-across-nine-sectors-prices-likely-to-increase-11266840"
+      published: 2027-01-01
+  - headline: "Sierra Leone and UAE trade agreement takes effect on New Year’s Day"
+    summary: "Sierra Leone’s trade agreement with the United Arab Emirates took effect on 1 January. The pact aims to cut customs duties on goods moving between the countries and encourage investment."
+    facts: "The countries recorded $152.3 million in non-oil trade in 2025, up 93.5% from 2019, according to The National."
+    who_says_what: ""
+    analysis: "For a Sierra Leonean supplier quoting a buyer in Dubai, the useful starting point is the tariff schedule for the specific product and the evidence needed to establish its origin."
+    notes: "UAE and Sierra Leone economic partnership effective 1 January. Customs reductions and investment aims. Bilateral non-oil trade $152.3 million in 2025, up 93.5% from 2019."
+    sectors: ["business","invest"]
+    countries: ["Sierra Leone"]
+    source:
+      publisher: "The National"
+      title: "UAE-Sierra Leone trade deal comes into force as bilateral trade nears $153m"
+      url: "https://www.thenationalnews.com/business/economy/2027/01/01/uae-sierra-leone-trade-deal-comes-into-force-as-bilateral-trade-nears-153m/"
+      published: 2027-01-01
+  - headline: "Nigeria gives payment providers conditional extension to move transaction data locally"
+    summary: "The Central Bank of Nigeria has moved a payment data deadline from 1 January to 30 September 2027 for institutions that meet its conditions. Compliance checks begin on 1 October 2027."
+    facts: "The extension covers only item 2 of the original circular. The bank found some providers still needed to complete domestic hosting contracts, test systems and move live operations."
+    who_says_what: ""
+    analysis: "Payment firms can use the extra time to test whether customers can still complete transfers during migration. Providers should also check which obligations kept their original deadlines."
+    notes: "CBN conditional extension for item 2 only. Deadline moves from 1 January to 30 September 2027. Checks start 1 October 2027. Domestic contracts, testing and migration outstanding at some providers."
+    sectors: ["tech","business"]
+    countries: ["Nigeria"]
+    source:
+      publisher: "Central Bank of Nigeria"
+      title: "CBN Grants Conditional Extension of Data Localisation Deadline to September 30, 2027"
+      url: "https://www.cbn.gov.ng/Out/2026/CCD/CBN%20Press%20Release%20%28Data%20Localisation%29%20-%20Final.pdf#page=1"
+      published: 2026-12-31
+  - headline: "Britain begins tracking emissions on imports of steel, cement and fertiliser"
+    summary: "Britain’s carbon border rules took effect on 1 January. Importers must keep records during the first year, with payments due to begin at the end of May 2028, the Guardian reports."
+    facts: "The initial list also covers aluminium, iron and hydrogen. The charge takes account of emissions associated with making the goods."
+    who_says_what: ""
+    analysis: "African exporters may hear from British buyers about emissions records well before any payment falls due. Keeping production data tied to individual shipments could make those requests easier to answer."
+    notes: "UK carbon border mechanism starts 1 January. First year record keeping. Payments from end of May 2028. Aluminium, cement, fertiliser, hydrogen, iron and steel covered. Charge linked to emissions."
+    sectors: ["carbon","manufacturing"]
+    countries: []
+    source:
+      publisher: "The Guardian"
+      title: "UK launches tariffs on high-carbon imports to level playing field for domestic firms"
+      url: "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports"
+      published: 2027-01-01
+  - headline: "Kenya’s Co-operative Bank separates banking operations from its holding company"
+    summary: "Co-operative Bank of Kenya has created a holding company structure to comply with ownership rules. A newly formed subsidiary will take over the group’s Kenyan banking operations, Business Daily reports."
+    facts: "The existing company will become Co-op Bank Group Plc. The move follows the expiry in August 2026 of an exemption covering a 64.56% shareholding by a co-operative society."
+    who_says_what: ""
+    analysis: "Businesses renewing loans or guarantees should check which group company appears on the new paperwork, particularly where a supplier needs to confirm the issuing bank."
+    notes: "Kenyan banking business moves to new Co-op Bank Kenya Limited under Co-op Bank Group Plc. Regulatory exemption for co-operative society stake of 64.56% expired August 2026."
+    sectors: ["business"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Business Daily"
+      title: "Co-op Bank establishes holding company to meet regulatory ownership rules"
+      url: "https://www.businessdailyafrica.com/bd/corporate/companies/co-op-bank-establishes-holding-company-to-meet-rules-11266066"
+      published: 2026-12-31
+  - headline: "TAQA Arabia signs deal for stake in Egyptian fuel station operator"
+    summary: "TAQA Arabia has signed an agreement to buy an initial 10% of Quick Fuel, a new Egyptian company set to operate 172 service stations under the Watanya brand."
+    facts: "The agreement would give TAQA operational control and an option to buy another 15% if Quick Fuel lists on the Egyptian Exchange."
+    who_says_what: "Daily News Egypt reports that the parties expect to close in the first quarter of 2027, subject to regulatory approval and other conditions."
+    analysis: "Fuel distributors negotiating supply contracts should pay attention to who will choose suppliers. The proposed operating role gives TAQA influence beyond the size of its initial stake."
+    notes: "Egypt Quick Fuel deal signed. Initial 10% for TAQA, operational oversight of 172 Watanya stations and option for another 15% on listing. First quarter of 2027 closing expected subject to approvals and conditions."
+    sectors: ["oil","invest"]
+    countries: ["Egypt"]
+    stage: "announced"
+    source:
+      publisher: "Daily News Egypt"
+      title: "CI Capital advises NSPO on TAQA Arabia’s acquisition of 10% stake in Quick Fuel"
+      url: "https://dailynewsegypt.com/2026/12/28/ci-capital-advises-nspo-on-taqa-arabias-acquisition-of-10-stake-in-quick-fuel/"
+      published: 2026-12-28
+  - headline: "Ghana clarifies foam packaging ban as import restrictions take effect"
+    summary: "Ghana’s Environmental Protection Authority says the period for clearing existing stocks of restricted polystyrene foam products does not allow businesses to keep selling them after the 1 January ban."
+    facts: "The authority says ports will refuse prohibited consignments arriving from that date even if buyers placed orders earlier. It plans to announce locations for surrendering existing stock."
+    who_says_what: ""
+    analysis: "Food vendors switching containers need to check that replacement lids fit and that packaging can withstand hot meals. Wholesalers face a separate problem of accounting for unusable inventory."
+    notes: "News Ghana update on EPA clarification. Specified foam products banned 1 January. No continued sales during stock clearance. Prior orders arriving at ports also covered. Surrender sites to be announced."
+    sectors: ["environment","manufacturing"]
+    countries: ["Ghana"]
+    source:
+      publisher: "News Ghana"
+      title: "EPA rules out extension of Ghana styrofoam ban"
+      url: "https://newsghana.com.gh/epa-plans-transition-period-for-ghanas-styrofoam-ban/"
+      published: 2026-12-31
+  - headline: "Information and communications lead Zambia’s growth as economy expands 5.4%"
+    summary: "Zambia’s economy expanded by 5.4% in the third quarter of 2026, up from 3.9% in the same quarter a year earlier, the national statistics agency said."
+    facts: "Information and communications contributed 1.2 percentage points to growth. Mining and quarrying added 0.9 percentage points, followed by agriculture, forestry and fishing at 0.8."
+    who_says_what: ""
+    analysis: "Companies sizing up Zambia’s digital market can use the sector breakdown to look beyond mining customers. The next question is how much demand comes from households and how much from businesses."
+    notes: "ZamStats third quarter 2026 growth 5.4% versus 3.9% a year earlier. Information and communications 1.2 percentage points, mining and quarrying 0.9, agriculture forestry fishing 0.8."
+    sectors: ["tech","minerals","business"]
+    countries: ["Zambia"]
+    source:
+      publisher: "Xinhua"
+      title: "Zambia's economy grows 5.4 pct in Q3 2026"
+      url: "https://english.news.cn/africa/20270101/6bfd0cdfe07c4aa5893c3805bb3eb7d9/c.html"
+      published: 2027-01-01
+  - headline: "Ivorian cocoa cooperative brings farm mapping in house as export rules tighten"
+    summary: "A cocoa cooperative in western Côte d’Ivoire has bought its own GPS equipment and hired field staff to map farms as growers prepare to document where their beans come from under European deforestation rules."
+    facts: "Near Daloa, farmer Mathias Ibo Bouazo now has coordinates for his plot but still lacks formal ownership papers, Reuters reports. The cooperative previously paid outside agents for mapping."
+    who_says_what: ""
+    analysis: "There are two separate tasks for a cooperative seeking finance for growers. Maps help buyers trace a crop, while a lender may still require evidence of land rights."
+    notes: "Reuters in western Ivory Coast near Daloa. Cocoa cooperative switched from contractors to GPS devices and staff for EU deforestation preparation. Bouazo has mapped boundaries but no formal land papers."
+    sectors: ["farming","land","tech"]
+    countries: ["Côte d’Ivoire"]
+    source:
+      publisher: "Reuters"
+      title: "In Ivory Coast, cocoa farmers hope EU deforestation rules will sow seeds for brighter future"
+      url: "https://www.reuters.com/sustainability/boards-policy-regulation/ivory-coast-cocoa-farmers-hope-eu-deforestation-rules-will-sow-seeds-brighter--ecmii-2026-12-31/"
+      published: 2026-12-31
+  - headline: "Kenya moves individual tax filing deadline forward by two months"
+    summary: "Kenyan individuals now have until 30 April to file annual income tax returns under a phased timetable that began on 1 January 2027. The previous deadline was 30 June."
+    facts: "Companies whose financial year ends in December retain the June deadline. The Kenya Revenue Authority plans to add sales and purchase information to taxpayers’ online accounts."
+    who_says_what: ""
+    analysis: "Accounting practices serving both individuals and companies will need to bring personal returns forward. A business owner may now have separate filing dates for personal and company income."
+    notes: "Business Daily reports two months less for individuals. 1 January 2027 start, 30 April replaces 30 June. December year-end corporates retain June. KRA to populate sales and purchases in iTax."
+    sectors: ["business","tech"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Business Daily"
+      title: "Earlier filing deadline, tighter checks await taxpayers in 2027"
+      url: "https://www.businessdailyafrica.com/bd/economy/earlier-filing-deadline-tighter-checks-await-taxpayers-in-2027-11263358"
+      published: 2026-12-29
+  - headline: "Morocco’s agricultural rebound lifts growth to 4.3% as industry contracts"
+    summary: "Morocco’s economy grew 4.3% in the third quarter of 2026 as a sharp recovery in agriculture offset a fall in industrial output, according to the High Commission for Planning."
+    facts: "Agricultural value added climbed 21.5%. Industry contracted 1.2%, with manufacturing down 0.9% and extractive activity down 18.2%."
+    who_says_what: ""
+    analysis: "The headline growth rate tells different stories for different suppliers. A packaging company serving growers may see a stronger order book than a contractor supplying mines."
+    notes: "HCP Morocco third quarter 2026 growth 4.3%. Agriculture rose 21.5%. Industry fell 1.2%, manufacturing down 0.9%, extractive industries down 18.2%."
+    sectors: ["farming","manufacturing"]
+    countries: ["Morocco"]
+    source:
+      publisher: "Hespress English"
+      title: "Agriculture drives Morocco's growth to 4.3% as industry contracts"
+      url: "https://en.hespress.com/152053-agriculture-drives-moroccos-growth-to-4-3-as-industry-contracts.html"
+      published: 2026-12-31
+  - headline: "Ghana ends cash collection of property rates by district officials"
+    summary: "Ghanaian property owners must use authorised electronic channels to settle their 2027 property rates. The local government ministry has ended cash payments to collectors working for district assemblies."
+    facts: "Each assembly will designate the system for properties in its area. The ministry said further instructions would follow in early January."
+    who_says_what: ""
+    analysis: "A landlord with buildings in several districts may need different payment instructions for each site. Matching each receipt to a property reference will make reconciliation easier."
+    notes: "Ghana ministry directive for 2027 rates. No cash handover to district collectors. Assembly designates authorised electronic channel. Instructions expected early January."
+    sectors: ["realestate","tech"]
+    countries: ["Ghana"]
+    source:
+      publisher: "News Ghana"
+      title: "Ghana ends cash payments for property rates in 2027"
+      url: "https://newsghana.com.gh/ghana-ends-cash-payments-for-property-rates-in-2027/"
+      published: 2026-12-29
+  - headline: "Egypt extends customs instalment plans to imported factory inputs"
+    summary: "Egyptian factories will be able to spread customs duties on imported production inputs over as long as a year under changes outlined by finance minister Ahmed Kouchouk following parliamentary approval."
+    facts: "Kouchouk said the inputs would also qualify for an exemption from additional tax during the first three months of the instalment period."
+    who_says_what: ""
+    analysis: "A manufacturer that imports materials long before receiving payment for finished goods could reduce its short-term borrowing. The saving will depend on how the instalments line up with customer payments."
+    notes: "Egypt parliament approved customs amendments. Minister Kouchouk describes instalments up to one year on factory inputs and additional tax exemption for first three months."
+    sectors: ["manufacturing","transport"]
+    countries: ["Egypt"]
+    source:
+      publisher: "Daily News Egypt"
+      title: "New customs facilitation measures to take effect following Parliament’s approval"
+      url: "https://dailynewsegypt.com/2026/12/30/new-customs-facilitation-measures-to-take-effect-following-parliaments-approval/"
+      published: 2026-12-30
+  - headline: "New York gives frontier AI developers 72 hours to report critical incidents"
+    summary: "Developers of frontier AI systems operating in New York must report critical safety incidents to a state agency within 72 hours under a law that took effect on 1 January."
+    facts: "Governor Kathy Hochul said developers must also publish transparency reports when releasing new or substantially different models. The law defines which incidents qualify for reporting."
+    who_says_what: ""
+    analysis: "African businesses buying AI services can ask vendors to share model reports and specify how quickly they will notify customers about incidents affecting their systems."
+    notes: "New York frontier AI requirements effective 1 January. Hochul says 72 hours to report defined critical safety incidents to state agency. Transparency reports for new or substantially different models."
+    sectors: ["tech"]
+    countries: []
+    source:
+      publisher: "Reuters"
+      title: "New York's AI safety law takes effect, requiring developers to report critical incidents within 72 hours"
+      url: "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/"
+      published: 2027-01-01
+  - headline: "Zelestra and Axpo pair Spanish solar power with batteries for peak demand"
+    summary: "Zelestra and Axpo have signed three agreements in Spain covering 291 MW of solar generation and about 1,000 MWh of battery storage. Axpo will receive power during peak demand as well as daylight hours."
+    facts: "One operating solar site will add batteries. Zelestra says 500 MWh of storage there will serve Axpo, leaving 700 MWh available for future contracts."
+    who_says_what: ""
+    analysis: "African solar developers negotiating power sales could price evening delivery separately from daytime output. The Spanish contracts also show how a project can reserve storage for another buyer."
+    notes: "Zelestra announcement. Three Spanish agreements with Axpo, 291 MW solar and about 1,000 MWh storage, daytime and peak supply. Existing site to add batteries with 500 MWh for Axpo and 700 MWh for later customers."
+    sectors: ["energy","invest"]
+    countries: []
+    stage: "announced"
+    source:
+      publisher: "Zelestra"
+      title: "Zelestra and Axpo sign three hybrid agreements in Spain"
+      url: "https://zelestra.energy/en/news/zelestra-axpo-three-hybrid-agreements-spain"
+      published: 2026-12-30
+  - headline: "Colombo port passes nine million container units for the first time"
+    summary: "Sri Lanka’s Port of Colombo handled more than 9 million standard container units in 2026, its highest annual total, according to the Sri Lanka Ports Authority."
+    facts: "Port chairman Parakrama Dissanayake said moving from 7 million to 8 million twenty-foot equivalent units took about seven years. The next million took a year."
+    who_says_what: ""
+    analysis: "East African freight forwarders routing cargo through Colombo should compare connection times for their own services. Higher port volumes alone say little about the wait between ships."
+    notes: "Colombo first annual total above 9 million twenty-foot equivalent units in 2026. Port chairman says about seven years from 7 million to 8 million and one year to 9 million."
+    sectors: ["transport"]
+    countries: []
+    source:
+      publisher: "Xinhua"
+      title: "Sri Lanka's Colombo port handles record 9 mln TEUs in 2026"
+      url: "https://english.news.cn/asiapacific/20261231/950e98c8462c4d45b2e802f9ece780bf/c.html"
+      published: 2026-12-31
+  - headline: "Zimbabwe plans paid work and professional management for irrigation schemes"
+    summary: "Zimbabwe’s agriculture ministry is working with seed companies to run rural irrigation schemes as businesses. Under the proposed model, professional managers would oversee production and farmers would earn wages for their labour."
+    facts: "Agriculture minister Anxious Masuka said the Agricultural Finance Corporation would be approached for working capital. Each scheme would operate under a five-year business plan."
+    who_says_what: ""
+    analysis: "A wage bill falls due even if buyers pay late. Managers will need to know whether a seasonal credit facility covers payroll as well as seed and fertiliser."
+    notes: "Zimbabwe rural irrigation commercial model with seed houses, managers, farmer wages and five-year plans. Masuka at Musarurwa says Agricultural Finance Corporation to be engaged on working capital."
+    sectors: ["farming","business"]
+    countries: ["Zimbabwe"]
+    source:
+      publisher: "The Herald"
+      title: "Govt, seed houses turn irrigation schemes into business enterprises"
+      url: "https://www.heraldonline.co.zw/govt-seed-houses-turn-irrigation-schemes-into-business-enterprises/"
+      published: 2027-01-01
+  - headline: "Kenya’s small business guarantee fund invests billions in Treasury bills"
+    summary: "Kenya’s Treasury borrowed KSh3.25 billion through bills bought by the Credit Guarantee Scheme in the year to June 2026. The scheme provided KSh165.3 million in support for small businesses over that period, Daily Nation reports."
+    facts: "The scheme shares lending risk with banks. Since inception, participating banks have used KSh2.71 billion in guarantees to extend KSh6.7 billion in loans."
+    who_says_what: ""
+    analysis: "The annual support figure measures only part of the scheme’s reach. Owners looking for credit also need to know how much banks actually lent against new guarantees."
+    notes: "Kenyan Credit Guarantee Scheme year to June 2026 Treasury bills KSh3.25 billion versus KSh165.3 million in SME support. Risk sharing with banks. Cumulative guarantees KSh2.71 billion and loans KSh6.7 billion."
+    sectors: ["business","invest"]
+    countries: ["Kenya"]
+    source:
+      publisher: "Daily Nation"
+      title: "Treasury borrows Sh3.25bn from SME guarantee fund"
+      url: "https://www.thecitizen.co.tz/kenya/business/treasury-borrows-sh3-25bn-from-sme-guarantee-fund--11266130"
+      published: 2027-01-01
+  - headline: "Egypt’s Red Sea resorts nearly double their share of British holiday bookings"
+    summary: "Hurghada and Sharm el-Sheikh together account for one in 11 holidays booked for 2027 through British comparison site TravelSupermarket, up from one in 20 a year earlier."
+    facts: "The Guardian reports that Jet2 plans to begin year-round flights to both Egyptian resorts in February. The booking figures cover a single platform."
+    who_says_what: ""
+    analysis: "Resort operators can use the flight schedule to plan staffing outside the usual peak months. They should compare the platform figures with their own confirmed room nights before expanding capacity."
+    notes: "TravelSupermarket UK booking share for Hurghada and Sharm el-Sheikh one in 11 for 2027 versus one in 20 previously. Jet2 year-round flights to both from February."
+    sectors: ["tourism","transport"]
+    countries: ["Egypt"]
+    source:
+      publisher: "The Guardian"
+      title: "‘Sunshine Saturday’: Britons’ holiday plans clouded by Iran war, AI and climate crisis"
+      url: "https://www.theguardian.com/business/2027/jan/01/sunshine-saturday-britons-holiday-plans-iran-war-ai-prices"
+      published: 2027-01-01
+  - headline: "African football officials plan January inspection of East African tournament hosts"
+    summary: "Confederation of African Football president Patrice Motsepe plans to visit Kenya, Tanzania and Uganda in January to assess preparations for the 2027 Africa Cup of Nations, Africanews reports."
+    facts: "The hosts are preparing airports, roads, hospitals and visitor facilities alongside stadiums. The competition is scheduled for June and July with 24 teams."
+    who_says_what: ""
+    analysis: "Hotel and coach operators can use the inspection to identify gaps in transfers between airports, accommodation and venues. Journey times on match days will affect how many trips each vehicle can make."
+    notes: "Africanews December report on CAF president Motsepe planning January visits to Kenya, Tanzania and Uganda. 2027 tournament scheduled June and July with 24 teams. Infrastructure includes stadiums, transport, hospitals and tourism facilities."
+    sectors: ["sports","transport","tourism"]
+    countries: ["Kenya","Tanzania","Uganda"]
+    source:
+      publisher: "Africanews"
+      title: "CAF chief Motsepe to head inspection of 2027 AFCON hosts"
+      url: "https://www.africanews.com/2026/12/29/caf-chief-motsepe-to-head-inspection-of-2027-afcon-hosts/"
+      published: 2026-12-29
+  - headline: "South Africa proposes joint tourism training and heritage projects with Uganda"
+    summary: "South Africa’s deputy tourism minister has proposed joint training, research and heritage projects with Uganda at a Kampala meeting aimed at encouraging travel and business between the two countries."
+    facts: "Makhotso Magdeline Sotyu suggested a joint committee to choose priorities and track results. She identified transport, agriculture and hospitality among the industries that could benefit."
+    who_says_what: ""
+    analysis: "A tour operator could test demand with a shared itinerary and a local partner before committing to a permanent office. Training providers could start by comparing guide qualifications."
+    notes: "South African deputy minister Makhotso Magdeline Sotyu in Kampala proposed Uganda cooperation on travel, training, research, heritage and committee to track work. Potential transport, farming and hospitality benefits."
+    sectors: ["tourism","education"]
+    countries: ["Uganda","South Africa"]
+    source:
+      publisher: "The Observer"
+      title: "South Africa calls for tourism cooperation with Uganda - The Observer Media Ltd"
+      url: "https://observer.ug/business/south-africa-calls-for-tourism-cooperation-with-uganda/"
+      published: 2026-12-30
