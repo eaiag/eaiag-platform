@@ -18,6 +18,281 @@
 #   Watermarked "Unsplash+" previews (a paid licence), never to be used: city-aerial, city-wide, logistics-terminal, research-lab.
 #   Source page not found: port-aerial, kenya-agribusiness, africa-solar-energy (this one looks computer-generated).
 photos:
+  # Added 2 January 2027: the source page of each picture was opened or found on pexels.com with its photographer and licence. Tall pictures are cropped.
+  - file: kigali-avenue.jpg
+    country: Rwanda
+    alt: "A tree-lined avenue running through Kigali, with hills of red and blue roofs"
+    shows: "Kigali, Rwanda"
+    credit: "Photo by Faustin NKURUNZIZA on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-kigali-city-in-daylight-31466706/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [business, manufacturing]
+    words: [rwanda, rwandan, kigali]
+    only_words: true
+  - file: dar-es-salaam-busway.jpg
+    country: Tanzania
+    alt: "A wide road with a central bus station, seen from the air"
+    shows: "a main road and bus station in Dar es Salaam, Tanzania"
+    credit: "Photo by Alex Levis on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-dar-es-salaam-city-center-30380874/
+    checked: '2027-01-02'
+    width: 1360
+    height: 764
+    sectors: [transport, tech, business]
+    words: [tanzania, tanzanian]
+    only_words: true
+  - file: freetown-hillside.jpg
+    country: Sierra Leone
+    alt: "A road curving below a hillside covered with houses"
+    shows: "Freetown, Sierra Leone"
+    credit: "Photo by Tappiah Sesay on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-freetown-hillside-housing-36607739/
+    checked: '2027-01-02'
+    width: 1360
+    height: 765
+    sectors: [business, invest]
+    words: [sierra, freetown]
+    only_words: true
+  - file: data-centre-cables.jpg
+    alt: "Blue cables plugged into a server rack"
+    shows: "network cables in a data centre"
+    credit: "Photo by Brett Sayles on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/cables-connected-on-server-2881229/
+    checked: '2027-01-02'
+    width: 1360
+    height: 905
+    sectors: [tech]
+    words: [data, servers, hosting]
+    only_words: true
+  - file: steelworks-molten-metal.jpg
+    alt: "A stream of glowing molten metal pouring inside a steelworks"
+    shows: "molten metal in a steelworks"
+    credit: "Photo by Bence Szemerey on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/wagons-with-vats-of-molten-metal-in-a-steelworks-6804258/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [manufacturing, carbon]
+    words: [steel, steelworks, cement]
+    only_words: true
+  - file: nairobi-towers.jpg
+    country: Kenya
+    alt: "Office towers in central Nairobi under a pale sky"
+    shows: "Nairobi, Kenya"
+    credit: "Photo by Ken Mwaura on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/skyline-view-of-nairobi-cityscape-at-daytime-29069344/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [business, invest]
+    words: [bank, banks, banking]
+    only_words: true
+  - file: fuel-nozzle.jpg
+    alt: "A hand lifting a fuel nozzle into a car at a filling station"
+    shows: "a driver filling a car with fuel"
+    credit: "Photo by Erik Mclean on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/person-putting-gasoline-on-a-vehicle-9216590/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [oil, transport]
+    words: [fuel, petrol, diesel]
+    only_words: true
+  - file: foam-takeaway-box.jpg
+    alt: "A wrap cut in two in a white foam takeaway box"
+    shows: "food in a foam takeaway box"
+    credit: "Photo by Albert Kayenda on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/delicious-szechuan-chicken-wrap-in-takeout-box-39994569/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [environment, manufacturing]
+    words: [foam, polystyrene, styrofoam, packaging]
+    only_words: true
+  - file: communication-towers.jpg
+    alt: "Two communication towers with dishes against a cloudy sky"
+    shows: "communication towers"
+    credit: "Photo by Barnabas Davoti on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/tall-cell-towers-9290878/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [tech]
+    words: [communications, telecoms, telecom]
+    only_words: true
+  - file: tax-forms-calculator.jpg
+    alt: "Hands sorting forms on a desk beside a calculator"
+    shows: "people working on tax forms"
+    credit: "Photo by Mikhail Nilov on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/a-person-holding-tax-forms-on-wooden-table-6963865/
+    checked: '2027-01-02'
+    width: 1360
+    height: 1278
+    sectors: [business]
+    words: [tax, taxes]
+    only_words: true
+  - file: morocco-olive-grove.jpg
+    country: Morocco
+    alt: "Rows of olive trees under heavy clouds"
+    shows: "an olive grove in Morocco"
+    credit: "Photo by Tony Zohari on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/olive-groves-under-moody-moroccan-skies-36005582/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [farming, environment]
+    words: [agricultural, agriculture, farm, farms, olive]
+    only_words: true
+  - file: accra-neighbourhood.jpg
+    country: Ghana
+    alt: "Houses and apartment blocks beside trees, seen from the air"
+    shows: "a neighbourhood in Sowutoum, Ghana"
+    credit: "Photo by Cephas Phaso on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-sowutoum-neighborhood-in-ghana-35174931/
+    checked: '2027-01-02'
+    width: 1360
+    height: 1019
+    sectors: [realestate]
+    words: [property, housing, homes, rents]
+    only_words: true
+  - file: suez-ships.jpg
+    country: Egypt
+    alt: "Cargo ships on blue water below a line of desert hills"
+    shows: "cargo ships at Suez, Egypt"
+    credit: "Photo by Eric Seddon on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/ships-in-suez-16574945/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [transport, business, manufacturing]
+    words: [customs, suez, imports, exports]
+    only_words: true
+  - file: brooklyn-bridge.jpg
+    alt: "The Brooklyn Bridge with Manhattan towers behind it"
+    shows: "the Brooklyn Bridge in New York, United States"
+    credit: "Photo by Chris Molloy on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/brooklyn-bridge-new-york-944690/
+    checked: '2027-01-02'
+    width: 1360
+    height: 818
+    sectors: [business, tech]
+    words: [york]
+    only_words: true
+  - file: solar-farm-rows.jpg
+    alt: "Long rows of solar panels on bare ground, seen from the air"
+    shows: "a solar farm"
+    credit: "Photo by Kelly on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/solar-panels-in-a-solar-farm-9229392/
+    checked: '2027-01-02'
+    width: 1360
+    height: 764
+    sectors: [energy, environment]
+    words: [solar]
+    only_words: true
+  - file: colombo-harbour.jpg
+    alt: "Port cranes and a city beside the sea, seen from above"
+    shows: "the port of Colombo, Sri Lanka"
+    credit: "Photo by Mohamed Ansaf on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-colombo-port-and-cityscape-34883126/
+    checked: '2027-01-02'
+    width: 1360
+    height: 1021
+    sectors: [transport]
+    words: [colombo]
+    only_words: true
+  - file: irrigation-spray.jpg
+    alt: "Irrigation nozzles spraying water over a green field"
+    shows: "an irrigation system watering a field"
+    credit: "Photo by Jon Champaigne on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/irrigation-system-watering-green-field-40650630/
+    checked: '2027-01-02'
+    width: 1360
+    height: 905
+    sectors: [farming, environment]
+    words: [irrigation]
+    only_words: true
+  - file: nairobi-street-stalls.jpg
+    country: Kenya
+    alt: "Street stalls with red umbrellas beside a road"
+    shows: "street stalls in Nairobi, Kenya"
+    credit: "Photo by Nicholas Githiri on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/surplus-market-on-streetside-9844180/
+    checked: '2027-01-02'
+    width: 1360
+    height: 906
+    sectors: [business, invest]
+    words: [small, traders, businesses]
+    only_words: true
+  - file: hurghada-resort.jpg
+    country: Egypt
+    alt: "A beach resort with pools beside clear blue water, seen from the air"
+    shows: "a resort in Hurghada, Egypt"
+    credit: "Photo by Mo Ismail on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/aerial-view-of-a-hotel-by-a-sea-22643802/
+    checked: '2027-01-02'
+    width: 1360
+    height: 907
+    sectors: [tourism]
+    words: [resort, resorts, holiday, hotels]
+    only_words: true
+  - file: kumasi-stadium.jpg
+    alt: "An empty football stadium with a floodlight under a cloudy sky"
+    shows: "an empty football stadium in Kumasi, Ghana"
+    credit: "Photo by Critical Smith on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/clouds-over-the-baba-yara-sports-stadium-20431286/
+    checked: '2027-01-02'
+    width: 1360
+    height: 1020
+    sectors: [sports]
+    words: [football, stadium, stadiums]
+    only_words: true
+  - file: murchison-falls-park.jpg
+    country: Uganda
+    alt: "Trees and wetland beside a river in a national park"
+    shows: "Murchison Falls National Park, Uganda"
+    credit: "Photo by Shakur Leni on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/serene-river-landscape-at-murchison-falls-national-park-31939652/
+    checked: '2027-01-02'
+    width: 1360
+    height: 901
+    sectors: [tourism, environment]
+    words: [tourism, heritage, safari, park]
+    only_words: true
+  - file: cocoa-pods-branch.jpg
+    alt: "Green and yellow cocoa pods hanging from a branch"
+    shows: "cocoa pods on a tree"
+    credit: "Photo by Tope J. Asokere on Pexels"
+    licence: Pexels License
+    source_url: https://www.pexels.com/photo/cacao-tree-fruit-pod-hanging-from-the-branch-14681543/
+    checked: '2027-01-02'
+    width: 1360
+    height: 1020
+    sectors: [farming, land]
+    words: [cocoa]
+    only_words: true
   # Added 1 January 2027: the source page of each picture was opened or found on pexels.com with its photographer and licence. Tall pictures are cropped.
   - file: pumpjack-sunset.jpg
     alt: "An oil pumpjack in silhouette against an orange sunset"
