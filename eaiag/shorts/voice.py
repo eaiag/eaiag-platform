@@ -33,6 +33,14 @@ _UNITS = {"GW": "gigawatts", "MW": "megawatts", "kW": "kilowatts", "GWh": "gigaw
 _ZONES = {"EAT": "East Africa Time", "EST": "Eastern Time", "GMT": "G M T", "UTC": "U T C", "CAT": "Central Africa Time",
           "WAT": "West Africa Time"}
 
+_DATE = re.compile(r"(?<![\d–—-])\b([12]?\d|3[01]) (January|February|March|April|May|June|July|August|September|October|November|December)\b")
+
+
+def _said_date(m: re.Match) -> str:
+    day = int(m[1])
+    ending = "th" if 10 < day < 14 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    return f"{m[2]} {day}{ending}"
+
 
 class VoiceError(RuntimeError):
     pass
@@ -40,6 +48,7 @@ class VoiceError(RuntimeError):
 
 def spoken(text: str) -> str:
     """The same words, written the way they are said. Amounts and names are never changed."""
+    text = _DATE.sub(_said_date, text)  # "1 January" was being read as "one January"
     text = _MONEY.sub(lambda m: " ".join(filter(None, [m[2], _SCALE.get(m[3], m[3]), _CURRENCY[m[1]]])), text)
     text = re.sub(r"(?<=\d) ?(" + "|".join(sorted(_UNITS, key=len, reverse=True)) + r")\b", lambda m: " " + _UNITS[m[1]], text)
     text = re.sub(r"\b(" + "|".join(_ZONES) + r")\b", lambda m: _ZONES[m[1]], text)
