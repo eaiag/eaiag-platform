@@ -221,6 +221,13 @@ def test_videos_are_called_eaiag_briefs(session):
             assert text.startswith("EAIAG Briefs: ") and len(text if channel == "x" else "") <= 280
 
 
+def test_dates_are_said_as_dates():
+    from eaiag.shorts.voice import spoken
+    assert spoken("after the 1 January ban") == "after the January 1st ban"
+    assert spoken("from 12 May to 23 June 2027") == "from May 12th to June 23rd 2027"
+    assert spoken("handled 150 March shipments and 5-10 March") == "handled 150 March shipments and 5 to 10 March"
+
+
 def test_ghanaian_cedis_are_not_read_as_cents():
     from eaiag.shorts.voice import spoken
     assert spoken("rose to GH¢5,871 in October") == "rose to 5,871 Ghanaian cedis in October"
